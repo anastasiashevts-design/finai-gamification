@@ -215,6 +215,11 @@ button[data-card]:disabled{opacity:.65;cursor:wait}
 .wish-build{margin:9px 0 2px}
 .wish-build button:disabled{opacity:.56;cursor:default}
 .wish-build-result{margin:6px 0 0;padding:7px 9px;background:#f0f8f4;border-radius:8px}
+
+.group-actions{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.group-actions button{margin-left:0;white-space:nowrap}
+.item .option-card-png{flex-basis:100%;text-align:left;color:#1e5a84;background:#eaf4fd;border-color:#d7e9fb;font-weight:700;line-height:1.15}
+.item .option-card-png:hover{background:#dceefe;border-color:#bddbf2}
 </style>
 </head>
 <body>
@@ -632,7 +637,13 @@ function createGroup(group,index,isInventory) {
     count.setAttribute('aria-label','Выберите '+group.count);
     head.append(count);
   }
-  head.append(copyGroup);
+  const groupActions = element('div','group-actions');
+  const groupPng = element('button','','PNG набора');
+  groupPng.dataset.card = 'group';
+  groupPng.dataset.group = String(index + (isInventory ? data.groups.length : 0));
+  groupPng.setAttribute('aria-label','Копировать набор PNG — '+group.name);
+  groupActions.append(copyGroup,groupPng);
+  head.append(groupActions);
   if (group.question) head.append(element('p','',group.question));
   const items = element('div','items');
   group.items.forEach(item => {
@@ -646,15 +657,19 @@ function createGroup(group,index,isInventory) {
     const textButton = element('button','','Текст');
     textButton.dataset.copy = 'item-'+id;
     textButton.setAttribute('aria-label','Копировать текст — '+title);
-    const imageButton = element('button','','PNG');
+    const imageButton = element('button','','Иконка');
     imageButton.dataset.image = id;
-    imageButton.setAttribute('aria-label','Копировать PNG — '+title);
+    imageButton.setAttribute('aria-label','Копировать иконку — '+title);
+    const cardButton = element('button','option-card-png','Карточка PNG');
+    cardButton.dataset.card = 'option';
+    cardButton.dataset.option = id;
+    cardButton.setAttribute('aria-label','Копировать карточку PNG — '+title);
     const choice = element('button','choose','Выбрать');
     choice.setAttribute('aria-label','Выбрать — '+title);
     choice.setAttribute('aria-pressed','false');
     choice.addEventListener('click',() => selectChoice(isInventory ? 'Инвентарь' : group.name,isInventory ? 3 : Number(group.count),title,choice,card));
     copyable['item-'+id] = () => cardBlocks(item);
-    actions.append(choice,textButton,imageButton);
+    actions.append(cardButton,choice,textButton,imageButton);
     card.append(icon,element('strong','',title));
     if (isInventory) card.append(element('p','',description));
     card.append(actions);
@@ -1124,10 +1139,10 @@ function chipLayout(values,maxWidth) {
   return {chips,height:y+rowHeight,style};
 }
 
-function drawChips(ctx,layout,x,y,accent=false) {
+function drawWishBadges(ctx,layout,x,y) {
   for (const chip of layout.chips) {
-    cardBox(ctx,x+chip.x,y+chip.y,chip.width,chip.height,accent ? '#dff3e9' : '#eaf4fa',accent ? '#b0d7c5' : '#d2e5ee');
-    cardText(ctx,chip.lines,x+chip.x+14,y+chip.y+7,layout.style,accent ? '#164b3c' : cardColors.ink,24);
+    cardBox(ctx,x+chip.x,y+chip.y,chip.width,chip.height,'#dff3e9','#b0d7c5');
+    cardText(ctx,chip.lines,x+chip.x+14,y+chip.y+7,layout.style,'#164b3c',24);
   }
 }
 
@@ -1141,16 +1156,15 @@ function portraitCard() {
   const wishes=selectedWishes();
   const wishesLayout=chipLayout(wishes,626);
   const wishesHeight=wishes.length ? wishesLayout.height+60 : 0;
-  const rows=fields.slice(1,-1).filter(([,value])=>value).map(([label,value])=>{
-    const selected=[...(choices.get(label) || [])];
-    const chips=chipLayout(selected.length && selected.join(', ')===value ? selected : [value],626);
-    return {label,chips,height:chips.height+47};
+  const rows=fields.slice(1,-1).map(([label,value])=>{
+    const lines=wrapCardText(value || '—',621,cardFont(21,500));
+    return {label,lines,height:47+lines.length*26};
   });
-  const summaryHeight=Math.max(460,wishesHeight+rows.reduce((sum,row)=>sum+row.height+8,0));
-  const step=fields.at(-1)[1];
-  const stepLines=step ? wrapCardText(step,1008,cardFont(23,600)) : [];
-  const stepHeight=stepLines.length ? 55+stepLines.length*30 : 0;
-  const {output,ctx}=cardSurface(width,start+summaryHeight+(stepHeight ? stepHeight+15 : 0)+32);
+  const fieldsHeight=48+rows.reduce((sum,row)=>sum+row.height,0);
+  const summaryHeight=Math.max(460,wishesHeight+fieldsHeight);
+  const stepLines=wrapCardText(fields.at(-1)[1] || '—',1008,cardFont(23,600));
+  const stepHeight=55+stepLines.length*30;
+  const {output,ctx}=cardSurface(width,start+summaryHeight+stepHeight+47);
   cardHeader(ctx,title,width,headerHeight);
   const portrait=ctx.createRadialGradient(202,start+210,20,202,start+212,290);
   portrait.addColorStop(0,'#377068');
@@ -1168,32 +1182,37 @@ function portraitCard() {
   }
   ctx.drawImage(canvas,32,start+28,376,376);
   ctx.restore();
-  cardText(ctx,['ТОТЕМ КОМАНДЫ БУДУЩЕГО'],55,start+428,cardFont(15,700),'#d7eee8',20);
+  cardText(ctx,['ПАСПОРТ ТОТЕМА'],55,start+428,cardFont(15,700),'#d7eee8',20);
   let y=start;
   if (wishes.length) {
     cardBox(ctx,424,y,664,wishesHeight-8,'#f1fbf6','#cee5da');
     cardText(ctx,['Пожелания команды'],443,y+13,cardFont(19,750),'#164b3c',24);
-    drawChips(ctx,wishesLayout,443,y+42,true);
+    drawWishBadges(ctx,wishesLayout,443,y+42);
     y+=wishesHeight;
   }
+  cardBox(ctx,424,y,664,fieldsHeight,'#fff',cardColors.line);
+  cardText(ctx,['Параметры тотема'],444,y+15,cardFont(19,750),cardColors.ink,24);
+  y+=41;
   for (const row of rows) {
-    cardBox(ctx,424,y,664,row.height,'#fff',cardColors.line);
-    cardText(ctx,[row.label],443,y+10,cardFont(15,700),cardColors.secondary,20);
-    drawChips(ctx,row.chips,443,y+33);
-    y+=row.height+8;
+    ctx.strokeStyle=cardColors.line;
+    ctx.beginPath();
+    ctx.moveTo(444,y);
+    ctx.lineTo(1068,y);
+    ctx.stroke();
+    cardText(ctx,[row.label],444,y+9,cardFont(15,700),cardColors.secondary,20);
+    cardText(ctx,row.lines,444,y+31,cardFont(21,500),cardColors.ink,26);
+    y+=row.height;
   }
-  if (stepHeight) {
-    const stepY=start+summaryHeight+15;
-    cardBox(ctx,32,stepY,1056,stepHeight,'#fff',cardColors.line);
-    cardText(ctx,['Шаг на следующий квартал'],52,stepY+12,cardFont(17,750),cardColors.secondary,22);
-    cardText(ctx,stepLines,52,stepY+39,cardFont(23,600),cardColors.ink,30);
-  }
+  const stepY=start+summaryHeight+15;
+  cardBox(ctx,32,stepY,1056,stepHeight,'#fff',cardColors.line);
+  cardText(ctx,['Шаг на следующий квартал'],52,stepY+12,cardFont(17,750),cardColors.secondary,22);
+  cardText(ctx,stepLines,52,stepY+39,cardFont(23,600),cardColors.ink,30);
   return output;
 }
 
-async function optionsCard() {
+async function optionsCard(groups=[...data.groups,...data.inventory]) {
   const width=1120, columnWidth=507;
-  const sections=[...data.groups,...data.inventory].map(group=>{
+  const sections=groups.map(group=>{
     const isInventory=!group.question;
     const picked=choices.get(isInventory ? 'Инвентарь' : group.name);
     const cards=group.items.map(([id,title,description])=>{
@@ -1206,15 +1225,10 @@ async function optionsCard() {
     for(let i=0;i<cards.length;i+=2) heights.push(Math.max(cards[i].height,cards[i+1]?.height || 0));
     return {title:group.name,lead,heights,cards,height:55+lead.length*24+heights.reduce((sum,n)=>sum+n+10,0)};
   });
-  const icons=new Map(await Promise.all([...data.groups,...data.inventory].flatMap(group=>group.items).map(async ([id])=>{
-    const icon=new Image();
-    icon.src=assets[id];
-    try { await icon.decode(); } catch { return [id,null]; }
-    return [id,icon];
-  })));
+  const icons=new Map(await Promise.all(groups.flatMap(group=>group.items).map(async ([id])=>[id,await cardIcon(id)])));
   const top=188;
   const {output,ctx}=cardSurface(width,top+sections.reduce((sum,group)=>sum+group.height+15,0)+18);
-  cardHeader(ctx,['Детали тотема и инвентарь'],width,132);
+  cardHeader(ctx,[groups.length===1 ? 'Варианты тотема' : 'Детали тотема и инвентарь'],width,132);
   let y=top;
   for (const section of sections) {
     cardBox(ctx,32,y,1056,section.height,'#fff',cardColors.line);
@@ -1239,12 +1253,50 @@ async function optionsCard() {
   return output;
 }
 
+async function cardIcon(id) {
+  const image=new Image();
+  image.src=assets[id];
+  try {
+    await image.decode();
+    return image;
+  } catch {
+    return null;
+  }
+}
+
+async function optionCard(id) {
+  const group=[...data.groups,...data.inventory].find(section=>section.items.some(item=>item[0]===id));
+  const [,title,description]=group.items.find(item=>item[0]===id);
+  const width=560;
+  const titleLines=wrapCardText(title,385,cardFont(30,750));
+  const descriptionLines=wrapCardText(description,385,cardFont(21));
+  const height=Math.max(174,88+titleLines.length*36+descriptionLines.length*27);
+  const {output,ctx}=cardSurface(width,height);
+  cardBox(ctx,10,10,width-20,height-20,'#fff',cardColors.line);
+  cardBox(ctx,30,33,90,90,'#edf5fb',null);
+  const icon=await cardIcon(id);
+  if (!icon) throw Error('Иконка варианта не загрузилась');
+  ctx.drawImage(icon,45,48,60,60);
+  cardText(ctx,[group.question ? group.name : 'Инвентарь · '+group.name.toLowerCase()],144,32,cardFont(15,700),cardColors.secondary,20);
+  cardText(ctx,titleLines,144,58,cardFont(30,750),cardColors.ink,36);
+  cardText(ctx,descriptionLines,144,64+titleLines.length*36,cardFont(21),cardColors.secondary,27);
+  return output;
+}
+
 async function exportCardPng(kind,button) {
   button.disabled=true;
-  const filename=kind==='passport' ? 'Totem-komandy-kartochka.png' : 'Totem-komandy-varianty.png';
+  const filename={
+    passport:'Totem-komandy-kartochka.png',
+    options:'Totem-komandy-varianty.png',
+    option:'Totem-'+button.dataset.option+'.png',
+    group:'Totem-nabor-'+(Number(button.dataset.group)+1)+'.png'
+  }[kind];
   const file=Promise.resolve().then(()=>{
     if (kind==='passport' && !assets.assembled) throw Error('Питомец ещё загружается');
-    return kind==='passport' ? portraitCard() : optionsCard();
+    if (kind==='passport') return portraitCard();
+    if (kind==='option') return optionCard(button.dataset.option);
+    if (kind==='group') return optionsCard([[...data.groups,...data.inventory][Number(button.dataset.group)]]);
+    return optionsCard();
   }).then(output=>new Promise((resolve,reject)=>output.toBlob(blob=>blob ? resolve(blob) : reject(Error('PNG не сформирован')),'image/png')));
   try {
     await navigator.clipboard.write([new ClipboardItem({'image/png':file})]);
