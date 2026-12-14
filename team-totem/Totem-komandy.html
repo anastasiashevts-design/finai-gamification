@@ -306,8 +306,8 @@ button[data-card]:disabled{opacity:.65;cursor:wait}
     </section>
   </div>
   <section class="panel inventory" aria-labelledby="inventory-title">
-    <div class="topline"><h2 id="inventory-title">Инвентарь питомца</h2><button class="shortcut" data-copy="inventory">Копировать</button></div>
-    <p class="note">Выберите до трёх принадлежностей. Выберите то, что поможет приблизиться к пожеланиям в следующем квартале.</p>
+    <div class="topline"><h2 id="inventory-title">Инвентарь питомца</h2><button class="shortcut" data-copy="inventory">Копировать текст</button></div>
+    <p class="note">Выберите до трёх принадлежностей для тотема. Кнопка «PNG с текстом» копирует картинку, название и описание предмета.</p>
     <div class="stock" id="inventory"></div>
   </section>
   <section class="passport" aria-labelledby="passport-title">
@@ -660,10 +660,10 @@ function createGroup(group,index,isInventory) {
     const imageButton = element('button','','Иконка');
     imageButton.dataset.image = id;
     imageButton.setAttribute('aria-label','Копировать иконку — '+title);
-    const cardButton = element('button','option-card-png','Карточка PNG');
+    const cardButton = element('button','option-card-png',isInventory ? 'PNG с текстом' : 'Карточка PNG');
     cardButton.dataset.card = 'option';
     cardButton.dataset.option = id;
-    cardButton.setAttribute('aria-label','Копировать карточку PNG — '+title);
+    cardButton.setAttribute('aria-label',(isInventory ? 'Копировать PNG с текстом — ' : 'Копировать карточку PNG — ')+title);
     const choice = element('button','choose','Выбрать');
     choice.setAttribute('aria-label','Выбрать — '+title);
     choice.setAttribute('aria-pressed','false');
