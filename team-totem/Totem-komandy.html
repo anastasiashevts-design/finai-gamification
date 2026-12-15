@@ -220,6 +220,7 @@ button[data-card]:disabled{opacity:.65;cursor:wait}
 .group-actions button{margin-left:0;white-space:nowrap}
 .item .option-card-png{flex-basis:100%;text-align:left;color:#1e5a84;background:#eaf4fd;border-color:#d7e9fb;font-weight:700;line-height:1.15}
 .item .option-card-png:hover{background:#dceefe;border-color:#bddbf2}
+.wish-build-result span{display:block}.wish-build-result span+span{margin-top:5px}
 </style>
 </head>
 <body>
@@ -277,11 +278,11 @@ button[data-card]:disabled{opacity:.65;cursor:wait}
     </section>
     <section class="panel character" aria-labelledby="character-title">
       <div class="topline"><h2 id="character-title">Тотемный питомец</h2></div>
-      <p class="note">Подберите детали, которые передают смысл пожеланий команды.</p>
+      <p class="note">Соберите образ по пожеланиям, деталям тотема и инструментам из инвентаря.</p>
       <div class="holiday-garland" aria-hidden="true"></div>
       <div class="portal"><canvas id="character" width="768" height="768" role="img" aria-label="Собранный тотемный питомец"></canvas></div>
       <div class="wish-build">
-        <button class="primary" type="button" id="build-from-wishes" disabled>Собрать по пожеланиям</button>
+        <button class="primary" type="button" id="build-from-wishes" disabled>Собрать питомца</button>
         <p class="note wish-build-result" id="wish-build-result" role="status" hidden></p>
       </div>
       <div class="pet-summary">
@@ -623,6 +624,8 @@ function selectChoice(field, max, title, button, card) {
   card.classList.toggle('chosen',enabled);
   fillPassport(field,[...selected].join(', '));
   if (field === 'Инвентарь') showEquipment(selected);
+  updateAssemblyButton();
+  byId('wish-build-result').hidden=true;
 }
 function createGroup(group,index,isInventory) {
   const block = element('section','group '+group.tone);
@@ -723,7 +726,7 @@ function updateNoteSummary() {
   const summary=byId('wish-summary');
   summary.hidden=wishes.length===0;
   byId('wish-chips').replaceChildren(...wishes.map(wish=>element('li','wish-chip',wish)));
-  byId('build-from-wishes').disabled=wishes.length===0;
+  updateAssemblyButton();
   byId('copy-notes').disabled = !notes.some(note => note.body.trim());
   byId('empty-notes').hidden = notes.length > 0;
 }
@@ -1319,42 +1322,86 @@ async function exportCardPng(kind,button) {
     button.disabled=false;
   }
 }
-const wishThemes = [
-  {patterns:[/пользовател|интервью|исследован|тестир|провер(ять|ка|ить)|гипотез/],kind:'fox',meaning:'внимание к пользователям и проверка идей',tail:'tail-fox'},
-  {patterns:[/ревью|обмен|коллег|взаим|друг другу|совместн|синхрон|поддерж/],kind:'owl',meaning:'обмен опытом и поддержка между продуктами',wings:'wings-owl',wingLabel:'Крылья совы'},
-  {patterns:[/смел|эксперимент|новые иде|риск|спорные вопрос|пробова/],kind:'dragon',meaning:'смелость пробовать новое',wings:'wings-dragon',wingLabel:'Крылья дракона',tail:'tail-dragon'},
-  {patterns:[/систем|компонент|дизайн.систем|единый|консистент|стандарт|договор|передач/],kind:'golem',meaning:'системность и общие договорённости',wings:'wings-gargoyle',wingLabel:'Крылья горгульи'},
-  {patterns:[/прототип|макет|иде[яий]|эскиз|вариант|быстр/],kind:'moth',meaning:'поиск вариантов и работа с прототипами',wings:'wings-moth',wingLabel:'Крылья мотылька'},
-  {patterns:[/ритм|ресурс|перегруз|фокус|отдых|спокой|баланс|приоритет/],kind:'cat',meaning:'устойчивый ритм и внимание к приоритетам',tail:'tail-cat'},
-  {patterns:[/адаптир|перестра|гибк|связыва|разн(ых|ые) продукт|зависи/],kind:'octopus',meaning:'гибкость и связь между продуктами'}
+const assemblyThemes = [
+  {kind:'fox', meaning:'внимание к пользователям и проверка идей', words:/пользовател|интервью|исследован|тестир|провер(ять|ка|ить)|гипотез/, options:['curiosity','clarity','research','lens'], tail:'tail-fox'},
+  {kind:'owl', meaning:'обмен опытом и поддержка между продуктами', words:/ревью|обмен|коллег|взаим|друг другу|совместн|синхрон|поддерж/, options:['help','ideas','support','feedback','timer','sync'], wings:'wings-owl'},
+  {kind:'dragon', meaning:'смелость пробовать новое', words:/смел|эксперимент|новые иде|риск|спорные вопрос|пробова/, options:['courage','spark','rocket'], wings:'wings-dragon',tail:'tail-dragon'},
+  {kind:'golem', meaning:'системность и общие договорённости', words:/систем|компонент|дизайн.систем|единый|консистент|стандарт|договор|передач/, options:['system','flag','handoff','toolbox','guide','swatches'], wings:'wings-gargoyle'},
+  {kind:'moth', meaning:'поиск вариантов и работа с прототипами', words:/прототип|макет|иде[яий]|эскиз|вариант|быстр/, options:['palette','sketchbook'], wings:'wings-moth'},
+  {kind:'cat', meaning:'устойчивый ритм и внимание к нагрузке', words:/ритм|ресурс|перегруз|фокус|отдых|спокой|баланс|приоритет/, options:['patience','battery','strain','balance'], tail:'tail-cat'},
+  {kind:'octopus', meaning:'гибкость и связь между продуктами', words:/адаптир|перестра|гибк|связыва|разн(ых|ые) продукт|зависи/, options:['backpack']},
+  {kind:'raven', meaning:'ясное направление и взгляд на сценарий целиком', words:/ясност|направлен|карт[ау] пути|сценари|горизонт|видеть целиком/, options:['target','mapping','fog','binoculars','compass'], wings:'wings-raven'},
+  {kind:'bunny', meaning:'доступность и меньше барьеров', words:/доступнос|меньше барьер|снизить барьер|упростить/, options:['access'], wings:'wings-fairy'}
 ];
-function buildFromWishes() {
-  const wishes=selectedWishes();
-  if (!wishes.length || !assets.assembled) {
-    status(wishes.length ? 'Питомец ещё загружается' : 'Сначала отметьте пожелание кнопкой «В тотем»');
+
+function assemblyInputs() {
+  const options=[...data.groups,...data.inventory].flatMap(group=>{
+    const inventory=data.inventory.includes(group);
+    const field=inventory ? 'Инвентарь' : group.name;
+    return group.items.filter(([,title])=>choices.get(field)?.has(title))
+      .map(([id,title])=>({id,title,inventory}));
+  });
+  return {wishes:selectedWishes(),options};
+}
+
+function updateAssemblyButton() {
+  const {wishes,options}=assemblyInputs();
+  byId('build-from-wishes').disabled=!wishes.length && !options.length;
+}
+
+function rankAssemblyThemes(wishes,options) {
+  const normalized=wishes.map(value=>value.toLowerCase().replaceAll('ё','е'));
+  return assemblyThemes.map(theme=>{
+    const matchedWishes=wishes.filter((_,index)=>theme.words.test(normalized[index]));
+    const matchedOptions=options.filter(option=>theme.options.includes(option.id));
+    return {...theme,matchedWishes,matchedOptions,score:matchedWishes.length+matchedOptions.length};
+  }).filter(theme=>theme.score>0).sort((a,b)=>b.score-a.score);
+}
+
+function formatAssemblyReason(label,theme) {
+  const items=theme.matchedOptions.map(item=>item.title);
+  const wish=theme.matchedWishes[0]?.replace(/\s+/g,' ');
+  if (wish) items.push(wish.length>72 ? wish.slice(0,69)+'…' : wish);
+  return label+' — '+theme.meaning+'. Основание: '+items.map(item=>'«'+item+'»').join(', ')+'.';
+}
+
+function buildFromSelections() {
+  const {wishes,options}=assemblyInputs();
+  if (!assets.assembled) {
+    status('Питомец ещё загружается');
     return;
   }
-  const normalized=wishes.map(wish=>wish.toLowerCase().replaceAll('ё','е'));
-  const ranked=wishThemes.map(theme=>({
-    ...theme,
-    score:normalized.filter(wish=>theme.patterns.some(pattern=>pattern.test(wish))).length
-  })).filter(theme=>theme.score>0).sort((a,b)=>b.score-a.score);
+  const ranked=rankAssemblyThemes(wishes,options);
   const lead=ranked[0];
-  const ornament=ranked.slice(1).find(theme=>theme.wings) || ranked.find(theme=>theme.wings);
-  const tail=ranked.find(theme=>theme.tail)?.tail || 'none';
-  const next=lead ? ['head-'+lead.kind,'body-'+lead.kind,ornament?.wings || 'none',tail] : [...data.presets.owl];
+  const body=ranked.find(theme=>theme.matchedOptions.some(item=>!item.inventory)) || lead;
+  const extra=ranked.filter(theme=>theme!==lead);
+  function ornament(slot) {
+    return extra.find(theme=>theme[slot] && theme.matchedOptions.some(item=>item.inventory))
+      || extra.find(theme=>theme[slot]) || ranked.find(theme=>theme[slot]);
+  }
+  const wings=ornament('wings');
+  const tail=ornament('tail');
+  const next=lead ? ['head-'+lead.kind,'body-'+body.kind,wings?.wings || 'none',tail?.tail || 'none'] : [...data.presets.owl];
   parts.splice(0,parts.length,...next);
   renderControls();
   renderCreature();
   const explanation=byId('wish-build-result');
-  const petName=lead && data.pets.find(([id])=>id===lead.kind)?.[1];
-  explanation.textContent=lead
-    ? petName+' — '+lead.meaning+'.'+(ornament && ornament!==lead ? ' '+ornament.wingLabel+' — '+ornament.meaning+'.' : '')
-    : 'Взяли сову за основу. В пожеланиях не нашлось знакомых тем, поэтому детали можно подобрать на своё усмотрение.';
+  if (lead) {
+    const used=new Map();
+    next.forEach((part,index)=>{
+      const theme=[lead,body,wings,tail][index];
+      if (!theme || part==='none') return;
+      const label=partGroups[index][1]+': '+partGroups[index][2].find(([id])=>id===part)[1];
+      used.set(theme,[...(used.get(theme) || []),label]);
+    });
+    explanation.replaceChildren(...Array.from(used,([theme,labels])=>element('span','',formatAssemblyReason(labels.join(' · '),theme))));
+  } else {
+    explanation.textContent='Взяли сову за основу. Добавьте конкретное пожелание или выберите детали и инструменты, чтобы уточнить образ.';
+  }
   explanation.hidden=false;
-  status('Образ собран по пожеланиям');
+  status('Питомец собран');
 }
-byId('build-from-wishes').addEventListener('click',buildFromWishes);
+byId('build-from-wishes').addEventListener('click',buildFromSelections);
 </script>
 </body>
 </html>
