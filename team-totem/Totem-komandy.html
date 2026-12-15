@@ -641,7 +641,12 @@ button.primary:hover{background:#115438;border-color:#115438}
     <div class="stock" id="inventory"></div>
   </section>
   <section class="passport" aria-labelledby="passport-title">
-    <div class="topline export-topline"><h2 id="passport-title">Паспорт тотема</h2>
+    <div class="topline export-topline">
+      <h2 id="passport-title">Паспорт тотема</h2>
+      <div class="actions">
+        <button type="button" data-copy="passport">Копировать текст</button>
+        <button type="button" class="primary" data-card="passport">Копировать карточку PNG</button>
+      </div>
     </div>
     <p class="note">Дайте питомцу имя. Пожелания добавьте в самом конце.</p>
     <div class="fields" id="fields"></div>
@@ -668,9 +673,7 @@ button.primary:hover{background:#115438;border-color:#115438}
     <div class="wish-summary" id="wish-summary" hidden>
       <h3>Пожелания в тотеме</h3><ul id="wish-chips"></ul>
     </div>
-    <div class="actions wish-exports">
-<button data-copy="passport">Копировать текст</button><button class="primary" data-card="passport">Копировать карточку PNG</button>
-    </div>
+    <div class="actions wish-exports"><a class="download" href="#passport-title">К паспорту тотема</a></div>
   </section>
   <footer class="credits">
     <span>Питомцы и часть принадлежностей сгенерированы для станции. Иконки <a href="https://github.com/jdecked/twemoji" target="_blank" rel="noreferrer">Twemoji</a>, Twitter, Inc. и участники, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>, без изменений.</span>
