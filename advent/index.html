@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d13">
+  <meta name="description" content="Новогодний адвент с пожеланиями, идеями и мемами. С 31 декабря 2026 по 11 января 2027.">
+  <title>Каникулы со вспышкой</title>
+  <link rel="icon" href="img/flash/wreath.webp">
+  <link rel="stylesheet" href="style.css">
+  <script src="calendar.js" defer></script>
+</head>
+<body>
+  <header class="masthead wrap">
+    <a class="brand" href="#top">Каникулы со вспышкой</a>
+    <a class="nav-link" href="#calendar">Календарь</a>
+  </header>
+  <main id="top">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="overline">31 декабря — 11 января</p>
+        <h1 id="hero-title">Каникулы<br>со вспышкой<span>.</span></h1>
+        <p class="intro">Новогодний адвент с пожеланиями, идеями на день и мемами.</p>
+        <a class="primary" href="#calendar">К календарю</a>
+      </div>
+      <img class="hero-image" src="img/flash/toast.webp" alt="Бокал шампанского в руке в чёрной перчатке на фоне ночного снега" fetchpriority="high">
+    </section>
+    <section class="calendar wrap" id="calendar" tabindex="-1" aria-labelledby="calendar-title">
+      <div class="calendar-header">
+        <div><h2 id="calendar-title">Открывай по одному.</h2><p id="progress" aria-live="polite">Открыто 0 из 12</p></div>
+        <button class="secondary" id="preview" type="button" aria-pressed="false">Включить предпросмотр</button>
+      </div>
+      <div class="grid" id="days"></div>
+      <noscript>Включи JavaScript, чтобы открывать карточки.</noscript>
+    </section>
+  </main>
+  <footer class="wrap">
+    <p>Карточки открываются в полночь по Москве.</p>
+    <a href="#top">К началу</a>
+  </footer>
+  <dialog id="surprise" aria-labelledby="surprise-title">
+    <form method="dialog" class="close-form"><button class="close" aria-label="Закрыть" autofocus>×</button></form>
+    <div class="dialog-body">
+      <img class="surprise-art" id="surprise-art" alt="">
+      <video id="surprise-video" playsinline preload="none" hidden></video>
+      <div class="dialog-shade" aria-hidden="true"></div>
+      <div class="dialog-copy">
+        <p class="overline" id="surprise-date"></p>
+        <h2 id="surprise-title"></h2>
+        <p id="surprise-meme"></p>
+        <p class="recommendation-type" id="surprise-type"></p>
+        <p id="surprise-text"></p>
+        <div class="dialog-actions">
+          <button class="primary" id="play-video" type="button" hidden>Воспроизвести</button>
+          <form method="dialog"><button class="secondary">К календарю</button></form>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
