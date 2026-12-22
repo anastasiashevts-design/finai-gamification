@@ -695,12 +695,12 @@ button.entry-service-hit{cursor:pointer}
 /* FinAI · Living Aurora: a GPU light field with a lightweight CSS fallback. */
 body.entry-active:has(.entry-screen.entry-home){background-color:var(--bg);isolation:isolate;}
 #finai-ny-aurora-field{
-  display:none;position:fixed;z-index:-1;top:0;left:0;width:100%;height:clamp(200px,27vh,325px);
-  overflow:hidden;contain:layout paint;pointer-events:none;user-select:none;opacity:.78;
+  display:none;position:fixed;z-index:6;top:0;left:0;width:100%;height:var(--finai-ny-topband-height,190px);
+  overflow:hidden;contain:layout paint;pointer-events:none;user-select:none;background:var(--bg);opacity:1;
 }
 body.entry-active:has(.entry-screen.entry-home) #finai-ny-aurora-field{display:block;}
 body.finai-ny-no-aurora #finai-ny-aurora-field{display:none!important;}
-#finai-ny-aurora-canvas{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+#finai-ny-aurora-canvas{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.78;}
 #finai-ny-aurora-field.finai-ny-gpu-ready #finai-ny-aurora-canvas{display:block;}
 #finai-ny-aurora-field.finai-ny-gpu-ready .finai-ny-aurora-fallback{display:none;}
 #finai-ny-aurora-field .finai-ny-aurora-fallback{
@@ -713,8 +713,13 @@ body.finai-ny-no-aurora #finai-ny-aurora-field{display:none!important;}
   45%{transform:translate3d(-49%,-5%,0) scale(1.1,1.12) skewX(4deg);opacity:1;}
   100%{transform:translate3d(-42%,4%,0) scale(.99,1.02) skewX(-2deg);opacity:.88;}
 }
-@media(min-width:2200px){#finai-ny-aurora-field{height:clamp(240px,24vh,360px);}}
-@media(max-width:760px){#finai-ny-aurora-field{height:235px;}}
+/* Fixed seasonal header + filter area, above the scrolling widgets. */
+body.entry-active:has(.entry-screen.entry-home) .app>.hdr{position:relative;z-index:20;flex:none;}
+body.entry-active:has(.entry-screen.entry-home) #finai-ny-greeting{z-index:13;}
+body.entry-active:not(.finai-ny-no-holiday):not(.finai-ny-no-aurora) .entry-home .entry-home-toolbar.is-pinned::before{background:transparent;box-shadow:none;}
+.entry-home .entry-home-toolbar{top:0;}
+.entry-home .entry-home-toolbar.is-pinned::before{inset:-34px -30px -10px;}
+@media(max-width:760px){.entry-home .entry-home-toolbar{top:0}.entry-home .entry-home-toolbar.is-pinned::before{inset:-24px -16px -10px;}}
 @media(prefers-reduced-motion:reduce){#finai-ny-aurora-field .finai-ny-aurora-fallback{animation:none;will-change:auto;}}
 
 /* FinAI · Interactive snow layer — Home only. */
@@ -2665,6 +2670,7 @@ restoreEntryRoute();
   }
   function stop(){if(raf)cancelAnimationFrame(raf);raf=0;last=0;}
   function sync(){
+    measureBand();
     if(!active()){stop();return;}
     if(!fit())return;
     render();
@@ -2703,6 +2709,21 @@ restoreEntryRoute();
   const mq=window.matchMedia('(prefers-reduced-motion: reduce)');
   const active=()=>document.body.classList.contains('entry-active')&&screen.classList.contains('entry-home')&&!document.body.classList.contains('finai-ny-no-holiday')&&!document.body.classList.contains('finai-ny-no-aurora')&&!document.hidden;
   let gl,program,buffer,sz,tm,ar,frame=0,last=0,elapsed=0,previous=0,w=0,h=0,ready=false,failed=false,slow=0;
+  let bandHeight=0,bandFrame=0,observedToolbar=null;
+  const bandObserver=typeof ResizeObserver==='function'?new ResizeObserver(scheduleBand):null;
+  function measureBand(){
+    if(!screen.classList.contains('entry-home'))return false;
+    const toolbar=screen.querySelector('.entry-home-toolbar');
+    if(!toolbar)return false;
+    if(toolbar!==observedToolbar){if(observedToolbar)bandObserver?.unobserve(observedToolbar);observedToolbar=toolbar;bandObserver?.observe(toolbar);}
+    const rect=toolbar.getBoundingClientRect(),bottom=Math.ceil(rect.bottom+10);
+    if(!rect.height||bottom===bandHeight)return false;
+    bandHeight=bottom;field.style.setProperty('--finai-ny-topband-height',bottom+'px');return true;
+  }
+  function scheduleBand(){
+    if(bandFrame)return;
+    bandFrame=requestAnimationFrame(()=>{bandFrame=0;if(measureBand()&&active()&&ready&&!mq.matches&&size())draw();});
+  }
   const vs=`attribute vec2 a_pos;
 void main(){gl_Position=vec4(a_pos,0.0,1.0);}
 `;
@@ -2832,7 +2853,9 @@ void main() {
   if(mq.addEventListener)mq.addEventListener('change',sync);else if(mq.addListener)mq.addListener(sync);
   const observer=new MutationObserver(sync);
   observer.observe(document.body,{attributes:true,attributeFilter:['class']});
-  observer.observe(screen,{attributes:true,attributeFilter:['class']});
+  observer.observe(screen,{attributes:true,attributeFilter:['class'],childList:true});
+  screen.addEventListener('scroll',scheduleBand,{passive:true});
+  if(bandObserver){bandObserver.observe(screen);const header=document.querySelector('.app>.hdr');if(header)bandObserver.observe(header);const greeting=document.getElementById('finai-ny-greeting');if(greeting)bandObserver.observe(greeting);}
   sync();
 })();
 
