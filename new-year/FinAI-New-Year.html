@@ -656,6 +656,11 @@ body.entry-active:not(.finai-ny-no-holiday):not(.finai-ny-no-banner):has(.entry-
 @media(prefers-reduced-motion:reduce){.finai-ny-globe.finai-ny-is-shaking{animation:none;}}
 
 
+/* Home filter/action bar stays directly below header and greeting during scrolling. */
+.entry-home .entry-home-toolbar{position:sticky;top:12px;z-index:12;isolation:isolate;}
+.entry-home .entry-home-toolbar.is-pinned::before{content:"";position:absolute;z-index:-1;inset:-12px -30px -10px;background:var(--bg);box-shadow:0 8px 12px -10px #20395236;pointer-events:none;}
+@media(max-width:760px){.entry-home .entry-home-toolbar{top:8px}.entry-home .entry-home-toolbar.is-pinned::before{inset:-8px -16px -10px;}}
+
 /* FinAI · Editable home widgets and service cards */
 .entry-service-hit{display:flex;align-items:center;gap:inherit;width:100%;height:100%;padding:0 16px 0 0;background:none;border:0;text-align:left;color:inherit;font:inherit;min-width:0}
 button.entry-service-hit{cursor:pointer}
@@ -2379,7 +2384,11 @@ entryScreen.addEventListener('click',ev=>{
  const anchor=ev.target.closest('[data-home-kebab],[data-home-add]');
  if(anchor&&entryScreen.classList.contains('entry-home')){ev.preventDefault();ev.stopPropagation();showEntryHomeLayoutMenu(anchor);}
 });
-entryScreen.addEventListener('scroll',()=>closeEntryHomeLayoutMenu(),{passive:true});
+entryScreen.addEventListener('scroll',()=>{
+  closeEntryHomeLayoutMenu();
+  const toolbar=entryScreen.querySelector('.entry-home-toolbar');
+  if(toolbar)toolbar.classList.toggle('is-pinned',entryScreen.scrollTop>2);
+},{passive:true});
 document.addEventListener('pointerdown',ev=>{if(entryHomeMenu&&!entryHomeMenu.contains(ev.target)&&!entryHomeAnchor?.contains(ev.target))closeEntryHomeLayoutMenu();},{passive:true});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&entryHomeMenu)closeEntryHomeLayoutMenu(true);});
 window.addEventListener('resize',()=>closeEntryHomeLayoutMenu(),{passive:true});
