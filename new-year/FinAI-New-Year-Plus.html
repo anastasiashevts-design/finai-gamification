@@ -813,8 +813,8 @@ body:not(.finai-ny-no-holiday) .app>.hdr #finai-ny-menu-button{
   border:0!important;border-radius:10px!important;background:rgba(173,185,194,.22)!important;box-shadow:none!important;
   color:var(--ink);transition:width .22s cubic-bezier(.2,.7,.25,1),background .16s;overflow:hidden;
 }
-.app>.hdr #finai-ny-menu-button:is(:hover,:focus-visible,:active,[aria-expanded=true]){background:rgba(173,185,194,.32)!important;}
-.app>.hdr #finai-ny-menu-button[aria-expanded=true]{width:284px;}
+body .app>.hdr #finai-ny-menu-button:is(:hover,:focus-visible,:active,[aria-expanded=true]){background:rgba(173,185,194,.32)!important;}
+body .app>.hdr #finai-ny-menu-button[aria-expanded=true]{width:284px;}
 .finai-ny-avatar-disc{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:50%;background:#c7e3f6;transition:background .16s;}
 .finai-ny-avatar-disc:hover{background:#b8dcf1;}
 .finai-ny-default-initials{color:var(--accent-ink);}
@@ -822,7 +822,7 @@ body:not(.finai-ny-no-holiday) .app>.hdr #finai-ny-menu-button{
 #finai-ny-menu-button[aria-expanded=true] .finai-ny-profile-name{opacity:1;max-width:220px;margin:0 8px 0 12px;}
 .finai-ny-profile-arrow{margin-left:auto;width:18px;height:18px;flex:0 0 18px;transition:transform .18s;color:var(--ink2);}
 #finai-ny-menu-button[aria-expanded=true] .finai-ny-profile-arrow{transform:rotate(180deg);}
-@media(max-width:760px){.app>.hdr #finai-ny-menu-button[aria-expanded=true]{width:min(220px,54vw);}}
+@media(max-width:760px){body .app>.hdr #finai-ny-menu-button[aria-expanded=true]{width:min(220px,54vw);}}
 @media(prefers-reduced-motion:reduce){#finai-ny-menu-button,.finai-ny-profile-name,.finai-ny-profile-arrow{transition:none!important;}}
 </style>
 </head>
