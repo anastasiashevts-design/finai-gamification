@@ -651,6 +651,25 @@ body.entry-active:not(.finai-ny-no-holiday):not(.finai-ny-no-banner):has(.entry-
 }
 @media(prefers-reduced-motion:reduce){.finai-ny-globe.finai-ny-is-shaking{animation:none;}}
 
+
+/* FinAI · Editable home widgets and service cards */
+.entry-service-hit{display:flex;align-items:center;gap:inherit;width:100%;height:100%;padding:0 16px 0 0;background:none;border:0;text-align:left;color:inherit;font:inherit;min-width:0}
+button.entry-service-hit{cursor:pointer}
+.entry-service:has(button.entry-service-hit:hover){outline-color:#9dd3f6;background:#f8fcff;box-shadow:0 3px 12px #199af015}
+.entry-service-hit:focus-visible{outline:2px solid #0B7ECB;outline-offset:2px;border-radius:8px}
+.entry-card-menu{display:grid;place-items:center;width:28px;height:28px;right:5px;top:5px;border:0;background:transparent;border-radius:7px;padding:0;cursor:pointer;z-index:1;color:var(--ink2)}
+.entry-card-menu:hover,.entry-card-menu:focus-visible,.entry-card-menu[aria-expanded=true]{background:rgba(173,185,194,.22);color:var(--ink);outline:0}
+.entry-widget h2{padding-right:23px}
+.entry-widget .entry-card-menu{right:7px;top:7px}
+.entry-home-add-widget{min-width:36px;justify-content:center}
+.entry-home-popover{position:fixed;z-index:115;min-width:205px;max-width:min(320px,calc(100vw - 16px));max-height:min(360px,calc(100dvh - 16px));overflow:auto;padding:6px;background:#fff;border:1px solid var(--line2);border-radius:11px;box-shadow:0 8px 24px #20395224}
+.entry-home-popover-title{font-size:12px;font-weight:600;color:var(--ink2);padding:8px 10px 3px}
+.entry-home-popover-empty{font-size:13px;padding:10px;color:var(--ink2)}
+.entry-home-popover button{width:100%;display:flex;align-items:center;gap:9px;border:0;border-radius:7px;min-height:36px;padding:8px 10px;background:transparent;color:var(--ink);font:inherit;font-size:13px;text-align:left;cursor:pointer}
+.entry-home-popover button svg{flex:none}
+.entry-home-popover button:hover,.entry-home-popover button:focus-visible{background:rgba(173,185,194,.22);outline:none}
+.entry-home-popover button.entry-home-remove{color:#ba4355}
+
 /* FinAI · Living Aurora: a GPU light field with a lightweight CSS fallback. */
 body.entry-active:has(.entry-screen.entry-home){background-color:var(--bg);isolation:isolate;}
 #finai-ny-aurora-field{
@@ -2194,7 +2213,7 @@ const entryHeader=document.querySelector('.app>.hdr');
 let entryPage='initiatives';
 let entryMenuOpen=false;
 const entryStatic=(label,icon='',extra='')=>'<span class="hbtn mock '+extra+'">'+(icon?ic(icon,16):'')+label+'</span>';
-const entryKebab=()=>'<span class="entry-card-menu" aria-hidden="true">'+ic('kebab',15)+'</span>';
+const entryKebab=(title)=>'<button type="button" class="entry-card-menu" data-home-kebab aria-haspopup="menu" aria-expanded="false" aria-label="Меню: '+esc(title.replace(/<[^>]*>/g,''))+'">'+ic('kebab',15)+'</button>';
 const entryInitiatives=()=>bizReports().filter(r=>r.area==='Инициативы').map(r=>r.n);
 const entryReportOptions=()=>entryInitiatives().map(n=>'<button type="button" role="menuitem" data-entry-report="'+esc(n.code)+'">'+esc(n.name)+'</button>').join('');
 function entryInitiativesScreen(){
@@ -2212,25 +2231,102 @@ function entryServiceIcon(type){
  const paths={reports:'<rect x="6" y="5" width="24" height="26" rx="3"/><path d="M6 13h24M14 5v26M6 21h24M6 27h24"/>',initiatives:'<path d="M13 24h11M14 28h9M16 32h5M12 20c-9-12 11-23 17-10 3 7-4 11-4 14H13"/><path d="m13 14 5 6 8-12"/>',costs:'<rect x="7" y="5" width="23" height="27" rx="4"/><path d="M13 10h11v10H13zM13 26h11"/>',models:'<path d="m5 13 8-7h12l8 7-14 19zM5 13h28M13 6l6 26 6-26"/>',pilots:'<path d="M14 26h11l3 5H11zM17 24V9a4 4 0 0 1 8 0v15M17 15h8M14 31h15"/><path d="M20 9h2"/>',methods:'<path d="M5 15h8a4 4 0 1 1 7 0h8v8a4 4 0 1 1 0 7v4H6v-9a4 4 0 1 1-1-10z"/>'};
  return ENTRY_ICONS[type]?'<img class="entry-service-image" src="'+ENTRY_ICONS[type]+'" alt="" width="48" height="48" draggable="false">':'<svg width="34" height="34" viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths[type]+'</svg>';
 }
-const entryWidget=(title,subtitle,content,cls='')=>'<section class="entry-widget '+cls+'">'+entryKebab()+'<h2>'+title+'</h2>'+(subtitle?'<p class="muted">'+subtitle+'</p>':'')+content+'</section>';
+const entryWidget=(key,title,subtitle,content,cls='')=>'<section class="entry-widget '+cls+'" data-home-item="widget:'+key+'" data-home-title="'+esc(title.replace(/<[^>]*>/g,''))+'">'+entryKebab(title)+'<h2>'+title+'</h2>'+(subtitle?'<p class="muted">'+subtitle+'</p>':'')+content+'</section>';
 function entryHomeScreen(){
  const services=[['reports','Отчёты'],['initiatives','Модуль инициатив'],['costs','Линейные расходы'],['models','Финансовые модели'],['pilots','Пилоты'],['methods','Методики премирования']];
  const legend='<div class="entry-legend"><span style="--c:#b49be5">Направление ПАО</span><span style="--c:#d99d9c">Направление ПАО</span><span style="--c:#79bdd9">Направление ПАО</span><span style="--c:#9c87c7">Прочее</span></div>';
  const stacked=(a,b,c,d)=>'<div class="entry-stacked"><i style="--w:'+a+'%;--c:#b49be5"></i><i style="--w:'+b+'%;--c:#d99d9c"></i><i style="--w:'+c+'%;--c:#79bdd9"></i><i style="--w:'+d+'%;--c:#9c87c7"></i></div>';
- const dates=entryWidget('Ключевые даты','', '<div class="entry-timeline"><div class="entry-timeline-item"><span class="entry-stage">Текущий этап</span><p>Осенняя стратегическая сессия на Алтае.<br>Разработка и обсуждение стратегии развития технологического комплекса</p><small>09 сентября — 18 сентября</small></div><div class="entry-timeline-item"><span class="entry-stage">Следующий этап</span><p>Предварительное рассмотрение бизнес-планов ББ и ФБ в Департаменте финансов</p><small>20 сентября — 12 октября</small></div></div>','wide dates');
- const headcount=entryWidget('Численность','БП 2027','<span class="entry-tag">Общая</span><div class="entry-big-value">1 234,34 <small>ПШЕ</small></div><div class="entry-compare">vs БП 2026 <b>−230,12 ПШЕ</b></div>');
- const budget=entryWidget('Бюджет','БП 2027','<span class="entry-tag">Затраты на вендоров</span><div class="entry-big-value">45 467,34 <small>млн</small></div><div class="entry-compare">vs БП 2026 <b>−1 234,12 млн</b></div>');
- const approval=entryWidget('У вас на согласовании','БП 2027','<div class="entry-big-value">198 <small>инициатив</small></div><p class="entry-compare">Всего 497 инициатив</p>');
- const tasks=entryWidget('Мои задачи','','<div class="entry-task"><div class="entry-task-meta"><span>Инициативы · 10</span><em>02.09.2026</em></div>Согласовать инициативу по продукту Фронт платформы финансовых сервисов</div><div class="entry-task"><div class="entry-task-meta"><span>Инициативы · 10</span><span>15.09.2026</span></div>Согласовать инициативу по продукту Фронт платформы финансовых сервисов</div><div class="entry-carousel-dots">'+Array(8).fill('<i></i>').join('')+'</div>');
- const benchmark=entryWidget('Бенчмаркинг','',legend+'<div class="entry-benchmark"><div><div class="entry-benchmark-label"><span>Моя численность</span><span>11%　29%　51%　19%</span></div>'+stacked(11,29,41,19)+'</div><div><div class="entry-benchmark-label"><span>Отчётность и аналитика</span><span>24%　36%　28%　32%</span></div>'+stacked(24,26,28,22)+'</div></div>','wide row-two');
- const chart=entryWidget('Бюджет по кварталам <span class="muted">млн руб.</span>','За плановый 2026 год','<div class="entry-chart">'+[[37,'37 345','Q1'],[76,'415 123','Q2'],[25,'205 143','Q3'],[3,'375','Q4']].map(([h,v,q])=>'<div class="entry-bar" style="--h:'+h+'%"><b>'+v+'</b><small>'+q+'</small></div>').join('')+'</div>','wide row-two chart');
- const pilots=entryWidget('Пилоты','БП 2026','<div class="entry-pilot-grid">'+[['1 234','В работе','#5e9ec0','Fast track: 12'],['123 987','Запущено','#609770','Fast track: 4'],['1 234','На согласовании','#c58d68','Fast track: 76'],['123 987','Завершено','#7d90a9','Fast track: 1 234']].map(([v,s,c,t])=>'<div class="entry-pilot-cell"><b>'+v+'</b><span class="entry-pilot-status" style="--c:'+c+'">'+s+'</span><small>'+t+'</small></div>').join('')+'</div>','wide row-two');
- const effect=entryWidget('Финансовый эффект по блокам и трайбам','БП 2027 · млн руб.','<table class="entry-mini-table"><thead><tr><th>Название</th><th>Финансовый эффект</th></tr></thead><tbody>'+['⌄　Финансы','　Digital Accounting','　Digital Finance','　Digital Reporting','　Digital Tax'].map(t=>'<tr><td>'+t+'</td><td>999 999 999</td></tr>').join('')+'</tbody></table>','wide row-three');
- const staff=entryWidget('Численность <span class="muted">ПШЕ</span>','', '<div class="entry-legend"><span style="--c:#9fcbd5">БП 2026</span><span style="--c:#dfa0ab">Рост в сравнении с БП 2026</span></div><div class="entry-hbars">'+[['Process Mining',80],['Text',90],['Text',65],['Process Mining',75],['Каркас',54]].map(([t,v])=>'<div class="entry-hbar"><span>'+t+'</span><div class="entry-hbar-track" style="--w:'+v+'%"></div></div>').join('')+'</div>','wide row-three');
- const status=entryWidget('Статус защит','БП 2027, предварительная защита в ДФ','<div class="entry-status-grid"><div class="entry-status-cell">Защитили бюджет<b>65%</b><div class="entry-progress"></div></div><div class="entry-status-cell">Свод по заключениям служб<b>54　35　12</b><span class="muted">Согласовано · На замечаниях</span></div><div class="entry-status-cell">Следующая защита<b>КИБ</b><span class="muted">16.10.26, 10:00</span></div><div class="entry-status-cell">Технологии · Финансы<b>8　　5</b><span class="muted">Не согласовано</span></div></div>','wide row-three');
- return '<h1 class="entry-sr-only">Главная страница</h1><div class="entry-home-toolbar">'+entryStatic('','plus')+'<div class="entry-tabs mock"><span class="active">Мой стол　⋮</span><span>Планирование</span><span>Учёт</span></div>'+entryStatic('Фильтры','sliders')+'<span class="entry-push"></span>'+entryStatic('Добавить сервис','','entry-primary')+'</div>'+
-  '<div class="entry-service-grid">'+services.map(([type,label])=>(type==='reports'||type==='initiatives'?'<button type="button" class="entry-service" id="entry-home-'+type+'">':'<div class="entry-service mock">')+'<span class="entry-service-icon '+type+'">'+entryServiceIcon(type)+'</span><span class="entry-service-label">'+label+'</span>'+entryKebab()+(type==='reports'||type==='initiatives'?'</button>':'</div>')).join('')+'</div><div class="entry-dashboard">'+dates+headcount+budget+approval+tasks+benchmark+chart+pilots+effect+staff+status+'</div>';
+ const dates=entryWidget('dates','Ключевые даты','', '<div class="entry-timeline"><div class="entry-timeline-item"><span class="entry-stage">Текущий этап</span><p>Осенняя стратегическая сессия на Алтае.<br>Разработка и обсуждение стратегии развития технологического комплекса</p><small>09 сентября — 18 сентября</small></div><div class="entry-timeline-item"><span class="entry-stage">Следующий этап</span><p>Предварительное рассмотрение бизнес-планов ББ и ФБ в Департаменте финансов</p><small>20 сентября — 12 октября</small></div></div>','wide dates');
+ const headcount=entryWidget('headcount','Численность','БП 2027','<span class="entry-tag">Общая</span><div class="entry-big-value">1 234,34 <small>ПШЕ</small></div><div class="entry-compare">vs БП 2026 <b>−230,12 ПШЕ</b></div>');
+ const budget=entryWidget('budget','Бюджет','БП 2027','<span class="entry-tag">Затраты на вендоров</span><div class="entry-big-value">45 467,34 <small>млн</small></div><div class="entry-compare">vs БП 2026 <b>−1 234,12 млн</b></div>');
+ const approval=entryWidget('approval','У вас на согласовании','БП 2027','<div class="entry-big-value">198 <small>инициатив</small></div><p class="entry-compare">Всего 497 инициатив</p>');
+ const tasks=entryWidget('tasks','Мои задачи','','<div class="entry-task"><div class="entry-task-meta"><span>Инициативы · 10</span><em>02.09.2026</em></div>Согласовать инициативу по продукту Фронт платформы финансовых сервисов</div><div class="entry-task"><div class="entry-task-meta"><span>Инициативы · 10</span><span>15.09.2026</span></div>Согласовать инициативу по продукту Фронт платформы финансовых сервисов</div><div class="entry-carousel-dots">'+Array(8).fill('<i></i>').join('')+'</div>');
+ const benchmark=entryWidget('benchmark','Бенчмаркинг','',legend+'<div class="entry-benchmark"><div><div class="entry-benchmark-label"><span>Моя численность</span><span>11%　29%　51%　19%</span></div>'+stacked(11,29,41,19)+'</div><div><div class="entry-benchmark-label"><span>Отчётность и аналитика</span><span>24%　36%　28%　32%</span></div>'+stacked(24,26,28,22)+'</div></div>','wide row-two');
+ const chart=entryWidget('chart','Бюджет по кварталам <span class="muted">млн руб.</span>','За плановый 2026 год','<div class="entry-chart">'+[[37,'37 345','Q1'],[76,'415 123','Q2'],[25,'205 143','Q3'],[3,'375','Q4']].map(([h,v,q])=>'<div class="entry-bar" style="--h:'+h+'%"><b>'+v+'</b><small>'+q+'</small></div>').join('')+'</div>','wide row-two chart');
+ const pilots=entryWidget('pilots','Пилоты','БП 2026','<div class="entry-pilot-grid">'+[['1 234','В работе','#5e9ec0','Fast track: 12'],['123 987','Запущено','#609770','Fast track: 4'],['1 234','На согласовании','#c58d68','Fast track: 76'],['123 987','Завершено','#7d90a9','Fast track: 1 234']].map(([v,s,c,t])=>'<div class="entry-pilot-cell"><b>'+v+'</b><span class="entry-pilot-status" style="--c:'+c+'">'+s+'</span><small>'+t+'</small></div>').join('')+'</div>','wide row-two');
+ const effect=entryWidget('effect','Финансовый эффект по блокам и трайбам','БП 2027 · млн руб.','<table class="entry-mini-table"><thead><tr><th>Название</th><th>Финансовый эффект</th></tr></thead><tbody>'+['⌄　Финансы','　Digital Accounting','　Digital Finance','　Digital Reporting','　Digital Tax'].map(t=>'<tr><td>'+t+'</td><td>999 999 999</td></tr>').join('')+'</tbody></table>','wide row-three');
+ const staff=entryWidget('staff','Численность <span class="muted">ПШЕ</span>','', '<div class="entry-legend"><span style="--c:#9fcbd5">БП 2026</span><span style="--c:#dfa0ab">Рост в сравнении с БП 2026</span></div><div class="entry-hbars">'+[['Process Mining',80],['Text',90],['Text',65],['Process Mining',75],['Каркас',54]].map(([t,v])=>'<div class="entry-hbar"><span>'+t+'</span><div class="entry-hbar-track" style="--w:'+v+'%"></div></div>').join('')+'</div>','wide row-three');
+ const status=entryWidget('status','Статус защит','БП 2027, предварительная защита в ДФ','<div class="entry-status-grid"><div class="entry-status-cell">Защитили бюджет<b>65%</b><div class="entry-progress"></div></div><div class="entry-status-cell">Свод по заключениям служб<b>54　35　12</b><span class="muted">Согласовано · На замечаниях</span></div><div class="entry-status-cell">Следующая защита<b>КИБ</b><span class="muted">16.10.26, 10:00</span></div><div class="entry-status-cell">Технологии · Финансы<b>8　　5</b><span class="muted">Не согласовано</span></div></div>','wide row-three');
+ return '<h1 class="entry-sr-only">Главная страница</h1><div class="entry-home-toolbar">'+'<button type="button" class="hbtn entry-home-add-widget" data-home-add="widget" aria-haspopup="menu" aria-expanded="false" aria-label="Добавить виджет" title="Добавить виджет">'+ic('plus',16)+'</button><div class="entry-tabs mock"><span class="active">Мой стол　⋮</span><span>Планирование</span><span>Учёт</span></div>'+entryStatic('Фильтры','sliders')+'<span class="entry-push"></span>'+'<button type="button" class="hbtn entry-primary" data-home-add="service" aria-haspopup="menu" aria-expanded="false">Добавить сервис</button></div>'+
+  '<div class="entry-service-grid">'+services.map(([type,label])=>'<div class="entry-service" data-home-item="service:'+type+'" data-home-title="'+esc(label)+'">'+(type==='reports'||type==='initiatives'?'<button type="button" class="entry-service-hit" id="entry-home-'+type+'">':'<div class="entry-service-hit">')+'<span class="entry-service-icon '+type+'">'+entryServiceIcon(type)+'</span><span class="entry-service-label">'+label+'</span>'+(type==='reports'||type==='initiatives'?'</button>':'</div>')+entryKebab(label)+'</div>').join('')+'</div><div class="entry-dashboard">'+dates+headcount+budget+approval+tasks+benchmark+chart+pilots+effect+staff+status+'</div>';
 }
+/* FinAI · Local dashboard personalization. Hiding never deletes service data. */
+const entryHomeLayoutKey='finai:home-hidden-items:v1';
+let entryHomeHidden=new Set(),entryHomeMenu=null,entryHomeAnchor=null;
+try{
+ const value=JSON.parse(localStorage.getItem(entryHomeLayoutKey)||'[]');
+ if(Array.isArray(value))entryHomeHidden=new Set(value.filter(v=>typeof v==='string'&&/^(service|widget):[a-z]+$/.test(v)));
+}catch(_){}
+function saveEntryHomeLayout(){try{localStorage.setItem(entryHomeLayoutKey,JSON.stringify([...entryHomeHidden]));}catch(_){}}
+function getEntryHomeItems(){return [...entryScreen.querySelectorAll('[data-home-item]')];}
+function applyEntryHomeLayout(){
+ if(!entryScreen.classList.contains('entry-home'))return;
+ for(const item of getEntryHomeItems())item.hidden=entryHomeHidden.has(item.dataset.homeItem);
+ for(const grid of entryScreen.querySelectorAll('.entry-service-grid,.entry-dashboard')){
+  grid.hidden=![...grid.children].some(item=>!item.hidden);
+ }
+}
+function closeEntryHomeLayoutMenu(focus=false){
+ const anchor=entryHomeAnchor;
+ if(anchor)anchor.setAttribute('aria-expanded','false');
+ entryHomeMenu?.remove();entryHomeMenu=null;entryHomeAnchor=null;
+ if(focus&&anchor?.isConnected)anchor.focus({preventScroll:true});
+}
+function showEntryHomeLayoutMenu(anchor){
+ if(anchor===entryHomeAnchor){closeEntryHomeLayoutMenu(true);return;}
+ closeEntryHomeLayoutMenu();
+ const item=anchor.closest('[data-home-item]');
+ const kind=anchor.dataset.homeAdd;
+ let rows=[];
+ if(item){
+  rows=[{key:item.dataset.homeItem,label:'Удалить с главной',icon:'trash',remove:true,title:item.dataset.homeTitle}];
+ }else if(kind){
+  rows=getEntryHomeItems().filter(x=>x.dataset.homeItem.startsWith(kind+':')&&entryHomeHidden.has(x.dataset.homeItem))
+    .map(x=>({key:x.dataset.homeItem,label:x.dataset.homeTitle,icon:'plus',remove:false,title:x.dataset.homeTitle}));
+ }
+ const menu=document.createElement('div');menu.className='entry-home-popover';menu.setAttribute('role','menu');
+ menu.setAttribute('aria-label',item?'Действия с карточкой':kind==='widget'?'Добавить виджет':'Добавить сервис');
+ const title=kind==='widget'?'Добавить виджет':'Добавить сервис';
+ if(!item)menu.innerHTML='<div class="entry-home-popover-title">'+title+'</div>';
+ if(!rows.length)menu.insertAdjacentHTML('beforeend','<div class="entry-home-popover-empty" role="status">'+(kind==='widget'?'Все виджеты уже на главной':'Все сервисы уже на главной')+'</div>');
+ else rows.forEach((row,i)=>menu.insertAdjacentHTML('beforeend','<button type="button" role="menuitem" data-home-pick="'+i+'" class="'+(row.remove?'entry-home-remove':'')+'">'+ic(row.icon,16)+'<span>'+esc(row.label)+'</span></button>'));
+ document.body.appendChild(menu);entryHomeMenu=menu;entryHomeAnchor=anchor;
+ anchor.setAttribute('aria-expanded','true');
+ const r=anchor.getBoundingClientRect(),w=menu.offsetWidth,h=menu.offsetHeight;
+ menu.style.left=Math.max(8,Math.min(item?r.right-w:r.left,innerWidth-w-8))+'px';
+ menu.style.top=Math.max(8,r.bottom+6+h<=innerHeight-8?r.bottom+6:r.top-h-6)+'px';
+ menu.addEventListener('click',ev=>{
+  const b=ev.target.closest('[data-home-pick]');if(!b)return;
+  const row=rows[Number(b.dataset.homePick)];if(!row)return;
+  closeEntryHomeLayoutMenu();
+  if(row.remove){
+   entryHomeHidden.add(row.key);saveEntryHomeLayout();applyEntryHomeLayout();
+   const add=entryScreen.querySelector('[data-home-add="'+row.key.split(':')[0]+'"]');
+   add?.focus({preventScroll:true});
+   toast('Удалено с главной','Вернуть',()=>{entryHomeHidden.delete(row.key);saveEntryHomeLayout();applyEntryHomeLayout();});
+  }else{
+   entryHomeHidden.delete(row.key);saveEntryHomeLayout();applyEntryHomeLayout();
+   anchor.focus({preventScroll:true});
+  }
+ });
+ menu.addEventListener('keydown',ev=>{
+  const buttons=[...menu.querySelectorAll('button')];const i=buttons.indexOf(document.activeElement);
+  if(ev.key==='Escape'){ev.preventDefault();closeEntryHomeLayoutMenu(true);}
+  else if(['ArrowDown','ArrowUp','Home','End'].includes(ev.key)&&buttons.length){
+   ev.preventDefault();const n=ev.key==='Home'?0:ev.key==='End'?buttons.length-1:(i+(ev.key==='ArrowDown'?1:-1)+buttons.length)%buttons.length;buttons[n]?.focus();
+  }else if(ev.key==='Tab')closeEntryHomeLayoutMenu();
+ });
+ if(rows.length)menu.querySelector('button')?.focus({preventScroll:true});
+}
+entryScreen.addEventListener('click',ev=>{
+ const anchor=ev.target.closest('[data-home-kebab],[data-home-add]');
+ if(anchor&&entryScreen.classList.contains('entry-home')){ev.preventDefault();ev.stopPropagation();showEntryHomeLayoutMenu(anchor);}
+});
+entryScreen.addEventListener('scroll',()=>closeEntryHomeLayoutMenu(),{passive:true});
+document.addEventListener('pointerdown',ev=>{if(entryHomeMenu&&!entryHomeMenu.contains(ev.target)&&!entryHomeAnchor?.contains(ev.target))closeEntryHomeLayoutMenu();},{passive:true});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&entryHomeMenu)closeEntryHomeLayoutMenu(true);});
+window.addEventListener('resize',()=>closeEntryHomeLayoutMenu(),{passive:true});
+
 function closeEntryMenu(focus=false){
  entryMenuOpen=false;const button=document.getElementById('entry-goto'),menu=document.getElementById('entry-report-menu');
  if(button)button.setAttribute('aria-expanded','false');if(menu)menu.hidden=true;if(focus)button?.focus();
@@ -2240,17 +2336,18 @@ function setEntryHeader(active){
  entryHeader.querySelectorAll('button').forEach(button=>button.inert=active&&!button.closest('.finai-ny-usermenu-wrap,.finai-ny-brand'));
 }
 function showEntryScreen(mode='initiatives',push=false){
- setCatalogRole('biz');closeEntryMenu();
+ setCatalogRole('biz');closeEntryMenu();closeEntryHomeLayoutMenu();
  entryPage=mode;
  document.body.classList.add('entry-active');setEntryHeader(true);
  entryScreen.classList.toggle('entry-home',mode==='home');
  entryScreen.setAttribute('aria-label',mode==='home'?'Главная страница':'Модуль инициатив');
  entryScreen.innerHTML=mode==='initiatives'?entryInitiativesScreen():entryHomeScreen();
+ if(mode==='home')applyEntryHomeLayout();
  entryScreen.scrollTop=0;document.title=mode==='initiatives'?'FinAI · Модуль инициатив':'FinAI · Главная страница';
  if(push&&location.hash!=='#'+mode)try{history.pushState({entryPage:mode},'','#'+mode)}catch{}
 }
 function enterEntryCatalog(code=null,push=true){
- closeEntryMenu();document.body.classList.remove('entry-active');setEntryHeader(false);
+ closeEntryMenu();closeEntryHomeLayoutMenu();document.body.classList.remove('entry-active');setEntryHeader(false);
  setCatalogRole('biz');document.title='FinAI · Отчёты';
  if(push)try{history.pushState({entryCatalog:true,reportCode:code},'','#catalog')}catch{}
  if(code){const report=repByCode(code);if(report)openViewReport(report.id);}
@@ -2646,16 +2743,16 @@ void main() {
   const sc=sprite.getContext('2d');
   if(!sc)return;
   const gradient=sc.createRadialGradient(16,16,0,16,16,16);
-  gradient.addColorStop(0,'rgba(229,232,235,1)');
-  gradient.addColorStop(.58,'rgba(229,232,235,.96)');
-  gradient.addColorStop(.84,'rgba(229,232,235,.38)');
-  gradient.addColorStop(1,'rgba(229,232,235,0)');
+  gradient.addColorStop(0,'rgba(192,199,205,1)');
+  gradient.addColorStop(.58,'rgba(192,199,205,.96)');
+  gradient.addColorStop(.84,'rgba(192,199,205,.38)');
+  gradient.addColorStop(1,'rgba(192,199,205,0)');
   sc.fillStyle=gradient;sc.fillRect(0,0,32,32);
   function newFlake(y=rand(0,height)) {
-    const near=Math.random()<.15;
-    const r=near?rand(2.4,3.5):rand(.95,2.45);
+    const near=Math.random()<.19;
+    const r=near?rand(2.65,3.8):rand(1.1,2.7);
     return {x:rand(-8,width+8),y,r,fall:rand(8,22)+r*1.6,
-      drift:rand(2,8),phase:rand(0,Math.PI*2),opacity:rand(.44,.82),u:0,v:0};
+      drift:rand(2,8),phase:rand(0,Math.PI*2),opacity:rand(.60,.92),u:0,v:0};
   }
   function resize() {
     const w=Math.max(1,window.innerWidth),h=Math.max(1,window.innerHeight),ratio=Math.min(1.25,window.devicePixelRatio||1,Math.sqrt(1100000/(w*h)));
@@ -2664,7 +2761,7 @@ void main() {
     width=w;height=h;dpr=ratio;
     canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
     ctx.setTransform(dpr,0,0,dpr,0,0);
-    const count=clamp(Math.round(width*height/12800),26,125);
+    const count=clamp(Math.round(width*height/10600),30,145);
     if(oldW&&oldH) for(const f of flakes){f.x*=width/oldW;f.y*=height/oldH;}
     flakes=flakes.slice(0,count);
     while(flakes.length<count)flakes.push(newFlake());
