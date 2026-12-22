@@ -718,9 +718,9 @@ body.entry-active:has(.entry-screen.entry-home) .app>.hdr{position:relative;z-in
 body.entry-active:has(.entry-screen.entry-home) #finai-ny-greeting{z-index:13;}
 body.entry-active:not(.finai-ny-no-holiday):not(.finai-ny-no-aurora) .entry-home .entry-home-toolbar.is-pinned::before{background:transparent;box-shadow:none;}
 body.entry-active:has(.entry-screen.entry-home) .entry-home{padding-top:16px;}
-.entry-home .entry-home-toolbar{top:16px;}
+.entry-home .entry-home-toolbar{top:0;}
 .entry-home .entry-home-toolbar.is-pinned::before{inset:-16px -30px -10px;}
-@media(max-width:760px){.entry-home .entry-home-toolbar{top:16px}.entry-home .entry-home-toolbar.is-pinned::before{inset:-16px -16px -10px;}}
+@media(max-width:760px){.entry-home .entry-home-toolbar{top:0}.entry-home .entry-home-toolbar.is-pinned::before{inset:-16px -16px -10px;}}
 @media(prefers-reduced-motion:reduce){#finai-ny-aurora-field .finai-ny-aurora-fallback{animation:none;will-change:auto;}}
 
 /* FinAI · Interactive snow layer — Home only. */
@@ -2671,7 +2671,6 @@ restoreEntryRoute();
   }
   function stop(){if(raf)cancelAnimationFrame(raf);raf=0;last=0;}
   function sync(){
-    measureBand();
     if(!active()){stop();return;}
     if(!fit())return;
     render();
@@ -2839,6 +2838,7 @@ void main() {
     frame=requestAnimationFrame(tick);
   }
   function sync(){
+    measureBand();
     if(!active()){stop();return;}
     if(mq.matches){stop();field.classList.remove('finai-ny-gpu-ready');return;}
     if(!init()){failed=true;return;}
