@@ -824,6 +824,10 @@ body .app>.hdr #finai-ny-menu-button[aria-expanded=true]{width:284px;}
 #finai-ny-menu-button[aria-expanded=true] .finai-ny-profile-arrow{transform:rotate(180deg);}
 @media(max-width:760px){body .app>.hdr #finai-ny-menu-button[aria-expanded=true]{width:min(220px,54vw);}}
 @media(prefers-reduced-motion:reduce){#finai-ny-menu-button,.finai-ny-profile-name,.finai-ny-profile-arrow{transition:none!important;}}
+
+/* Keep the seasonal avatar on the PageAlert sky color; regular initials retain their original token. */
+body:not(.finai-ny-no-holiday) .finai-ny-avatar-disc{background:#D2EDFF;}
+body:not(.finai-ny-no-holiday) .finai-ny-avatar-disc:hover{background:#C9E8FC;}
 </style>
 </head>
 <body class="entry-active">
