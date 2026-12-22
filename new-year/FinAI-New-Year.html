@@ -533,7 +533,7 @@ button.entry-service:focus-visible{outline:2px solid var(--accent);outline-offse
 @keyframes finai-ny-header-spin{to{transform:rotate(360deg);}}
 
 /* Transparent photographic cat paw; fixed layer, never intercepts input. */
-.finai-ny-cat-paw{position:fixed;z-index:10000;width:clamp(40px,3.8vw,55px);height:auto;pointer-events:none;user-select:none;transform-origin:50% 98%;transform:translate(-50%,-100%) translateY(-105px);filter:drop-shadow(0 3px 4px #18354e28);}
+.finai-ny-cat-paw{position:fixed;z-index:10000;width:clamp(60px,5.6vw,80px);height:auto;pointer-events:none;user-select:none;transform-origin:50% 98%;transform:translate(-50%,-100%) translateY(-62px);filter:drop-shadow(0 3px 4px #18354e28);}
 @media(prefers-reduced-motion:reduce){.finai-ny-cat-paw{display:none!important;}}
 
 /* Ice Crystal: faceted transparent 3D asset and light refraction on hover. */
@@ -2474,11 +2474,11 @@ restoreEntryRoute();
     paw.style.top=(rect.top+rect.height*.70)+'px';
     document.body.append(paw);
     const motion=paw.animate([
-      {transform:'translate(-50%, -100%) translate(33px,-105px) rotate(25deg)',offset:0,easing:'cubic-bezier(.19,.64,.28,1)'},
-      {transform:'translate(-50%, -100%) translate(12px,-5px) rotate(19deg)',offset:.41,easing:'cubic-bezier(.4,0,.8,.55)'},
-      {transform:'translate(-50%, -100%) translate(2px,1px) rotate(5deg)',offset:.50,easing:'cubic-bezier(.2,.8,.3,1)'},
-      {transform:'translate(-50%, -100%) translate(-26px,-5px) rotate(-17deg)',offset:.65,easing:'cubic-bezier(.42,0,.75,.6)'},
-      {transform:'translate(-50%, -100%) translate(-36px,-105px) rotate(-24deg)',offset:1}
+      {transform:'translate(-50%, -100%) translate(14px,-62px) rotate(12deg)',offset:0,easing:'cubic-bezier(.19,.64,.28,1)'},
+      {transform:'translate(-50%, -100%) translate(7px,-5px) rotate(8deg)',offset:.41,easing:'cubic-bezier(.4,0,.8,.55)'},
+      {transform:'translate(-50%, -100%) translate(2px,1px) rotate(2deg)',offset:.50,easing:'cubic-bezier(.2,.8,.3,1)'},
+      {transform:'translate(-50%, -100%) translate(-12px,-5px) rotate(-8deg)',offset:.65,easing:'cubic-bezier(.42,0,.75,.6)'},
+      {transform:'translate(-50%, -100%) translate(-16px,-62px) rotate(-12deg)',offset:1}
     ],{duration:850,fill:'both'});
     pawMotion=motion;
     contactTimer=setTimeout(()=>{
