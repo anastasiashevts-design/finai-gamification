@@ -2235,7 +2235,7 @@ function closeEntryMenu(focus=false){
 }
 function setEntryHeader(active){
  entryHeader.inert=false;
- entryHeader.querySelectorAll('button').forEach(button=>button.inert=active&&!button.closest('.finai-ny-usermenu-wrap'));
+ entryHeader.querySelectorAll('button').forEach(button=>button.inert=active&&!button.closest('.finai-ny-usermenu-wrap,.finai-ny-brand'));
 }
 function showEntryScreen(mode='initiatives',push=false){
  setCatalogRole('biz');closeEntryMenu();
