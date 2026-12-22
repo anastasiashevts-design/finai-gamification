@@ -732,9 +732,11 @@ body.finai-ny-no-holiday .app>.hdr #finai-ny-menu-button:is(:hover,:focus-visibl
 .finai-ny-user-toggle:disabled{opacity:.45;cursor:default;pointer-events:none;}
 
 /* Developer handoff: prototype only. */
-#finai-dev-fab{display:none;position:fixed;right:max(24px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));z-index:92;align-items:center;gap:9px;background:#fff;color:#0B7ECB;border:1px solid #d5e4ec;box-shadow:0 5px 20px #213d5420;border-radius:12px;padding:11px 15px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+#finai-dev-fab{display:none;position:fixed;right:max(24px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));z-index:92;align-items:center;justify-content:center;gap:10px;background:#0074BF;color:#fff;border:1px solid #006DB5;box-shadow:0 0 0 3px #fff,0 6px 22px #0876bf45;border-radius:12px;min-height:48px;padding:13px 19px;font:inherit;font-size:14px;font-weight:650;line-height:20px;cursor:pointer;transition:background .16s,box-shadow .16s}
 body.entry-active:has(#entry-screen.entry-home) #finai-dev-fab{display:flex}
-#finai-dev-fab:hover{background:#edf7fd;border-color:#b4d9ee}
+#finai-dev-fab:hover{background:#0066A8;border-color:#0066A8;box-shadow:0 0 0 3px #fff,0 7px 24px #0876bf60}
+#finai-dev-fab>svg{width:20px;height:20px;flex:none}
+#finai-dev-fab:active{background:#055E96}
 #finai-dev-fab:focus-visible,#finai-dev-close:focus-visible{outline:2px solid #0B7ECB;outline-offset:3px}
 #finai-dev-dialog{position:fixed;inset:0;margin:auto;width:min(1020px,calc(100% - 32px));height:min(860px,calc(100dvh - 32px));max-width:none;max-height:none;border:1px solid #d7e3eb;border-radius:18px;padding:0;background:#F3F7F9;box-shadow:0 20px 70px #182f4940;overflow:hidden;color:#1b303b}
 #finai-dev-dialog[open]{display:flex;flex-direction:column}
@@ -744,7 +746,7 @@ body.entry-active:has(#entry-screen.entry-home) #finai-dev-fab{display:flex}
 .finai-dev-top a{color:#0B7ECB;font-size:13px;font-weight:600;text-decoration:none}
 #finai-dev-close{border:0;display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:rgba(173,185,194,.22);cursor:pointer;color:#22313a;flex:none;font-size:23px;line-height:1}
 #finai-dev-frame{width:100%;flex:1;min-height:0;border:0;background:#F3F7F9}
-@media(max-width:560px){#finai-dev-fab{right:12px;bottom:12px;padding:10px 12px;font-size:12px}#finai-dev-dialog{height:calc(100dvh - 16px);width:calc(100% - 16px);border-radius:12px}.finai-dev-top{padding:8px 10px}.finai-dev-top strong{font-size:13px}.finai-dev-top a{font-size:11px}}
+@media(max-width:560px){#finai-dev-fab{right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));min-height:44px;padding:11px 15px;font-size:13px}#finai-dev-dialog{height:calc(100dvh - 16px);width:calc(100% - 16px);border-radius:12px}.finai-dev-top{padding:8px 10px}.finai-dev-top strong{font-size:13px}.finai-dev-top a{font-size:11px}}
 
 </style>
 </head>
