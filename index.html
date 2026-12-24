@@ -473,6 +473,60 @@ div.tcard{cursor:default}div.tcard:hover{transform:none;box-shadow:none}
 
 .avbtn{position:relative;border:0;background:none;padding:0;border-radius:50%;display:inline-grid}.avbtn i{position:absolute;right:-2px;bottom:-2px;width:20px;height:20px;border-radius:50%;background:var(--surface);box-shadow:0 1px 4px rgba(19,24,27,.2);font-style:normal;font-size:11px;display:grid;place-items:center;color:var(--accent-ink)}.avbtn:hover .avc{filter:brightness(.97)}
 </style>
+<style>
+.catalog{display:grid;grid-template-columns:minmax(0,1fr) clamp(275px,20vw,380px);gap:16px;align-items:start}
+.catalog .grid,.levelview .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.levelview{max-width:1000px;margin:auto}
+.levelview .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.levelview h3,.levelview .toolbar{margin:18px 0 12px}
+.levelview .hist{padding:8px 20px}
+.cabhero{display:flex;align-items:center;gap:24px;background:linear-gradient(110deg,#c7effc,#edf2ff);padding:16px 6%;border-radius:24px;margin-bottom:16px}
+.cabhero.latest{background:linear-gradient(105deg,#e2f3ff,#fff);padding:16px 28px}
+.cabhero img{width:128px;height:128px;object-fit:contain}
+.cabhero h2{font-size:22px;margin:6px 0}
+.cabhero p{color:var(--ink2);margin:6px 0 12px}
+.cabhero .btn{margin-left:auto;border-radius:24px}
+.grid .ach{min-width:0;flex-direction:column;align-items:stretch;gap:10px;border-radius:18px;min-height:276px}
+.grid .ach img{height:124px;width:100%;flex:0 0 124px}
+.ach>div{display:flex;flex-direction:column}
+.ach h4{font-size:17px}
+.ach p{font-size:14px;margin:5px 0 12px}
+.ach .foot{justify-content:space-between}
+.ach .pbar,.ach p+.foot{margin-top:auto}
+.ach .badge.sm{border-radius:18px;height:26px}
+.ach:not(.lock) .foot span:last-child{color:#0678ca;background:#e1f2ff}
+.ach.earned{box-shadow:inset 0 0 0 2px #299fff}
+.summary{padding:24px;border-radius:24px}
+.summary p,.summary button[aria-pressed=true]{background:#e6f4ff}
+.summary p{padding:16px;border-radius:14px;margin-bottom:24px}
+.summary h4{margin-bottom:14px}
+.summary button{border:none;background:transparent;width:100%;display:flex;justify-content:space-between;padding:14px;border-radius:12px;color:inherit;font:inherit}
+.summary button:hover{background:#eff5fa}
+.summary span,.donut{color:var(--ink2)}
+.donut{margin:26px auto;width:176px;height:176px;padding:10px;border-radius:50%;background:conic-gradient(#189bff var(--part),#ecf0f3 0)}
+.donut div{background:white;border-radius:50%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.donut b{font-size:26px;color:var(--ink)}
+.application{padding:0;grid-template-columns:minmax(0,1fr) 310px}
+.sheet{padding:28px;overflow-wrap:anywhere}
+.sheet>div{flex-wrap:wrap}
+.reqline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--ink2);border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:22px}
+.reqline span:first-child{margin-left:auto}
+.reqdata{padding:24px 0 36px}
+.reqdata h3{background:#eef2f5;padding:10px 16px;border-radius:10px;font-size:15px;margin-bottom:12px}
+.application small{display:block;color:var(--ink2);margin:14px 0 5px;font-size:13px}
+.application .aside{background:transparent;position:static}
+.application .aside img{width:105px}
+.flow ol{list-style:none;padding:0 0 0 5px;margin:20px 0}
+.flow li{position:relative;border-left:2px solid #ccd5da;padding:0 0 26px 20px;color:var(--ink3)}
+.flow li:last-child{border:0;padding-bottom:0}
+.flow li:before{content:'';position:absolute;left:-6px;top:4px;width:10px;height:10px;border-radius:50%;background:currentColor}
+.flow .active{color:#079643;border-color:currentColor}
+.flow .pending{color:#c55b09}
+@media(max-width:1580px){.catalog .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1250px){.catalog .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:970px){.catalog,.application{grid-template-columns:1fr}.summary{grid-row:1}.summary button{width:auto;display:inline-flex;gap:8px}.donut{display:none}.summary p{margin:8px 0}.levelview .grid{grid-template-columns:1fr 1fr}.cabhero{flex-wrap:wrap;gap:10px}.sheet{padding:16px}}
+@media(max-width:620px){.catalog .grid,.levelview .grid{grid-template-columns:1fr}.cabhero img{width:80px;height:80px}.summary{padding:14px}.summary button{padding:9px}.cabhero .btn{margin:0}.reqline span:first-child{margin:0}}
+</style>
 </head>
 <body>
 
@@ -974,7 +1028,7 @@ function formPct(){const f=UI.form;return FIELDS.filter(([k])=>k==='file'?f.file
 function vForm(){
   const f=UI.form,n=formPct(),pct=Math.round(n/FIELDS.length*100);
   const first=!S.requests;
-  $('#view').innerHTML=`<div class="card form"><div><h2 style="font-size:18px;margin-bottom:16px">Новая заявка</h2><div class="fields">
+  $('#view').innerHTML=`<div class="form application"><div class="card sheet"><div class="reqline">Заявки　›　Создание <span class="badge b-def">Черновик</span></div><h2 style="font-size:18px;margin-bottom:16px">Новая заявка</h2><div class="fields">
    <label class="f ${f.type?'done':''}"><span>Тип заявки</span><select data-f="type"><option value="">Выберите</option>${['Бюджетная','Закупка','Командировка'].map(o=>`<option ${f.type===o?'selected':''}>${o}</option>`).join('')}</select></label>
    <label class="f ${f.cfo?'done':''}"><span>ЦФО</span><select data-f="cfo"><option value="">Выберите</option>${['Финансы','ИТ','Логистика','Маркетинг'].map(o=>`<option ${f.cfo===o?'selected':''}>${o}</option>`).join('')}</select></label>
    <label class="f full ${f.name?'done':''}"><span>Название</span><input type="text" data-f="name" value="${esc(f.name||'')}" placeholder="Например, бюджет на обучение команды"></label>
@@ -982,23 +1036,28 @@ function vForm(){
    <span></span>
    <label class="f full ${f.why?'done':''}"><span>Обоснование</span><textarea rows="3" data-f="why" placeholder="Зачем нужна заявка и какой эффект ожидается">${esc(f.why||'')}</textarea></label>
    <label class="check full"><input type="checkbox" data-f="file" ${f.file?'checked':''}> Расчёт экономического эффекта приложен</label>
-   </div><div style="display:flex;gap:8px;margin-top:20px"><button class="btn pri" id="submit" ${n>=5?'':'disabled'} style="min-width:170px">Отправить заявку</button><button class="btn sec" id="cancel">Отмена</button><button class="btn ghost" id="autofill">Заполнить пример</button></div></div>
-   <aside class="aside" aria-live="polite"><b>Заполнено ${n} из ${FIELDS.length}</b><div class="pbar ${n===FIELDS.length?'pos':''}"><i style="width:${pct}%"></i></div>
+   </div><div style="display:flex;gap:8px;margin-top:20px"><button class="btn pri" id="submit" ${FIELDS.every(([k])=>k==='file'||String(f[k]||'').trim())?'':'disabled'} style="min-width:170px">Отправить заявку</button><button class="btn sec" id="cancel">Отмена</button><button class="btn ghost" id="autofill">Заполнить пример</button></div></div>
+   <aside class="aside" aria-live="polite">${timeline(false)}<b>Заполнено ${n} из ${FIELDS.length}</b><div class="pbar ${n===FIELDS.length?'pos':''}"><i style="width:${pct}%"></i></div>
    <img src="${IMG(n===FIELDS.length?'finni_done':'finni_empty')}" alt="" style="transform:scale(${n===FIELDS.length?1.05:.95})">
-   <p class="hint">${n===FIELDS.length?'Всё на месте — заявка с полным расчётом проходит маршрут быстрее.':n>=5?'Можно отправлять. Приложите расчёт, чтобы избежать возврата.':'Заполните обязательные поля — Финни подскажет, когда всё готово.'}</p>
+   <p class="hint">${n===FIELDS.length?'Всё на месте — заявка с полным расчётом проходит маршрут быстрее.':FIELDS.every(([k])=>k==='file'||String(f[k]||'').trim())?'Можно отправлять. Приложите расчёт, чтобы избежать возврата.':'Заполните обязательные поля — Финни подскажет, когда всё готово.'}</p>
    <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="badge sm b-pos">+10 за заявку</span>${first?'<span class="badge sm b-acc">+50 за первую</span>':''}</div></aside></div>`;
 }
+function timeline(sent){
+ return `<div class="flow"><b>Маршрут согласования</b><ol><li class="active">${sent?'Отправлено':'Черновик'}<small>Заявитель · Мария Котова</small></li><li class="${sent?'pending':''}">На согласовании<small>Руководитель ЦФО</small><small>Финансовый директор</small></li><li>Согласовано</li></ol></div>`;
+}
 function vSent(){
-  const r=UI.sent;
-  $('#view').innerHTML=`<div class="card sent"><img src="${IMG('finni_done')}" alt="Финни радуется" style="animation:hop 1400ms var(--e-spring)">
-   <h2 style="font-size:22px">Заявка ${r.id} отправлена</h2><p style="color:var(--ink2)">«${esc(r.name)}» ушла на согласование руководителю ЦФО. Статус можно отслеживать в реестре.</p>
-   <div class="route" style="justify-content:center"><span class="step done">✓ Создана</span><span class="arrow"></span><span class="step cur">Руководитель ЦФО</span><span class="arrow"></span><span class="step">Финансовый директор</span><span class="arrow"></span><span class="step">Утверждена</span></div>
-   <div style="display:flex;gap:8px;margin-top:6px"><button class="btn pri" id="toreg">В реестр заявок</button><button class="btn sec" id="newreq">Создать ещё</button></div></div>`;
+ const r=UI.sent;
+ $('#view').innerHTML=`<div class="form application"><div class="card sheet"><div class="reqline">Заявки　›　${r.id} <span class="badge b-acc">На согласовании</span><span class="badge b-pos">✓ Отправлено</span></div>
+ <h2>${esc(r.name)}</h2><div class="reqdata"><h3>Основная информация</h3>
+ <div class="fields">${[['Тип заявки',r.type],['ЦФО',r.cfo],['Сумма',r.sum],['Расчёт экономического эффекта',r.file?'Приложен':'Не приложен']].map(([k,v])=>`<div><small>${k}</small>${esc(v||'—')}</div>`).join('')}</div>
+ <small>Обоснование</small>${esc(r.why||'—')}</div>
+ <div class="toolbar"><button class="btn pri" id="toreg">В реестр заявок</button><button class="btn sec" id="newreq">Создать ещё</button></div></div>
+ <aside class="aside">${timeline(true)}<button class="btn chip" data-go="cab">Мои достижения</button></aside></div>`;
 }
 function submitReq(btn){
   btn.disabled=true;btn.style.opacity=1;btn.innerHTML='<span class="spin"></span>Отправляем';
   setTimeout(()=>{
-    const f=UI.form;const r={id:'ЗК-'+(S.seq++),name:f.name,type:f.type,sum:fmt(+f.sum||0)+' ₽',st:'На согласовании',mine:true,isNew:true};
+    const f=UI.form;const r={id:'ЗК-'+(S.seq++),name:f.name,type:f.type,sum:fmt(+f.sum||0)+' ₽',st:'На согласовании',why:f.why,cfo:f.cfo,file:f.file,mine:true,isNew:true};
     S.reqs.unshift(r);S.requests++;S.reqClean++;
     award(10,'Заявка '+r.id);
     UI.form=null;UI.sent=r;
@@ -1021,35 +1080,36 @@ function runRoute(id){
 function achState(a){if(S.unlocked.includes(a.id))return'got';const v=a.v(S);return v>0?'prog':'lock'}
 function achCard(a){
   const st=achState(a),v=Math.min(a.v(S),a.goal);
-  const lab={got:['Получено','b-pos'],prog:['В процессе','b-acc'],lock:['Заблокировано','b-def']}[st];
-  return `<div class="card ach ${st==='got'?'':st} ${S.fresh.includes(a.id)?'fresh':''}"><img src="${IMG(a.img)}" alt="">
+  const lab={got:['Получено','b-pos'],prog:['Прогресс','b-acc'],lock:['Заблокировано','b-def']}[st];
+  return `<div class="card ach ${st==='got'?'earned':st} ${S.fresh.includes(a.id)?'fresh':''}"><img src="${IMG(a.img)}" alt="">
    <div style="min-width:0;flex:1"><h4>${a.name}</h4><p>${a.ext&&st!=='got'?a.ext+' · ':''}${a.desc}</p>
    ${st==='prog'?`<div class="pbar"><i style="width:${v/a.goal*100}%"></i></div>`:''}
-   <div class="foot"><span class="badge sm ${lab[1]}">${lab[0]}${st==='prog'?' · '+fmt(v)+' из '+fmt(a.goal):''}</span><span class="badge sm b-def">+${a.pts}</span></div></div></div>`;
+   <div class="foot"><span class="badge sm ${lab[1]}">${st==='prog'?fmt(v)+' из '+fmt(a.goal):lab[0]}</span><span class="badge sm b-def">+${a.pts} баллов</span></div></div></div>`;
 }
 function vCab(){
   const li=lvlOf(S.points),L=LEVELS[li],N=LEVELS[li+1];
   const pct=N?(S.points-L.min)/(N.min-L.min)*100:100;
   const got=ACH.filter(a=>S.unlocked.includes(a.id)).length;
-  const lvl=`<div class="card levelcard"><img src="${IMG(L.img)}" alt="Финни — уровень ${L.name}" style="animation:bob 3.2s ease-in-out infinite">
-    <div style="min-width:0"><span class="badge sm b-acc">Уровень ${li+1} из ${LEVELS.length}</span><h2 style="margin-top:8px">${L.name}</h2>
-    <p class="sub">${N?'До уровня «'+N.name+'» осталось '+fmt(N.min-S.points)+' '+plural(N.min-S.points,'балл','балла','баллов'):'Максимальный уровень'}</p>
-    <div class="pbar" style="margin-top:12px;max-width:520px"><i style="width:${pct}%"></i></div>
-    <div style="display:flex;gap:10px;align-items:center;margin-top:12px"><button class="avbtn" data-avatar aria-label="Настроить аватар">${avatarHTML(S.avatar,40)}<i>✎</i></button><span style="font-size:13px;color:var(--ink2)">Рамки и градиенты аватара открываются за уровни и достижения</span></div>
-    <div class="lvlsteps">${LEVELS.map((l,k)=>`<span class="${k<=li?'on':''}">${l.name} · ${fmt(l.min)}+</span>`).join('')}</div></div>
-    <div class="stat"><b>${fmt(S.points)}</b><small>баллов</small><div style="margin-top:12px"><b style="font-size:20px">${got} из ${ACH.length}</b><small>достижений</small></div></div></div>`;
-  const toggle=`<div class="toolbar"><div class="seg" role="group" aria-label="Вариант кабинета"><button aria-pressed="${UI.cabVar==='A'}" data-cab="A">Вариант A · Каталог</button><button aria-pressed="${UI.cabVar==='B'}" data-cab="B">Вариант B · Мой уровень</button></div></div>`;
+  const latest=ACH.find(a=>a.id===S.unlocked.at(-1));
+  const left=N?'До уровня «'+N.name+'» осталось '+fmt(N.min-S.points)+' '+plural(N.min-S.points,'балл','балла','баллов'):'Максимальный уровень';
+  const toggle=`<div class="toolbar"><div class="seg" role="group" aria-label="Вариант кабинета"><button aria-pressed="${UI.cabVar==='A'}" data-cab="A">Каталог</button><button aria-pressed="${UI.cabVar==='B'}" data-cab="B">Мой уровень</button></div></div>`;
+  const list=items=>`<div class="grid">${items.map(achCard).join('')}</div>`;
+  const hero=`<div class="cabhero"><img src="${IMG(L.img)}" alt=""><div><h2>Уровень «${L.name}» · ${fmt(S.points)} баллов</h2><p>${left}</p><div class="pbar"><i style="width:${pct}%"></i></div></div></div>`;
   let body;
   if(UI.cabVar==='A'){
-    body=`<div class="card" style="padding:16px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap"><button class="avbtn" data-avatar aria-label="Настроить аватар">${avatarHTML(S.avatar,56)}<i>✎</i></button><div style="flex:1;min-width:200px"><b>Мария Котова · ${L.name} · ${fmt(S.points)} баллов</b><div class="pbar" style="margin-top:8px"><i style="width:${pct}%"></i></div></div><span class="badge b-pos">${got} из ${ACH.length} получено</span><button class="btn chip" data-avatar>Настроить аватар</button></div>`+
-    SECS.map(sec=>{const items=ACH.filter(a=>a.sec===sec);const g=items.filter(a=>S.unlocked.includes(a.id)).length;
-      return `<div class="asec"><h3>${sec}<small>${g} из ${items.length}</small></h3><div class="grid">${items.map(achCard).join('')}</div></div>`}).join('');
-  } else {
+    const cat=UI.category||'Все достижения';
+    const items=sec=>ACH.filter(a=>!SECS.includes(sec)||a.sec===sec);
+    const banner=latest?`<div class="cabhero latest"><img src="${IMG(latest.img)}" alt=""><div><span class="badge sm b-acc">Последнее достижение</span><h2>${latest.name}</h2><p>${latest.desc} · +${latest.pts} баллов</p></div><button class="btn pri" data-category="${latest.sec}">Посмотреть</button></div>`:hero;
+    body=`<div class="catalog"><div>${banner}${list(items(cat))}</div>
+      <aside class="card summary"><h3>Мои достижения</h3><div class="donut" style="--part:${got/ACH.length*100}%"><div><b>${got} из ${ACH.length}</b>достижений</div></div>
+      <p>${fmt(S.points)} баллов · ${left}</p><h4>Категории</h4>
+      ${['Все достижения',...SECS].map(sec=>`<button data-category="${sec}" aria-pressed="${sec===cat}">${sec}<span>${items(sec).length}　›</span></button>`).join('')}</aside></div>`;
+  }else{
     const nexts=ACH.filter(a=>!S.unlocked.includes(a.id)&&!a.ext).sort((a,b)=>b.v(S)/b.goal-a.v(S)/a.goal).slice(0,3);
-    const recent=S.unlocked.slice().reverse().slice(0,4).map(id=>ACH.find(a=>a.id===id));
-    body=lvl+`<div class="two"><div><div class="asec" style="margin-top:0"><h3>Ближайшие цели</h3><div class="grid">${nexts.map(achCard).join('')}</div></div>
-      <div class="asec"><h3>Недавно получено</h3><div class="grid">${recent.map(achCard).join('')}</div></div></div>
-      <div class="card hist"><h3 style="font-size:16px;padding:10px 18px 6px">История баллов</h3>${S.hist.slice(0,10).map(h=>`<div><span>${esc(h.t)}<small>${h.d}</small></span><em>+${h.p}</em></div>`).join('')}</div></div>`;
+    const recent=S.unlocked.slice().reverse().slice(0,3).map(id=>ACH.find(a=>a.id===id)).filter(Boolean);
+    body=`<div class="levelview">${hero}<h3>Ближайшие цели</h3>${nexts.length?list(nexts):'Все доступные цели достигнуты'}<h3>Получено недавно</h3>${list(recent)}
+    <div class="toolbar"><button class="btn chip" data-avatar>Настроить аватар</button>${LEVELS.map(l=>`<span class="badge b-def">${l.name} · ${l.min}+</span>`).join('')}</div>
+    <div class="card hist"><h3>История баллов</h3>${S.hist.slice(0,10).map(h=>`<div><span>${esc(h.t)}<small>${h.d}</small></span><em>+${h.p}</em></div>`).join('')}</div></div>`;
   }
   $('#view').innerHTML=toggle+body;
   setTimeout(()=>{S.fresh=[];save();const c=$('#achcnt');if(c)c.hidden=true},5000);
@@ -1133,6 +1193,7 @@ document.addEventListener('click',e=>{
   const gr=T.closest('[data-grid]');if(gr){UI.grid=gr.dataset.grid==='1';return render()}
   const op=T.closest('[data-open]');if(op){UI.ini=+op.dataset.open;UI.iniTab='Общее';UI.view='ini';render();window.scrollTo(0,0);return}
   const tb=T.closest('[data-tab]');if(tb){UI.iniTab=tb.dataset.tab;return render()}
+  const cat=T.closest('[data-category]');if(cat){UI.category=cat.dataset.category;return render()}
   const c=T.closest('[data-cab]');if(c){UI.cabVar=c.dataset.cab;return render()}
   const r=T.closest('[data-route]');if(r){r.remove();return runRoute(r.dataset.route)}
   const rg=T.closest('[data-retgo]');if(rg){const k=rg.dataset.retgo;if(k==='cancel'){$('#retroot').innerHTML='';return}
