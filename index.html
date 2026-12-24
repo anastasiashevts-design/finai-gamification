@@ -1195,9 +1195,9 @@ function vPilots(){
   (check||metric?btn('cancel','Отменить'):'')+btn('save','Сохранить');
  if(!list&&!card&&!done){
   const warning=UI.pilotScene==='error'?'<p class="perror" role="alert">Не удалось отправить решение. Данные сохранены. Попробуйте ещё раз.</p>':'';
-  const back=check||metric?'':btn('metric','Назад');
+  const secondary=check?btn('fill-check','Заполнить пример','ghost'):metric?'':btn('metric','Назад');
   const submit=check||metric?'Далее':UI.pilotScene==='error'?'Повторить отправку':'Отправить решение в реестр';
-  actions=`${warning}<div class="pfooter">${back}<button class="btn pri" id="pSend" type="submit">${submit}</button></div>`;
+  actions=`${warning}<div class="pfooter">${secondary}<button class="btn pri" id="pSend" type="submit">${submit}</button></div>`;
  }
  $('#head').innerHTML=`<div class="pnav"><div class="pcrumb">${crumb}</div><span id="pstage" class="pstage ${k===4?'ok':''}">${stage}</span>${path}<div class="pactions"><button id="useful" class="plink">ⓘ　Полезно знать</button>${tools}</div></div>`;
  $('#view').innerHTML=`<div class="pilots">${list?body:`<div class="pilotgrid"><aside class="card sheet">${left}</aside><form id="pilotform" class="${card?'':'card sheet'}">${body}${actions}</form><aside class="sheet">${right}</aside></div>`}</div>`;
@@ -1208,6 +1208,14 @@ function vPilots(){
  if(done&&!list&&!card)form.inert=true;
  document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{
  const key=b.dataset.p;
+ if(key==='fill-check'){
+   form.querySelectorAll('fieldset').forEach((group,i)=>{
+     if(!group.querySelector(':checked'))group.querySelectorAll('input')[i%2].click();
+   });
+   $('#pSend').focus({preventScroll:true});
+   $('#checkdone').scrollIntoView({block:'center',behavior:reduce?'instant':'smooth'});
+   return;
+ }
  if(key.startsWith('filter')){UI.allPilots=key==='filter0';return go('list')}
  if(key.startsWith('open')){UI.pilotScene=null;UI.previewProject=null;UI.pid=+key.slice(4);UI.offer=0;return go('card')}
  if(key==='cancel'){
@@ -1232,7 +1240,7 @@ function vPilots(){
  function reason(){if(!metric)return;
  const q=a.result==='Опровергнута'?'Почему гипотеза опровергнута':a.result==='Не удалось оценить'?'Почему не удалось оценить гипотезу':'';
  $('#reason').innerHTML=q?`<label class="pf">${q} *<select name="reason" required><option>Другое</option></select></label>`:''}
- function validate(){if(!check)return;const missing=form.querySelector('fieldset:not(:has(:checked))');$('#checkdone').hidden=!!missing;$('#pSend').disabled=!!missing;$('#pstage').classList.toggle('ok',!missing);$('#pstage').textContent=missing?'Чек-лист':'Чек-лист пройден'}
+ function validate(){if(!check)return;const missing=form.querySelector('fieldset:not(:has(:checked))');$('#checkdone').hidden=!!missing;form.querySelector('[data-p=fill-check]').disabled=!missing;$('#pSend').disabled=!!missing;$('#pstage').classList.toggle('ok',!missing);$('#pstage').textContent=missing?'Чек-лист':'Чек-лист пройден'}
  reason();validate();
  form.oninput=e=>{const t=e.target;
  if(t.name.startsWith('q')){
