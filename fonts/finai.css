@@ -1,0 +1,92 @@
+/* SDDS FinAI · SB Sans 0.2.0 · https://cdn-app.sberdevices.ru/shared-static/0.0.0/styles/ */
+@font-face {
+    font-family: 'SB Sans Display';
+    src: url('./SBSansDisplay-Bold.woff2') format('woff2');
+    font-display: swap;
+    font-weight: bold;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'SB Sans Display';
+    src: url('./SBSansDisplay-Regular.woff2') format('woff2');
+    font-display: swap;
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'SB Sans Display';
+    src: url('./SBSansDisplay-Semibold.woff2') format('woff2');
+    font-display: swap;
+    font-weight: 600;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'SB Sans Display';
+    src: url('./SBSansDisplay-Medium.woff2') format('woff2');
+    font-display: swap;
+    font-weight: 500;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'SB Sans Text';
+    src: url('./SBSansText-Italic.woff2') format('woff2');
+    font-display: swap;
+    font-weight: normal;
+    font-style: italic;
+}
+@font-face {
+    font-family: 'SB Sans Text';
+    src: url('./SBSansText-SemiboldItalic.woff2') format('woff2');
+    font-display: swap;
+    font-weight: 600;
+    font-style: italic;
+}
+@font-face {
+    font-family: 'SB Sans Text';
+    src: url('./SBSansText-Regular.woff2') format('woff2');
+    font-display: swap;
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'SB Sans Text';
+    src: url('./SBSansText-Semibold.woff2') format('woff2');
+    font-display: swap;
+    font-weight: 600;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'SB Sans Text';
+    src: url('./SBSansText-Bold.woff2') format('woff2');
+    font-display: swap;
+    font-weight: bold;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'SB Sans Text';
+    src: url('./SBSansText-BoldItalic.woff2') format('woff2');
+    font-display: swap;
+    font-weight: bold;
+    font-style: italic;
+}
+@font-face {
+    font-family: 'SB Sans Text';
+    src: url('./SBSansText-Medium.woff2') format('woff2');
+    font-display: swap;
+    font-weight: 500;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'SB Sans Text Mono';
+    src: url('./SBSansTextMono-Regular.woff2') format('woff2');
+    font-display: swap;
+    font-weight: normal;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'SB Sans Text Mono';
+    src: url('./SBSansTextMono-Bold.woff2') format('woff2');
+    font-display: swap;
+    font-weight: bold;
+    font-style: normal;
+}

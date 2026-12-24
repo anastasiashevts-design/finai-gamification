@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FinAI · Геймификация</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="preload" href="fonts/SBSansText-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/SBSansText-Semibold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/finai.css">
 <style>
 /* Один светлый вид, как в продукте FinAI. Токены совпадают с прототипом отчётов. */
 :root{
@@ -16,18 +17,21 @@
   --ok:#1a9e32; --ok-soft:#e3f4e7; --warn:#b7791f; --warn-soft:#fff4dc; --danger:#c4202f; --danger-soft:#fde8ea;
   --g1:#58FF6E; --g2:#05C5C8; --g3:#00E2FF; --g4:#1999EE; --g5:#99AFFE;
   --glow:0 0 0 1px rgba(5,197,200,.35),0 8px 28px rgba(25,153,238,.22);
-  --f:'Golos Text',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f:'SB Sans Text',system-ui,sans-serif;
+  --f-heading:'SB Sans Display',var(--f);
+  --f-mono:'SB Sans Text Mono',monospace;
   --fast:150ms; --base:250ms; --slow:400ms;
   --e-std:cubic-bezier(.2,0,0,1); --e-spring:cubic-bezier(.34,1.56,.64,1); --e-exit:cubic-bezier(.4,0,1,1);
   color-scheme:light;
 }
 *{box-sizing:border-box}
 html,body{height:100%}
-body{background:var(--bg);color:var(--ink);font-family:var(--f);font-size:14px;line-height:1.4}
-button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+body{background:var(--bg);color:var(--ink);font-family:var(--f);font-size:14px;line-height:1.285714;letter-spacing:-.02em}
+button,input,select,textarea{font-family:var(--f);letter-spacing:-.02em;font-size:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-h1,h2,h3,h4{margin:0;text-wrap:balance}
+h1,h2,h3,h4,h5,h6{margin:0;text-wrap:balance;font-family:var(--f-heading);letter-spacing:normal;font-weight:600;line-height:1.3}
+code,pre,kbd,samp{font-family:var(--f-mono);letter-spacing:normal}
 p{margin:0}
 
 .app{display:flex;min-height:100%}
@@ -580,6 +584,14 @@ div.tcard{cursor:default}div.tcard:hover{transform:none;box-shadow:none}
 @media(max-width:1100px){.pilotgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:650px){.pilotgrid .fields{grid-template-columns:minmax(0,1fr)}.pilotgrid fieldset{min-inline-size:0}.pilotgrid legend{max-width:100%}.pilots .choices label{flex-basis:100%}.pilotpath{align-self:flex-end}.pilotpath .card{left:auto;right:0}.head:has(+ .content .pilots) h1{overflow-wrap:anywhere}}
 </style><link rel="stylesheet" href="pilots.css">
+<style>
+/* SDDS FinAI. Compact navigation uses Text, page headings use Display. */
+.pcrumb h1:not(:only-child){font-family:var(--f);letter-spacing:-.02em}
+.pcrumb h1:only-child,.hrow h1,.modal h2{font-weight:600;line-height:24px}
+.pilotgrid form h2,.cabhero h2{font-size:20px;line-height:26px}
+.pilotgrid form h3,.ach h4{font-size:16px;line-height:22px}
+.pilotempty h2,.pilotwin h2{font-size:clamp(22px,2vw,28px);line-height:1.22}
+</style>
 </head>
 <body>
 
