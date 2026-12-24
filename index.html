@@ -527,7 +527,25 @@ div.tcard{cursor:default}div.tcard:hover{transform:none;box-shadow:none}
 @media(max-width:970px){.catalog,.application{grid-template-columns:1fr}.summary{grid-row:1}.summary button{width:auto;display:inline-flex;gap:8px}.donut{display:none}.summary p{margin:8px 0}.levelview .grid{grid-template-columns:1fr 1fr}.cabhero{flex-wrap:wrap;gap:10px}.sheet{padding:16px}}
 @media(max-width:620px){.catalog .grid,.levelview .grid{grid-template-columns:1fr}.cabhero img{width:80px;height:80px}.summary{padding:14px}.summary button{padding:9px}.cabhero .btn{margin:0}.reqline span:first-child{margin:0}}
 </style>
-</head>
+<style>.pilots .toolbar{display:flex;flex-wrap:wrap;gap:12px}
+.pilotpath{position:relative;margin-left:auto;color:#056fb9}
+.pilotpath summary{cursor:pointer;list-style:none;background:#dff2ff;border-radius:24px;padding:10px 18px;font-weight:600;font-size:14px}
+.pilotpath .card{position:absolute;z-index:8;right:0;top:46px;width:min(350px,83vw);padding:20px;box-shadow:0 8px 30px #12223222;border:1px solid #89ccff}
+.pilots p{margin:16px 0;line-height:1.5;overflow-wrap:anywhere}
+.pilotgrid{display:grid;grid-template-columns:1fr 2.6fr 1.1fr;gap:20px;align-items:start}
+.pilotgrid .sheet{min-width:0;padding:24px}
+.pilotgrid .current,.pilotinfo{padding:14px;border-radius:10px;background:#e3f4ff}
+.pilotgrid h2,.pilotgrid .badge{margin-bottom:20px}
+.pilotgrid .toolbar{margin:32px 0 0;justify-content:flex-end}
+.pilotgrid .pbar{margin-top:14px}
+.pilotgrid fieldset{border:none;min-width:0;padding:0;margin:24px 0}
+.pilotgrid legend{font-weight:600;margin-bottom:12px}
+.choices{display:flex;gap:10px;flex-wrap:wrap}
+.choices label{flex:1 0 110px;cursor:pointer;border:1px solid #dae2e8;border-radius:12px;padding:12px}
+.choices label:has(:checked){background:#eaf6ff;border-color:#149bff}
+@media(max-width:1100px){.pilotgrid{grid-template-columns:1fr}.pilotgrid form{grid-row:1}.pilotgrid .sheet{padding:16px}}
+@media(max-width:600px){.side{gap:5px;overflow-x:auto}.side .gsep{display:none}.pilots .btn{white-space:normal;height:auto;min-height:40px}.pilotpath{margin-left:0}.pilotpath .card{left:0;right:auto}.pilots .toolbar{flex-direction:column;align-items:flex-start}}
+</style></head>
 <body>
 
 
@@ -539,6 +557,7 @@ div.tcard{cursor:default}div.tcard:hover{transform:none;box-shadow:none}
     <button class="nav deco" data-tip="Календарь" aria-label="Календарь"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg></button>
     <button class="nav deco" data-tip="Сообщения" aria-label="Сообщения"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18.5V6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7a2.5 2.5 0 0 1-2.5 2.5H9z"/></svg></button>
     <div class="gsep"></div>
+    <button class="nav" data-go="pilots" data-tip="Пилоты" aria-label="Пилоты"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 22V3q4-2 8 0t8 0v11q-4 2-8 0t-8 0"/></svg></button>
     <button class="nav" data-go="req" data-tip="Заявки" aria-label="Заявки"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7l4.5 4.5v12.5H7z"/><path d="M14 3.5V8h4.5M10 13h5.5M10 16.5h5.5"/></svg></button>
     <button class="nav" data-go="rep" data-tip="Отчёты" aria-label="Отчёты"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M9.5 9.5v10"/></svg></button>
     <button class="nav" data-go="cab" data-tip="Достижения" aria-label="Достижения"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM6 5H4v2a3 3 0 0 0 3 3M18 5h2v2a3 3 0 0 1-3 3M12 13v4M8.5 20.5h7M9.5 17h5"/></svg><span class="cnt okc" id="achcnt" hidden></span></button>
@@ -573,6 +592,7 @@ const ACH=[
  {id:'first_appr',sec:'Согласование',name:'Первое согласование',desc:'Согласовать первую инициативу',pts:50,img:'ach_rating',goal:1,v:s=>s.approvals},
  {id:'partner',sec:'Согласование',name:'Надёжный партнёр',desc:'10 согласований без просрочек',pts:100,img:'ach_collector',goal:10,v:s=>s.approvals},
  {id:'speed',sec:'Согласование',name:'Скорость света',desc:'5 согласований в день поступления',pts:50,img:'ach_focus',goal:5,v:s=>s.apprToday},
+ {id:'pilot_due',sec:'Пилоты',name:'Итоги сданы в срок',desc:'Отправить решение по пилоту в реестр до дедлайна',pts:20,img:'ach_focus',goal:1,v:s=>s.pilot?.onTime?1:0},
  {id:'first_req',sec:'Заявки',name:'Ваша первая заявка',desc:'Отправить первую заявку',pts:50,img:'ach_method',goal:1,v:s=>s.requests},
  {id:'clean',sec:'Заявки',name:'Чистая работа',desc:'4 заявки подряд без возвратов',pts:40,img:'ach_view',goal:4,v:s=>s.reqClean},
  {id:'budget',sec:'Заявки',name:'Утверждение бюджета',desc:'Заявка прошла весь маршрут',pts:100,img:'ach_rating',goal:1,v:s=>s.budgets},
@@ -582,7 +602,7 @@ const ACH=[
  {id:'known',sec:'Профиль',name:'Узнаваемый',desc:'Настроить аватар в профиле',pts:10,img:'ach_view',goal:1,v:s=>s.avSaved?1:0},
  {id:'voice',sec:'Профиль',name:'Голос пользователя',desc:'Оставить 3 отзыва о сервисе',pts:15,img:'ach_team',goal:3,v:s=>s.reviews},
  {id:'leader',sec:'Профиль',name:'Лидер эффективности',desc:'Набрать 1500 баллов',pts:200,img:'lvl_expert',goal:1500,v:s=>s.points}];
-const SECS=['Задачи','Согласование','Заявки','Отчёты','Профиль'];
+const SECS=['Пилоты','Задачи','Согласование','Заявки','Отчёты','Профиль'];
 const MILESTONES=[10,25,50,100];
 const TASKS0=[
  {id:1,title:'Согласовать бюджет Центра затрат',st:'Новая',mod:'Модуль инициатив',roles:[],due:'22.10.2026',hot:1,ini:'Оптимизация затрат Центра обслуживания'},
@@ -704,7 +724,7 @@ let S; try{S=JSON.parse(localStorage.getItem('finai-gam3')||'null')}catch(e){}
 if(!S||!S.tasks||!S.archive||!S.notifs||!S.avatar)S=fresh();
 function save(){try{localStorage.setItem('finai-gam3',JSON.stringify(S))}catch(e){}}
 let UI={view:'tasks',seg:'all',grid:true,ini:null,iniTab:'Общее',rep:{},form:null,cabVar:'A',sent:null,throttle:true};
-try{const h=location.hash.slice(1);if(['tasks','req','rep','cab'].includes(h))UI.view=h}catch(e){}
+try{const h=location.hash.slice(1);if(['tasks','req','rep','cab','pilots'].includes(h))UI.view=h}catch(e){}
 
 const lvlOf=p=>{let i=0;LEVELS.forEach((l,k)=>{if(p>=l.min)i=k});return i};
 const fmt=n=>n.toLocaleString('ru-RU');
@@ -741,6 +761,7 @@ function celebrate(evs){
   save();render();
 }
 function notifyEv(e){
+  if(e.kind==='ach'&&e.a.id==='pilot_due')return toast({img:IMG('finni_done'),title:'Итоги сданы в срок · +20 баллов',text:'Решение отправлено в реестр.',act:['Открыть достижения','cab']});
   if(e.kind==='goal')return toast({img:IMG(e.g.img),title:'Достижение «'+e.g.t+'»',text:e.text,act:['Путь аналитика','gam']});
   if(e.kind==='ach'&&e.a.id==='rep_conf')return toast({img:IMG('lvl_confident'),cat:1,title:'Новый уровень: «Уверенный пользователь»',text:'+30 баллов. Откройте ещё возможности отчёта — до «Эксперта» три шага',act:['Путь аналитика','gam']});
   if(e.kind==='ach'&&e.a.id==='team')return; // дублирует цель «Командный игрок» из «Пути аналитика»
@@ -790,6 +811,7 @@ const ICO={
  target:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg>',
  star:'<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>'};
 const VIEWS={
+ pilots:{info:'Демо одного пилота. Отправка итогов до дедлайна приносит 20 баллов независимо от результата гипотезы.'},
  tasks:{info:'Задачи и согласования, назначенные на вас. За действия в срок начисляются баллы: согласование +10, доработка +5, цель дня +15.'},
  ini:{info:'Карточка инициативы. Согласование в срок +10 баллов; первое согласование и круглые цифры (10, 25, 50, 100) празднуем отдельно.'},
  req:{info:'Реестр ваших заявок. Создание заявки +10 баллов, первая заявка +50, полный маршрут утверждения +100.'},
@@ -836,8 +858,8 @@ function headHTML(){
     <span class="hbadge hb-pos">${ICO.check}Согласовано</span>
     <button class="gam ${n===GOALS.length?'full':''}" id="gambtn" data-popbtn title="Путь аналитика: освоено возможностей отчёта" aria-label="Путь аналитика: ${n} из ${GOALS.length}"><svg width="24" height="24" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="10" fill="none" stroke="var(--line)" stroke-width="3"/><circle class="v" cx="13" cy="13" r="10" fill="none" stroke="${n===GOALS.length?'var(--ok)':'var(--accent)'}" stroke-width="3" stroke-linecap="round" transform="rotate(-90 13 13)" stroke-dasharray="62.83" stroke-dashoffset="${62.83*(1-gp)}"/></svg><span>Путь аналитика · ${n} из ${GOALS.length}</span></button>
     <button class="hbadge hb-def" id="ptsb" data-go="cab" style="margin-left:auto">${fmt(S.points)} баллов</button></div>`}
-  const c=UI.view==='req'?['Заявки']:['Профиль','Достижения'];
-  const title=UI.view==='req'?'Заявки':'Кабинет достижений';
+  const c=UI.view==='pilots'?['Пилоты']:UI.view==='req'?['Заявки']:['Профиль','Достижения'];
+  const title=UI.view==='pilots'?'Пилоты':UI.view==='req'?'Заявки':'Кабинет достижений';
   return `<div class="crumbs"><span>Главная</span>${c.map(x=>'<span>'+x+'</span>').join('')}</div><div class="hrow"><h1>${title}</h1>${info}
    <div class="badges">${UI.view==='cab'?`<span class="hbadge hb-acc">${ICO.star}${L.name}</span>`:''}<button class="hbadge hb-def" id="ptsb" data-go="cab">${fmt(S.points)} баллов</button></div></div>`;
 }
@@ -853,7 +875,7 @@ function render(){
   const nf=S.fresh.length;$('#achcnt').hidden=!nf;$('#achcnt').textContent=nf?'+'+nf:'';
   $('#head').innerHTML=headHTML();
   closePop();
-  ({tasks:vTasks,ini:vIni,req:vReq,rep:vRep,cab:vCab})[UI.view]();
+  ({pilots:vPilots,tasks:vTasks,ini:vIni,req:vReq,rep:vRep,cab:vCab})[UI.view]();
   vDemo();
 }
 
@@ -1013,6 +1035,54 @@ function showCsat(){
 
 /* ---- ЗАЯВКИ ---- */
 const FIELDS=[['type','Тип заявки'],['name','Название'],['sum','Сумма, ₽'],['cfo','ЦФО'],['why','Обоснование'],['file','Расчёт приложен']];
+/* Пилоты. Один демонстрационный проект с сохранением этапа. */
+function vPilots(){
+ const p=S.pilot??={stage:0,answers:{},deadline:Date.now()+7*86400000};
+ const k=p.stage,step=UI.pilotPage||'list',due=new Date(p.deadline).toLocaleDateString('ru-RU');
+ const title='Быстрый запуск · адаптация сотрудников';
+ const steps=['Подготовьте пилот','Укажите фактический КПЭ','Примите решение','Отправьте итоги до '+due];
+ const button=(id,label,kind='pri')=>`<button class="btn ${kind}" data-pilot="${id}">${label}</button>`;
+ const path=`<details class="pilotpath"><summary>Путь пилота　·　${k} из 4　${k===4?(p.onTime?'+20 баллов':'Завершён'):'⌄'}</summary><div class="card"><b>Путь пилота</b>${steps.map((s,i)=>`<p>${i<k?'✓':i+1}　${s}</p>`).join('')}<div class="pbar"><i style="width:${25*k}%"></i></div><p>${k===4?(p.onTime?'Итоги сданы в срок · +20 баллов':'Итоги сданы после срока'):'За сдачу в срок +20 баллов при любом результате гипотезы.'}</p></div></details>`;
+ const state=['Не начат','Подготовка','Подведение итогов','Решение','Завершён'][k];
+ const questions=['Расходы учтены в бюджете?','Определена контрольная группа?','Согласованы критерии успеха?'];
+ const choice=(key,opts)=>`<div class="choices">${opts.map(x=>`<label><input required type="radio" name="${key}" value="${x}" ${p.answers[key]===x?'checked':''}> ${x}</label>`).join('')}</div>`;
+ const field=(name,label,type)=>`<label class="f"><span>${label}</span><input required type="${type}" ${type==='number'?'step="any"':'pattern=".*\\S.*"'} name="${name}" value="${esc(p.answers[name]||'')}"></label>`;
+ const list=step==='list';
+ let content;
+ if(list){
+ content=`<div class="card tblwrap"><table><thead><tr><th>Название пилотного проекта</th><th>Тип</th><th>Этап</th><th>Срок сдачи</th><th>Автор</th></tr></thead><tbody><tr><td>${button('card',title,'ghost')}</td><td>Пилот</td><td><span class="badge ${k===4?'b-pos':'b-acc'}">${state}</span></td><td>${due}</td><td>Мария Котова</td></tr></tbody></table></div>`;
+ }else{
+ const card=step==='card';
+ let body;
+ if(card)body=`<h2>${title}</h2><span class="badge b-acc">${state}</span><h3>Основная информация</h3><p>Гипотеза — персональный план первой недели сократит срок адаптации сотрудников.</p><p>Целевой КПЭ — сокращение времени адаптации на 15%.</p>
+ ${questions.map((q,i)=>p.answers['q'+i]?`<p>${q}　${esc(p.answers['q'+i])}</p>`:'').join('')}
+ ${k>=3?`<p>Фактическое изменение — ${esc(p.answers.metric)}%</p><p>Гипотеза — ${esc(p.answers.result)}</p>`:''}
+ ${k===4?`<p>Решение — ${esc(p.answers.decision)}</p><p>${esc(p.answers.note)}</p>${button('list','В реестр')}`:button(k<2?'check':k===2?'metric':'decision',k<2?'Заполнить чек-лист':'Подвести итоги')}`;
+ else if(step==='check')body=`<h2>Чек-лист</h2><p class="pilotinfo">Ответы нужны для подготовки пилота. Выбор варианта не влияет на баллы.</p>${questions.map((q,i)=>`<fieldset><legend>${i+1}. ${q}</legend>${choice('q'+i,['Да','Нет'])}</fieldset>`).join('')}`;
+ else if(step==='metric')body=`<h2>Фактическое изменение КПЭ</h2><p>План — сократить срок адаптации на 15%. Укажите результат со знаком минус, если срок вырос.</p>${field('metric','Сокращение срока адаптации, %','number')}<fieldset><legend>Результат проверки гипотезы</legend>${choice('result',['Подтверждена','Опровергнута','Не удалось оценить'])}</fieldset>`;
+ else body=`<h2>Решение по пилоту</h2><p class="pilotinfo">${esc(p.answers.result)} · изменение КПЭ ${esc(p.answers.metric)}%</p><fieldset><legend>Что делать дальше?</legend>${choice('decision',['Масштабировать','Завершить','Продлить'])}</fieldset>${field('note','Обоснование решения','text')}`;
+ content=`<div class="pilotgrid"><aside class="card sheet"><h3>Этапы пилота</h3>${['Создание пилота','Фактический КПЭ','Решение по пилоту','Отправка в реестр'].map((s,i)=>`<p class="${i===k-1?'current':''}">${i<k-1||k===4?'✓':i+1}　${s}</p>`).join('')}</aside>
+ <form id="pilotform" class="card sheet">${body}${card?'':`<div class="toolbar">${button(step==='decision'?'metric':'card','Назад','sec')}<button type="submit" class="btn pri">${step==='decision'?'Отправить решение в реестр':'Далее'}</button></div>`}</form>
+ <aside class="card sheet"><b>Прогресс пилота · ${k*25}%</b><div class="pbar"><i style="width:${k*25}%"></i></div><p>Срок сдачи · ${due}</p><p>${k===4?(p.onTime?'Итоги сданы в срок · +20 баллов':'Итоги отправлены'):'Сдайте итоги в срок, чтобы получить 20 баллов.'}</p></aside></div>`;
+ }
+ $('#view').innerHTML=`<div class="pilots"><div class="toolbar">${list?'<b>Мои пилоты</b>':button('list','← В реестр','ghost')}${path}${list&&k<4?button(['check','check','metric','decision'][k],['Создать пилот','Продолжить','Подвести итоги','Принять решение'][k]):''}</div>${content}</div>`;
+ save();
+ const go=page=>{UI.pilotPage=page;render();window.scrollTo(0,0)};
+ document.querySelectorAll('[data-pilot]').forEach(b=>b.onclick=e=>{e.preventDefault();if(!p.stage&&b.dataset.pilot==="check")p.stage=1;go(b.dataset.pilot)});
+ const form=$('#pilotform');if(!form)return;
+ form.oninput=e=>{p.answers[e.target.name]=e.target.value;save()};
+ form.onsubmit=e=>{
+  e.preventDefault();if(k===4||step==='card')return;
+  if(step==='check'){p.stage=2;go('card');return}
+  if(step==='metric'){p.stage=3;go('decision');return}
+  if(step!=='decision'||p.stage!==3)return;
+  p.stage=4;p.onTime=Date.now()<=p.deadline;UI.pilotPage='list';UI.category='Пилоты';UI.cabVar='A';
+  const events=checkAch().map(a=>({kind:'ach',a}));celebrate(events);window.scrollTo(0,0);
+ };
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelector('.pilotpath')?.removeAttribute('open')});
+document.addEventListener('click',e=>{if(!e.target.closest('.pilotpath'))document.querySelector('.pilotpath')?.removeAttribute('open')});
+
 function vReq(){
   if(UI.sent){vSent();return}
   if(UI.form){vForm();return}
@@ -1170,7 +1240,7 @@ function vDemo(){
 function demo(k){
   if(k==='hide'){demoOpen=false;return vDemo()} if(k==='show'){demoOpen=true;return vDemo()}
   if(k==='thr'){UI.throttle=!UI.throttle;return vDemo()}
-  S=fresh();UI.seg='all';UI.form=null;UI.sent=null;UI.rep={};UI.view='tasks';
+  S=fresh();UI.pilotPage='list';UI.category=null;UI.seg='all';UI.form=null;UI.sent=null;UI.rep={};UI.view='tasks';
   if(k==='ms'){S.approvals=9;S.apprToday=1;S.points=345;S.week=160;S.unlocked.push('first_appr');S.noReturn=9}
   if(k==='lvl'){S.points=188}
   if(k==='done'){S.tasks=S.tasks.slice(0,1);S.dayDone=4}
