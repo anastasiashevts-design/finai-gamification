@@ -34,7 +34,7 @@
 .pilotgrid .tblwrap th{min-width:92px}
 .pfooter{border-top:1px solid #e8edf1;padding-top:20px;margin-top:36px;justify-content:flex-end;flex-wrap:wrap}
 .pfooter button{min-height:40px}
-.pfooter .psent:disabled{background:#13983c;color:white;opacity:1;animation:pdone 250ms ease-out}
+.pnav .psent{background:#13983c;color:white;opacity:1;animation:pdone 250ms ease-out}
 .pfooter .pri:disabled{opacity:.6}
 .perror{padding:14px;background:#fff0f0;border-radius:15px;color:#992120}
 .pilotempty,#checkdone{text-align:center;padding:48px 12px}
@@ -65,7 +65,7 @@
 @keyframes pwave{0%,100%{transform:none}35%{transform:translateY(-5px) rotate(-3deg)}70%{transform:rotate(2deg)}}
 @media(max-width:1100px){.pilotgrid{grid-template-columns:minmax(0,1fr)}.pilotgrid aside:first-child{min-height:auto}.pilotgrid form{grid-row:1}.pcrumb{max-width:100%}.pnav{gap:8px}}
 @media(max-width:760px){.showPilots .head,.showPilots .content{padding-left:12px;padding-right:12px}.pcrumb{width:100%}.pnav .pilotpath .card{position:fixed;left:12px;right:12px;top:146px;width:auto}.pactions{margin-left:0}.pilotgrid form.card{padding:20px 16px}.pfooter{gap:8px}.pfooter .btn{font-size:13px;padding:8px 14px}.showPilots .pdemo{left:10px;max-width:calc(100vw - 20px)}.pilotempty{padding:26px 4px}.pstage,.pnav .pilotpath summary{padding:0 9px}.pilotwin img{max-height:32vh}.pilotwin .btn{width:100%}.pilotgrid form h2{font-size:19px}.showPilots .demofab{left:12px}}
-@media(prefers-reduced-motion:reduce){.pilotempty img,.pilotwin img,.toast.pilotnotice .ill{animation:none}.pilotwin,#checkdone:not([hidden]),.toast.pilotnotice,.pfooter .psent:disabled{animation:fade .15s ease}}
+@media(prefers-reduced-motion:reduce){.pilotempty img,.pilotwin img,.toast.pilotnotice .ill{animation:none}.pilotwin,#checkdone:not([hidden]),.toast.pilotnotice,.pnav .psent{animation:fade .15s ease}}
 .pdemo select{width:auto;max-width:min(54vw,220px);min-width:0}
 .showPilots .pdemo{flex-wrap:nowrap;bottom:10px}
 .showPilots .registry tr td button{white-space:nowrap;display:block;max-width:clamp(180px,20vw,350px);overflow:hidden;text-overflow:ellipsis;text-align:left}
@@ -73,4 +73,13 @@
 .showPilots .registry td{height:32px}
 .pilotgrid form:not(.card) .pfooter{margin-top:18px}
 .showPilots form :is(textarea,input,select){scroll-margin-bottom:120px}
-@media(max-width:760px){.showPilots .toasts{bottom:72px}.pfooter .btn{min-height:44px}.pfooter{flex-wrap:nowrap;justify-content:flex-end}.pfooter button:first-child{flex-shrink:0}.pilotgrid .sheet:has(>[data-p=metric]) [data-p=metric]{display:none}}
+@media(max-width:760px){.showPilots .toasts{bottom:72px}.pfooter .btn{min-height:44px}.pfooter{flex-wrap:nowrap;justify-content:flex-end}.pfooter button:first-child{flex-shrink:0}}
+.pnav .psent{display:inline-flex;align-items:center;cursor:default}
+.pilotgrid aside .btn.pstep{display:block;border:none;background:none;color:inherit;text-align:left;font:inherit;padding:8px 0;width:100%;height:auto;border-radius:0}
+.pilotgrid aside .btn.pstep:hover{color:#0878b9;text-decoration:underline}
+.pf:has(.pfile){position:relative;cursor:pointer}
+.pf .pfile{background:#f2f5f8;border-radius:9px;padding:12px;width:fit-content;color:#283438}
+.pf .pfileinput[type=file]{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pf:focus-within .pfile{outline:2px solid #199af0}
+@media(max-width:1100px){.pilotgrid:has(.pstep) aside:first-child{grid-row:1}.pilotgrid:has(.pstep) form{grid-row:2}}
+.showPilots:has(.pilotwin) .pactions [data-p=list]{display:none}

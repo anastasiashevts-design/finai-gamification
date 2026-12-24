@@ -1077,6 +1077,7 @@ const pilotScenes=[
 let pilotCelebrated=false;
 function pilotDemo(){
  const host=$('#demoroot');
+ if(!new URLSearchParams(location.search).has('demo')){host.replaceChildren();return}
  host.innerHTML=demoOpen?`<div class="demo pdemo"><b>Демо</b><select aria-label="Сценарий пилота"><option value="">Выбрать состояние</option>`+pilotScenes.map(([v,n])=>`<option value="${v}">${n}</option>`).join('')+`</select><button data-demo="hide" aria-label="Скрыть">✕</button></div>`:'<button class="demofab" data-demo="show">Демо</button>';
  const select=host.querySelector('select');
  if(select&&UI.pilotScene)select.value=UI.pilotScene;
@@ -1087,7 +1088,7 @@ function previewPilot(v){
  $('#toasts').replaceChildren();
  UI.offer=0; UI.pid=1;UI.allPilots=false;UI.afterPilot=false;
  const states={first:'list',rest:'list',ready:'check',yes:'metric',no:'metric',unknown:'metric',error:'decision',win:'decision',sent:'decision',note:'list'};
- UI.pilotPage=states[v]||v;
+ UI.pilotPage=states[v]||v;UI.fromCard=false;
  UI.pilotScene=v;
  const fields={result:({yes:'Подтверждена',no:'Опровергнута',unknown:'Не удалось оценить'})[v]||'',decision0:'Рекомендуется к тиражу',next0:'Проверим результаты на более широкой группе клиентов.',comment:'Результаты тестирования внесены в таблицу.'};
  if(v==='ready')for(let i=0;i<13;i++)fields['q'+i]=[i%2?'Да':'Нет'];
@@ -1095,7 +1096,7 @@ function previewPilot(v){
  render();window.scrollTo(0,0);
  if(v==='win')pilotWin(1);
  if(v==='note')pilotNotice(1,true);
- if(['ready','sent','error'].includes(v))$('.pfooter').scrollIntoView({block:'center'});
+ if(['ready','error'].includes(v))$('.pfooter').scrollIntoView({block:'center'});
 }
 function pilotWin(count){
  const title=count===1?'Первый пилот завершён!':`Завершено пилотов: ${count}`;
@@ -1137,20 +1138,20 @@ function vPilots(){
  const tab=UI.offer||0;
  const tabs=`<div class="seg">${offers.map((s,j)=>`<button type="button" aria-pressed="${j===tab}" data-p="offer${j}">${s}</button>`).join('')}</div>`;
  const table=(cols,rows)=>`<div class="tblwrap"><table><thead><tr>${cols.map(s=>`<th>${s}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
- const file=(key,s,example)=>`<label class="pf">${s}<span>↥　${esc(a[key]||example)}</span><input type="file" name="${key}" accept=".xlsx,.xls,.pdf"></label>`;
+ const file=(key,s,example)=>`<label class="pf">${s}<span class="pfile">↥　${esc(a[key]||example)}</span><input class="pfileinput" type="file" name="${key}" accept=".xlsx,.xls,.pdf"></label>`;
  let body='',left='',right='',actions='',top='';
  if(list){
  const ids=[...Object.keys(db).filter(x=>+x>28).reverse(),...Array.from({length:24},(_,j)=>j+1)];
  if(UI.allPilots)ids.push(25,26,27,28);
+ const visibleIds=ids.filter(i=>!db[i]?.deleted);
  const cols=['№','Название','Тип пилота','Блок','Этап','Подстатус','Начало пилота','Окончание пилота','Автор пилота','Руководитель пилота','Тема тестирования','Территории','Клиентские сегменты','Модель обслуживания','Плановая дата подведения итогов','Гипотеза','Плановый бюджет, млн руб.'];
  top=btn('create','Создать пилот','pri');
- body=`<div class="card registry"><div class="seg">${['Все пилоты','Мои пилоты'].map((s,j)=>`<button data-p="filter${j}" aria-pressed="${!!UI.allPilots===!j}">${s}</button>`).join('')}</div><div class="toolbar"><input type="search" id="psearch" placeholder="Поиск" aria-label="Поиск">${btn('export','Выгрузить')}</div>${table(cols,ids.map((i,j)=>{
+ body=`<div class="card registry"><div class="seg">${['Все пилоты','Мои пилоты'].map((s,j)=>`<button data-p="filter${j}" aria-pressed="${!!UI.allPilots===!j}">${s}</button>`).join('')}</div><div class="toolbar"><input type="search" id="psearch" placeholder="Поиск" aria-label="Поиск">${btn('export','Выгрузить')}</div>${table(cols,visibleIds.map((i,j)=>{
  const st=phase(i),end=st==='Завершён';
  return `<tr><td>${j+1}</td><td>${btn('open'+i,esc(name(i)),'ghost')}</td><td>Пилот</td><td>${i%5?'Финансы':'Риски'}</td><td><span class="badge sm ${end?'b-pos':st==='Запущен'?'b-acc':'b-def'}">${st}</span></td><td>${end?'Завершён':'В реестре'}</td><td>01.01.2026</td><td>31.12.2026</td><td>${i>24&&i<=28?'Иванов В. И.':'Котова М. А.'}</td><td>Котова М. А. + 6</td><td>Пилот</td><td>Название территории + 7</td><td>Сегмент</td><td>Модель обслуживания</td><td>31.12.2026</td><td>Гипотеза пилота</td><td>56 567 000</td></tr>`
- }))}<p id="pcount">Всего пилотов · ${ids.length}</p></div>`;
+ }))}<p id="pcount">Всего пилотов · ${visibleIds.length}</p></div>`;
  }else if(card){
- top=`<span>№ P${String(id).padStart(10,'0')}</span><span class="badge b-acc">${p.sent?'Завершён':p.phase||'Заполнение карточки'}</span>${!done?btn('edit','Редактировать','pri'):''}`;
- left=`<h3>Этапы пилота</h3><details open><summary>Создание пилота</summary>${steps.map((s,j)=>j===4&&!done?btn('check',s,'ghost'):`<p>${s}</p>`).join('')}</details><p>Файлы пилота</p>${!done?btn('metric','Подведение итогов','ghost'):''}<hr><details open><summary>Версии и SberDocs</summary><p>Версия 3　+2</p>Номер SberDocs · DEMO-26</details><details open><summary>Платформы тестирования</summary>АС Сегментатор<br>Платформа ExpLab<br>АБ-Платформа</details>`;
+ left=`<h3>Этапы пилота</h3><details open><summary>Создание пилота</summary>${steps.map((s,j)=>j===4&&!done?btn('check',s,'pstep'):`<p>${s}</p>`).join('')}</details><p>Файлы пилота</p>${!done?btn('metric','Подведение итогов','pstep'):''}<hr><details open><summary>Версии и SberDocs</summary><p>Версия 3　+2</p>Номер SberDocs · DEMO-26</details><details open><summary>Платформы тестирования</summary>АС Сегментатор<br>Платформа ExpLab<br>АБ-Платформа</details>`;
  right=`<h3>Жизненный цикл пилота</h3>${['Черновик','Отправлен в реестр','Отправлен в SberDocs','Подведение итогов','Завершён'].map((s,j)=>`<p class="${j===(done?4:p.phase?3:0)?'current':''}">○　${s}</p>`).join('')}`;
  body=`<div class="fields"><div class="card sheet">${pair('Период','23.07.2025 — 28.07.2025')}${pair('Метод оценки эффективности','Мэтчинг клиентов (подбор контрольной группы по заданным параметрам)')}${pair('Объект рандомизации','КМ ЮЛ')}</div><div class="card sheet">${pair('Автор документа','Котова М. А.')}${pair('Блок инициатора','Розничный бизнес')}${pair('Руководитель пилота','Котова М. А.')}</div><div class="full card sheet">${pair('Что тестируется','Бонусы, призы и другие вознаграждения клиента (без ПЛ Спасибо), запуск нового продукта, изменение механики продаж существующего продукта, изменение неценовых и ценовых условий существующего продукта')}</div><div class="full card sheet fields">${pair('Коммуникация через SberCampaining','Да')}${pair('Как формируется список ЦГ/КГ?','Список ЦГ/КГ формируется до запуска инициативы')}</div>${p.sent?`<div class="full card sheet"><h3>Подведение итогов</h3>${pair('Гипотеза',esc(a.result))}${pair('Решение по пилоту',esc(offers.map((s,i)=>a['decision'+i]).filter(Boolean).join(', ')))}</div>`:''}</div>`;
  }else{
@@ -1177,24 +1178,41 @@ function vPilots(){
  if(empty)body=pilotEmpty(UI.pilotScene==='rest');
  const stage=list?(UI.afterPilot||UI.pilotScene==='note'?'В реестре':UI.allPilots?'Все пилоты':'Мои пилоты'):card?(done?'Завершён':p.phase||'Черновик ЦА'):check?'Чек-лист':metric?'Изменение КПЭ':done?'В реестре':'Решение по пилоту';
  const crumb=list?'<h1>Пилоты</h1>':`<button data-p="list" class="plink">Пилоты</button><span>›</span><h1 title="${title}">${check?title:card?title:esc(name(id).split(' — ')[0])+'　›　Подведение итогов'}</h1>`;
- const tools=list?top:card?(done?btn('list','К реестру'):btn('edit','Редактировать','pri')):done?btn('list','К реестру'):btn('save','Сохранить');
- if(card)actions=`<div class="pfooter">${btn('list','Назад')}${done?'':btn('metric','Далее','pri')}</div>`;
- if(!list&&!card)actions=`${UI.pilotScene==='error'?'<p class="perror" role="alert">Не удалось отправить решение. Данные сохранены. Попробуйте ещё раз.</p>':''}<div class="pfooter">${btn(done?'list':check?(UI.fromCard?'card':'list'):metric?'card':'metric','Назад')}${done?'<button class="btn psent" disabled>✓　Отправлено</button>':`<button class="btn pri" id="pSend" type="submit">${check||metric?'Далее':UI.pilotScene==='error'?'Повторить отправку':'Отправить решение в реестр'}</button>`}</div>`;
+ const tools=list?top:card?(done?'':btn('remove','Удалить')+btn('edit','Редактировать','pri')):
+  done?btn('list','К реестру')+'<span class="btn psent" role="status">✓　Отправлено</span>':
+  (check||metric?btn('cancel','Отменить'):'')+btn('save','Сохранить');
+ if(!list&&!card&&!done){
+  const warning=UI.pilotScene==='error'?'<p class="perror" role="alert">Не удалось отправить решение. Данные сохранены. Попробуйте ещё раз.</p>':'';
+  const back=check||metric?'':btn('metric','Назад');
+  const submit=check||metric?'Далее':UI.pilotScene==='error'?'Повторить отправку':'Отправить решение в реестр';
+  actions=`${warning}<div class="pfooter">${back}<button class="btn pri" id="pSend" type="submit">${submit}</button></div>`;
+ }
  $('#head').innerHTML=`<div class="pnav"><div class="pcrumb">${crumb}</div><span id="pstage" class="pstage ${k===4?'ok':''}">${stage}</span>${path}<div class="pactions"><button id="useful" class="plink">ⓘ　Полезно знать</button>${tools}</div></div>`;
  $('#view').innerHTML=`<div class="pilots">${list?body:`<div class="pilotgrid"><aside class="card sheet">${left}</aside><form id="pilotform" class="${card?'':'card sheet'}">${body}${actions}</form><aside class="sheet">${right}</aside></div>`}</div>`;
  const go=s=>{if(s==='list'){UI.previewProject=null;UI.pilotScene=null;UI.afterPilot=!!p.sent}if(s!=='decision'&&UI.pilotScene==='error')UI.pilotScene=null;UI.pilotPage=s;save();render();window.scrollTo(0,0)};
 
  const form=$('#pilotform');
+ let before=JSON.stringify(a);
+ if(done&&!list&&!card)form.inert=true;
  document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{
  const key=b.dataset.p;
  if(key.startsWith('filter')){UI.allPilots=key==='filter0';return go('list')}
  if(key.startsWith('open')){UI.pilotScene=null;UI.previewProject=null;UI.pid=+key.slice(4);UI.offer=0;return go('card')}
+ if(key==='cancel'){
+   p.fields=JSON.parse(before);
+   return go(check&&!UI.fromCard?'list':'card')
+ }
+ if(key==='remove'){
+   if(!confirm('Удалить этот пилот из демонстрационного реестра?'))return;
+   if(!UI.previewProject)p.deleted=true;
+   return go('list')
+ }
  if(key==='check')UI.fromCard=true;
  if(key==='create'){UI.fromCard=false;UI.pilotScene=null;UI.previewProject=null;UI.afterPilot=false;UI.pid=Math.max(28,...Object.keys(db).map(Number))+1;db[UI.pid]={phase:'Подготовка к запуску',fields:{title:'Пилот «Быстрый запуск» — автоматизация адаптации сотрудников'}};UI.offer=0;return go('check')}
  if(key==='edit'){const s=prompt('Название пилота',name(id));if(s?.trim()){a.title=s.trim();go('card')}return}
  if(key==='export'){const link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['\ufeff'+Array.from(document.querySelectorAll('.registry tr:not([hidden])'),r=>Array.from(r.cells,c=>'"'+c.innerText.replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(';')).join('\n')],{type:'text/csv'}));link.download='pilots.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),500);return}
  if(key.startsWith('offer')){UI.offer=+key.slice(5);vPilots();return}
- if(key==='save'){save();b.textContent='Сохранено';setTimeout(()=>b.textContent='Сохранить',1500);return}
+ if(key==='save'){before=JSON.stringify(a);save();b.textContent='Сохранено';setTimeout(()=>b.textContent='Сохранить',1500);return}
  go(key);
  });
  if(empty)return;
@@ -1223,7 +1241,7 @@ function vPilots(){
    p.sent=true;UI.pilotScene=null;UI.allPilots=id>24&&id<=28;
    const total=preview?1:Object.values(db).filter(x=>x.sent).length;
    const milestone=[1,10,25,50,100].includes(total)&&(!pilotCelebrated||preview);
-   save();render();$('.pfooter').scrollIntoView({block:'center'});
+   save();render();window.scrollTo(0,0);
    const current=$('#pilotform');
    setTimeout(()=>{
      if(!current.isConnected)return;
@@ -1462,7 +1480,9 @@ document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset
   // перерисовываем только боковую панель и кнопку, чтобы не терять фокус
   const pos=e.target.selectionStart,focusK=k;vForm();const el=document.querySelector(`[data-f="${focusK}"]`);if(el){el.focus();try{if(pos!=null&&el.setSelectionRange)el.setSelectionRange(pos,pos)}catch(_){}}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
-render();
+const initialScene=new URLSearchParams(location.search).get('scene');
+if(UI.view==='pilots'&&pilotScenes.some(([id])=>id===initialScene))previewPilot(initialScene);
+else render();
 </script>
 
 </body>
