@@ -579,7 +579,8 @@ div.tcard{cursor:default}div.tcard:hover{transform:none;box-shadow:none}
 .registry th{position:sticky;top:0;z-index:1}
 @media(max-width:1100px){.pilotgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:650px){.pilotgrid .fields{grid-template-columns:minmax(0,1fr)}.pilotgrid fieldset{min-inline-size:0}.pilotgrid legend{max-width:100%}.pilots .choices label{flex-basis:100%}.pilotpath{align-self:flex-end}.pilotpath .card{left:auto;right:0}.head:has(+ .content .pilots) h1{overflow-wrap:anywhere}}
-</style></head>
+</style><link rel="stylesheet" href="pilots.css">
+</head>
 <body>
 
 
@@ -897,6 +898,7 @@ function headHTML(){
    <div class="badges">${UI.view==='cab'?`<span class="hbadge hb-acc">${ICO.star}${L.name}</span>`:''}<button class="hbadge hb-def" id="ptsb" data-go="cab">${fmt(S.points)} баллов</button></div></div>`;
 }
 function render(){
+  document.body.classList.toggle('showPilots',UI.view==='pilots');
   if(UI.view==='ini'&&!findTask(UI.ini))UI.view='tasks';
   const navv=UI.view==='ini'?'tasks':UI.view;
   document.querySelectorAll('.nav[data-go]').forEach(n=>n.setAttribute('aria-current',n.dataset.go===navv?'page':'false'));
@@ -1069,16 +1071,63 @@ function showCsat(){
 /* ---- ЗАЯВКИ ---- */
 const FIELDS=[['type','Тип заявки'],['name','Название'],['sum','Сумма, ₽'],['cfo','ЦФО'],['why','Обоснование'],['file','Расчёт приложен']];
 /* Пилоты */
+const pilotScenes=[
+ ['list','Реестр'],['first','Первый вход'],['check','Чек-лист'],['ready','Чек-лист пройден'],['card','Карточка пилота'],['metric','Изменение КПЭ'],['yes','Подтверждена'],['no','Опровергнута'],['unknown','Не удалось оценить'],['decision','Решение'],['error','Ошибка отправки'],['sent','Отправлено'],['win','Первое завершение'],['note','Уведомление'],['rest','Повторный визит']
+];
+let pilotCelebrated=false;
+function pilotDemo(){
+ const host=$('#demoroot');
+ host.innerHTML=demoOpen?`<div class="demo pdemo"><b>Демо</b><select aria-label="Сценарий пилота"><option value="">Выбрать состояние</option>`+pilotScenes.map(([v,n])=>`<option value="${v}">${n}</option>`).join('')+`</select><button data-demo="hide" aria-label="Скрыть">✕</button></div>`:'<button class="demofab" data-demo="show">Демо</button>';
+ const select=host.querySelector('select');
+ if(select&&UI.pilotScene)select.value=UI.pilotScene;
+ if(select)select.onchange=()=>previewPilot(select.value);
+}
+function previewPilot(v){
+ if(!v)return;
+ $('#toasts').replaceChildren();
+ UI.offer=0; UI.pid=1;UI.allPilots=false;UI.afterPilot=false;
+ const states={first:'list',rest:'list',ready:'check',yes:'metric',no:'metric',unknown:'metric',error:'decision',win:'decision',sent:'decision',note:'list'};
+ UI.pilotPage=states[v]||v;
+ UI.pilotScene=v;
+ const fields={result:({yes:'Подтверждена',no:'Опровергнута',unknown:'Не удалось оценить'})[v]||'',decision0:'Рекомендуется к тиражу',next0:'Проверим результаты на более широкой группе клиентов.',comment:'Результаты тестирования внесены в таблицу.'};
+ if(v==='ready')for(let i=0;i<13;i++)fields['q'+i]=[i%2?'Да':'Нет'];
+ UI.previewProject=UI.pilotPage==='list'?null:{fields,sent:['sent','win'].includes(v)};
+ render();window.scrollTo(0,0);
+ if(v==='win')pilotWin(1);
+ if(v==='note')pilotNotice(1,true);
+ if(['ready','sent','error'].includes(v))$('.pfooter').scrollIntoView({block:'center'});
+}
+function pilotWin(count){
+ const title=count===1?'Первый пилот завершён!':`Завершено пилотов: ${count}`;
+ $('#modalroot').innerHTML=`<div class="ovl pilotveil"><div class="pilotwin" role="dialog" aria-modal="true" aria-labelledby="pwin"><button class="pcross" aria-label="Закрыть" data-close>×</button><img src="img/pilot-launch.webp" alt="Финни запускает ракету"><h2 id="pwin">${title}</h2><p>Вы прошли все четыре этапа.<br>Итоги и решение сохранены в реестре.</p><div><button class="btn sec" data-go="cab" data-close>Мои достижения</button><button class="btn pri" id="pilotback" data-close>Вернуться в реестр</button></div></div></div>`;
+ $('#pilotback').onclick=()=>{UI.pilotPage='list';UI.previewProject=null;UI.pilotScene=null;UI.afterPilot=true;render()};
+ $('#pilotback').focus({preventScroll:true});
+ $('.pilotwin').onkeydown=e=>{if(e.key!=='Tab')return;const controls=[...e.currentTarget.querySelectorAll('button')];e.preventDefault();controls[(controls.indexOf(document.activeElement)+(e.shiftKey?2:1))%3].focus()};
+ confetti(.78,1400);
+}
+function pilotNotice(id,preview=false){
+ const o={img:'img/pilot-check.webp',title:'Итоги отправлены',text:'Решение по пилоту уже в реестре.'};
+ if(!preview&&UI.throttle&&Date.now()-S.lastToast<30000){logNotif(o);return}
+ if(!preview)S.lastToast=Date.now();
+ toast({...o,preview,act:['Открыть пилот','pilot-card']});
+ const el=$('#toasts').lastElementChild;el.classList.add('pilotnotice');
+ const button=el.querySelector('.act');button.removeAttribute('data-go');
+ button.onclick=()=>{UI.view='pilots';UI.pid=id;UI.pilotScene=null;UI.previewProject=preview?{sent:true,fields:{result:'Подтверждена',decision0:'Рекомендуется к тиражу'}}:null;UI.pilotPage='card';render();window.scrollTo(0,0)};
+}
+function pilotEmpty(rest){
+ return `<div class="card registry"><div class="seg"><button data-p="filter0">Все пилоты</button><button data-p="filter1" aria-pressed="true">Мои пилоты</button></div><div class="pilotempty"><img src="${rest?IMG('finni_relax'):'img/pilot-start.webp'}" alt="${rest?'Финни отдыхает':'Финни готовит ракету к запуску'}"><h2>${rest?'Все итоги отправлены':'У вас пока нет пилотов'}</h2><p>${rest?'Можно выдохнуть. Сейчас нет пилотов, которые ждут решения.':'Создайте первый пилот, чтобы проверить гипотезу.'}</p><button class="btn pri" data-p="${rest?'filter0':'create'}">${rest?'Все пилоты':'Создать пилот'}</button></div></div>`
+}
+
 function vPilots(){
- const db=S.projects??={},page=UI.pilotPage||'list',id=UI.pid||1,p=(db[id]??={}),a=(p.fields??={}),list=page==='list',card=page==='card',check=page==='check',metric=page==='metric';
+ const db=S.projects??={},page=UI.pilotPage||'list',id=UI.pid||1,p=UI.previewProject||(db[id]??={}),a=(p.fields??={}),list=page==='list',card=page==='card',check=page==='check',metric=page==='metric';
  const name=i=>db[i]?.fields?.title||(+i===1?'Пилот «Быстрый запуск» — автоматизация адаптации сотрудников':+i%4?'Название пилотного проекта':'Длинное название пилотного проекта …');
  const phase=i=>db[i]?.sent?'Завершён':db[i]?.phase||['Подготовка к запуску','Запущен','Запущен','Завершён'][i%4];
- const done=phase(id)==='Завершён',k=list?0:done?4:check?1:metric?2:card?1:3;
+ const done=p.sent||(!UI.previewProject&&phase(id)==='Завершён'),k=list?(UI.afterPilot||['rest','note'].includes(UI.pilotScene)?4:0):done?4:check?1:metric?2:card?1:3;
  const btn=(key,s,style='sec')=>`<button type="button" class="btn ${style}" data-p="${key}">${s}</button>`;
  const steps=['Основная информация','Конструктор офферов','КПЭ','ФЭО','Чек-лист','Маршрут согласования','Формирование ЦГ/КГ'];
  const stages=['Фактическое изменение КПЭ','Решение по пилоту'];
  const title=list?'Пилоты':card?esc(name(id)):check?'Создание пилота':'Подведение итогов';
- $('#head h1').textContent=list?'Пилоты':card?name(id):title;
+
  const path=`<details class="pilotpath"><summary>Путь пилота　·　${k} из 4　⌄</summary><div class="card"><b>Путь пилота</b>${['Подготовьте пилот','Укажите фактический КПЭ','Примите решение по пилоту','Отправьте итоги в реестр'].map((s,i)=>`<p>${i<k-1||k===4?'✓':i+1}　${s}</p>`).join('')}<div class="pbar"><i style="width:${25*k}%"></i></div></div></details>`;
  const field=(key,s,val='',type='text')=>`<label class="pf">${s}<input name="${key}" type="${type}" value="${esc(a[key]??val)}" placeholder="Введите значение"></label>`;
  const area=(key,s,required=false)=>`<label class="pf">${s}<textarea name="${key}" maxlength="500" rows="3" ${required?'required':''} placeholder="Введите комментарий">${esc(a[key]||'')}</textarea><small>${(a[key]||'').length}/500</small></label>`;
@@ -1101,7 +1150,7 @@ function vPilots(){
  }))}<p id="pcount">Всего пилотов · ${ids.length}</p></div>`;
  }else if(card){
  top=`<span>№ P${String(id).padStart(10,'0')}</span><span class="badge b-acc">${p.sent?'Завершён':p.phase||'Заполнение карточки'}</span>${!done?btn('edit','Редактировать','pri'):''}`;
- left=`<h3>Этапы пилота</h3><details open><summary>Создание пилота</summary>${steps.map((s,j)=>j===4&&!done?btn('check',s,'ghost'):`<p>${s}</p>`).join('')}</details><p>Файлы пилота</p>${!done?btn('metric','Подведение итогов','pri'):''}<hr><details open><summary>Версии и SberDocs</summary><p>Версия 3　+2</p>Номер SberDocs · DEMO-26</details><details open><summary>Платформы тестирования</summary>АС Сегментатор<br>Платформа ExpLab<br>АБ-Платформа</details>`;
+ left=`<h3>Этапы пилота</h3><details open><summary>Создание пилота</summary>${steps.map((s,j)=>j===4&&!done?btn('check',s,'ghost'):`<p>${s}</p>`).join('')}</details><p>Файлы пилота</p>${!done?btn('metric','Подведение итогов','ghost'):''}<hr><details open><summary>Версии и SberDocs</summary><p>Версия 3　+2</p>Номер SberDocs · DEMO-26</details><details open><summary>Платформы тестирования</summary>АС Сегментатор<br>Платформа ExpLab<br>АБ-Платформа</details>`;
  right=`<h3>Жизненный цикл пилота</h3>${['Черновик','Отправлен в реестр','Отправлен в SberDocs','Подведение итогов','Завершён'].map((s,j)=>`<p class="${j===(done?4:p.phase?3:0)?'current':''}">○　${s}</p>`).join('')}`;
  body=`<div class="fields"><div class="card sheet">${pair('Период','23.07.2025 — 28.07.2025')}${pair('Метод оценки эффективности','Мэтчинг клиентов (подбор контрольной группы по заданным параметрам)')}${pair('Объект рандомизации','КМ ЮЛ')}</div><div class="card sheet">${pair('Автор документа','Котова М. А.')}${pair('Блок инициатора','Розничный бизнес')}${pair('Руководитель пилота','Котова М. А.')}</div><div class="full card sheet">${pair('Что тестируется','Бонусы, призы и другие вознаграждения клиента (без ПЛ Спасибо), запуск нового продукта, изменение механики продаж существующего продукта, изменение неценовых и ценовых условий существующего продукта')}</div><div class="full card sheet fields">${pair('Коммуникация через SberCampaining','Да')}${pair('Как формируется список ЦГ/КГ?','Список ЦГ/КГ формируется до запуска инициативы')}</div>${p.sent?`<div class="full card sheet"><h3>Подведение итогов</h3>${pair('Гипотеза',esc(a.result))}${pair('Решение по пилоту',esc(offers.map((s,i)=>a['decision'+i]).filter(Boolean).join(', ')))}</div>`:''}</div>`;
  }else{
@@ -1111,7 +1160,7 @@ function vPilots(){
  body=`<h2>Чек-лист</h2><p class="pilotinfo">Перед заполнением чек-листа ознакомьтесь с критериями Fast track. Затем заполните чек-лист в соответствии с критериями.</p>${Array.from({length:13},(_,j)=>{
  const multi=[1,6,12].includes(j);
  return `<fieldset><legend>${j+1}. Расходы в рамках пилотного проекта учтены в бюджете Банка? <span class="badge sm b-def">Название блока</span></legend><div class="choices">${(multi?['Да','Нет','Ни один из вариантов']:['Да','Нет']).map((s,t)=>`<label><input type="${multi?'checkbox':'radio'}" name="q${j}" value="${s}" ${(a['q'+j]??(j===0?['Нет']:j===1?['Да','Нет']:[])).includes(s)?'checked':''}>${s}${t?'':'<small class="badge sm b-acc">Fast track</small>'}</label>`).join('')}</div></fieldset>`
- }).join('')}<div id="checkdone" class="pilotinfo" hidden><b>✓　Чек-лист пройден!</b><p>Вы проделали большую работу. Для завершения нажмите «Далее»</p></div>`;
+ }).join('')}<div id="checkdone" hidden><img src="img/pilot-check.webp" alt="Финни с чек-листом"><b>Чек-лист пройден!</b><p>Вы ответили на все 13 вопросов.<br>Чтобы продолжить, нажмите «Далее».</p></div>`;
  }else if(metric){
  right='<b>Фактическое изменение КПЭ и метрик мониторинга</b><p>Гипотеза</p>';
  const grid=(isK)=>table(['Название критерия успешности',...(isK?['Целевое значение при запуске, %','Целевое изменение']:[]),'Фактическое значение целевой метрики','Оценка стат. значимости аплифта','Комментарий к расчёту'],[30,20,26].map((v,i)=>{
@@ -1123,27 +1172,37 @@ function vPilots(){
  right='<b>Финансовый эффект</b><p>Решение по пилоту</p><p>Пост-мониторинг</p><p>Служебная записка</p>';
  body=`<h2>Решение по пилоту</h2><h3>Финансовый эффект</h3><div class="fields">${['Плановый бюджет, руб.','Фактический потраченный бюджет, руб.','Плановый дополнительный расход на пилот или акцию','Фактический дополнительный расход на пилот или акцию','Ожидаемый финансовый эффект при запуске, руб.','Фактический финансовый эффект, руб.','Расходы на 1 клиента в пилоте, руб.'].map((s,i)=>field('budget'+i,s,i<2?'1 345 678,00':'')).join('')}</div>${area('calc','Комментарий: как рассчитан фактический финансовый эффект')}${file('doc','Добавьте документ с расчётом фактического финансового эффекта','Документ.xlsx')}<h3>Решение по пилоту</h3>${tabs}<p>Выберите решение *</p>${choices('decision'+tab,['Рекомендуется к тиражу','Отказ от тиража','Продление'])}${area('next'+tab,'Что в следующий раз делаем по-другому')}<h3>Пост-мониторинг</h3>${field('post','Фактическая дата пост-мониторинга','2026-12-31','date')}<h3>Служебная записка</h3>${file('memo','Скачайте, заполните и загрузите сгенерированный документ','Служебная записка.xlsx')}`;
  }
- actions=`<div class="toolbar">${check?'':btn('card','Отменить','ghost')}${btn('save','Сохранить')}${check||metric?'':btn('metric','Назад')}<button class="btn pri" type="submit">${check||metric?'Далее':'Отправить решение в реестр'}</button></div>`;
  }
- $('#view').innerHTML=`<div class="pilots"><div class="toolbar">${list?'':btn('list','← В реестр','ghost')}${top}${path}</div>${list?body:`<div class="pilotgrid"><aside class="card sheet">${left}</aside><form id="pilotform" class="${card?'':'card sheet'}">${body}${actions}</form><aside class="sheet">${right}</aside></div>`}</div>`;
- const go=s=>{UI.pilotPage=s;save();render();window.scrollTo(0,0)};
+ const empty=list&&['first','rest'].includes(UI.pilotScene);
+ if(empty)body=pilotEmpty(UI.pilotScene==='rest');
+ const stage=list?(UI.afterPilot||UI.pilotScene==='note'?'В реестре':UI.allPilots?'Все пилоты':'Мои пилоты'):card?(done?'Завершён':p.phase||'Черновик ЦА'):check?'Чек-лист':metric?'Изменение КПЭ':done?'В реестре':'Решение по пилоту';
+ const crumb=list?'<h1>Пилоты</h1>':`<button data-p="list" class="plink">Пилоты</button><span>›</span><h1 title="${title}">${check?title:card?title:esc(name(id).split(' — ')[0])+'　›　Подведение итогов'}</h1>`;
+ const tools=list?top:card?(done?btn('list','К реестру'):btn('edit','Редактировать','pri')):done?btn('list','К реестру'):btn('save','Сохранить');
+ if(card)actions=`<div class="pfooter">${btn('list','Назад')}${done?'':btn('metric','Далее','pri')}</div>`;
+ if(!list&&!card)actions=`${UI.pilotScene==='error'?'<p class="perror" role="alert">Не удалось отправить решение. Данные сохранены. Попробуйте ещё раз.</p>':''}<div class="pfooter">${btn(done?'list':check?(UI.fromCard?'card':'list'):metric?'card':'metric','Назад')}${done?'<button class="btn psent" disabled>✓　Отправлено</button>':`<button class="btn pri" id="pSend" type="submit">${check||metric?'Далее':UI.pilotScene==='error'?'Повторить отправку':'Отправить решение в реестр'}</button>`}</div>`;
+ $('#head').innerHTML=`<div class="pnav"><div class="pcrumb">${crumb}</div><span id="pstage" class="pstage ${k===4?'ok':''}">${stage}</span>${path}<div class="pactions"><button id="useful" class="plink">ⓘ　Полезно знать</button>${tools}</div></div>`;
+ $('#view').innerHTML=`<div class="pilots">${list?body:`<div class="pilotgrid"><aside class="card sheet">${left}</aside><form id="pilotform" class="${card?'':'card sheet'}">${body}${actions}</form><aside class="sheet">${right}</aside></div>`}</div>`;
+ const go=s=>{if(s==='list'){UI.previewProject=null;UI.pilotScene=null;UI.afterPilot=!!p.sent}if(s!=='decision'&&UI.pilotScene==='error')UI.pilotScene=null;UI.pilotPage=s;save();render();window.scrollTo(0,0)};
+
  const form=$('#pilotform');
  document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{
  const key=b.dataset.p;
  if(key.startsWith('filter')){UI.allPilots=key==='filter0';return go('list')}
- if(key.startsWith('open')){UI.pid=+key.slice(4);UI.offer=0;return go('card')}
- if(key==='create'){UI.pid=Math.max(28,...Object.keys(db).map(Number))+1;db[UI.pid]={phase:'Подготовка к запуску',fields:{title:'Пилот «Быстрый запуск» — автоматизация адаптации сотрудников'}};UI.offer=0;return go('check')}
+ if(key.startsWith('open')){UI.pilotScene=null;UI.previewProject=null;UI.pid=+key.slice(4);UI.offer=0;return go('card')}
+ if(key==='check')UI.fromCard=true;
+ if(key==='create'){UI.fromCard=false;UI.pilotScene=null;UI.previewProject=null;UI.afterPilot=false;UI.pid=Math.max(28,...Object.keys(db).map(Number))+1;db[UI.pid]={phase:'Подготовка к запуску',fields:{title:'Пилот «Быстрый запуск» — автоматизация адаптации сотрудников'}};UI.offer=0;return go('check')}
  if(key==='edit'){const s=prompt('Название пилота',name(id));if(s?.trim()){a.title=s.trim();go('card')}return}
  if(key==='export'){const link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['\ufeff'+Array.from(document.querySelectorAll('.registry tr:not([hidden])'),r=>Array.from(r.cells,c=>'"'+c.innerText.replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(';')).join('\n')],{type:'text/csv'}));link.download='pilots.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),500);return}
  if(key.startsWith('offer')){UI.offer=+key.slice(5);vPilots();return}
  if(key==='save'){save();b.textContent='Сохранено';setTimeout(()=>b.textContent='Сохранить',1500);return}
  go(key);
  });
+ if(empty)return;
  if(list){$('#psearch').oninput=e=>{let count=0;document.querySelectorAll('.registry tbody tr').forEach(row=>{row.hidden=!row.textContent.toLowerCase().includes(e.target.value.toLowerCase());if(!row.hidden)count++});$('#pcount').textContent='Всего пилотов · '+count};return}
  function reason(){if(!metric)return;
  const q=a.result==='Опровергнута'?'Почему гипотеза опровергнута':a.result==='Не удалось оценить'?'Почему не удалось оценить гипотезу':'';
  $('#reason').innerHTML=q?`<label class="pf">${q} *<select name="reason" required><option>Другое</option></select></label>`:''}
- function validate(){if(!check)return;const missing=form.querySelector('fieldset:not(:has(:checked))');$('#checkdone').hidden=!!missing;form.querySelector('[type=submit]').disabled=!!missing}
+ function validate(){if(!check)return;const missing=form.querySelector('fieldset:not(:has(:checked))');$('#checkdone').hidden=!!missing;$('#pSend').disabled=!!missing;$('#pstage').classList.toggle('ok',!missing);$('#pstage').textContent=missing?'Чек-лист':'Чек-лист пройден'}
  reason();validate();
  form.oninput=e=>{const t=e.target;
  if(t.name.startsWith('q')){
@@ -1154,8 +1213,27 @@ function vPilots(){
  save()};
  form.onsubmit=e=>{e.preventDefault();if(card||done)return;
  if(check){p.phase='Запущен';return go('card')}
- if(metric){p.phase='Подведение итогов';UI.offer=0;return go('decision')}
- p.sent=true;UI.allPilots=id>24&&id<=28;go('list');toast({img:IMG('finni_done'),title:'Итоги отправлены',text:'Решение по пилоту отправлено в реестр.'})};
+ if(metric){if(!a.comment?.trim()){form.elements.comment.focus();return}p.phase='Подведение итогов';UI.offer=0;return go('decision')}
+ if(form.inert||p.sent)return;
+ const preview=!!UI.previewProject, send=$('#pSend');
+ form.inert=true;send.disabled=true;send.innerHTML='<span class="spin"></span> Отправляем';
+ $('#head').querySelectorAll('[data-p]').forEach(b=>b.disabled=true);
+ setTimeout(()=>{
+   if(!form.isConnected)return;
+   p.sent=true;UI.pilotScene=null;UI.allPilots=id>24&&id<=28;
+   const total=preview?1:Object.values(db).filter(x=>x.sent).length;
+   const milestone=[1,10,25,50,100].includes(total)&&(!pilotCelebrated||preview);
+   save();render();$('.pfooter').scrollIntoView({block:'center'});
+   const current=$('#pilotform');
+   setTimeout(()=>{
+     if(!current.isConnected)return;
+     if(milestone){
+       if(!preview)pilotCelebrated=true;
+       window.scrollTo(0,0);pilotWin(total);
+     }else{go('list');pilotNotice(id,preview)}
+   },reduce?200:950);
+ },reduce?100:650);
+ };
 }
 
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelector('.pilotpath')?.removeAttribute('open')});
@@ -1268,7 +1346,7 @@ function floatPts(p){const b=$('#ptsb')||$('#me');if(!b)return;const s=document.
 function logNotif(o){S.notifs.unshift({img:o.img,title:o.title,text:o.text,time:new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})});S.notifs=S.notifs.slice(0,30);S.unread++;save();
   const bc=$('#bellcnt');if(bc){bc.textContent=S.unread;bc.className='cnt okc bump'}}
 function toast(o){
-  logNotif(o);
+  if(!o.preview)logNotif(o);
   const el=document.createElement('div');el.className='toast';el.setAttribute('role','status');
   const act=o.act?(o.act[1]==='gam'?`<button class="act" data-gam data-popbtn>${o.act[0]}</button>`:`<button class="act" data-go="${o.act[1]}">${o.act[0]}</button>`):'';
   el.innerHTML=`${o.img?`<img class="ill ${o.cat?'cat':''}" src="${o.img}" alt="">`:''}<b>${esc(o.title)}</b><span>${esc(o.text)}</span>${act}<button class="x" aria-label="Закрыть">✕</button><i class="bar"></i>`;
@@ -1296,21 +1374,22 @@ function showModal(e){
   setTimeout(()=>{const b=document.querySelector('.modal .btn.pri');b&&b.focus()},50);
 }
 function closeModal(){const o=$('.ovl');if(!o)return;o.style.transition='opacity 200ms';o.style.opacity=0;setTimeout(()=>$('#modalroot').innerHTML='',200)}
-function confetti(k=1){
+function confetti(k=1,duration=2200){
   if(reduce)return;
   const c=$('#cf'),x=c.getContext('2d');c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;x.scale(devicePixelRatio,devicePixelRatio);
-  const cols=['#58FF6E','#05C5C8','#00E2FF','#1999EE','#99AFFE','#ffd166'];
+  const cols=['#56FF71','#04C6C9','#00E0FF','#199AF0','#99B0FE','#5CFF8D','#00DDE0','#62ECFF','#52BAFF','#CDD8FF'];
   const P=Array.from({length:Math.round(160*k)},()=>({x:innerWidth/2+(Math.random()-.5)*200,y:innerHeight*.45,vx:(Math.random()-.5)*16,vy:-Math.random()*15-5,r:Math.random()*6+4,a:Math.random()*6,va:(Math.random()-.5)*.3,c:cols[Math.random()*cols.length|0],s:Math.random()<.5}));
   const t0=performance.now();
   (function f(t){const dt=t-t0;x.clearRect(0,0,innerWidth,innerHeight);
-    P.forEach(p=>{p.vy+=.38;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;x.save();x.globalAlpha=Math.max(0,1-dt/2200);x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;
+    P.forEach(p=>{p.vy+=.38;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;x.save();x.globalAlpha=Math.max(0,1-dt/duration);x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;
       if(p.s)x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);else{x.beginPath();x.arc(0,0,p.r/2.4,0,7);x.fill()}x.restore()});
-    if(dt<2200)requestAnimationFrame(f);else x.clearRect(0,0,innerWidth,innerHeight)})(t0);
+    if(dt<duration)requestAnimationFrame(f);else x.clearRect(0,0,innerWidth,innerHeight)})(t0);
 }
 
 /* ============ ДЕМО-ПАНЕЛЬ ============ */
 let demoOpen=innerWidth>760;
 function vDemo(){
+  if(UI.view==='pilots')return pilotDemo();
   $('#demoroot').innerHTML=demoOpen?`<div class="demo" role="region" aria-label="Демо-сценарии"><b>Демо</b>
     <button data-demo="first">Первое согласование</button><button data-demo="ms">Веха 10</button><button data-demo="lvl">Почти «Практик»</button><button data-demo="done">Одна задача до конца</button><button data-demo="rep5">Отчёты 5 из 6</button><button data-demo="thr">Пауза тостов 30 с: ${UI.throttle?'вкл':'выкл'}</button><button data-demo="reset">Сброс</button><button class="x" data-demo="hide" aria-label="Скрыть">✕</button></div>`:
     `<button class="demofab" data-demo="show">Демо</button>`;
@@ -1318,7 +1397,7 @@ function vDemo(){
 function demo(k){
   if(k==='hide'){demoOpen=false;return vDemo()} if(k==='show'){demoOpen=true;return vDemo()}
   if(k==='thr'){UI.throttle=!UI.throttle;return vDemo()}
-  S=fresh();UI.pid=1;UI.offer=0;UI.pilotPage='list';UI.category=null;UI.seg='all';UI.form=null;UI.sent=null;UI.rep={};UI.view='tasks';
+  S=fresh();UI.previewProject=null;UI.pilotScene=null;UI.afterPilot=false;UI.pid=1;UI.offer=0;UI.pilotPage='list';UI.category=null;UI.seg='all';UI.form=null;UI.sent=null;UI.rep={};UI.view='tasks';
   if(k==='ms'){S.approvals=9;S.apprToday=1;S.points=345;S.week=160;S.unlocked.push('first_appr');S.noReturn=9}
   if(k==='lvl'){S.points=188}
   if(k==='done'){S.tasks=S.tasks.slice(0,1);S.dayDone=4}
@@ -1334,7 +1413,7 @@ document.addEventListener('click',e=>{
   if(T.closest('[data-close]'))closeModal();
   if(T.classList.contains('ovl'))closeModal();
   const g=T.closest('[data-go]');
-  if(g&&g.dataset.go){UI.view=g.dataset.go;UI.sent=null;if(UI.view!=='req')UI.form=null;render();window.scrollTo(0,0);return}
+  if(g&&g.dataset.go){if(g.dataset.go==='pilots'){UI.pilotPage='list';UI.pilotScene=null;UI.previewProject=null}UI.view=g.dataset.go;UI.sent=null;if(UI.view!=='req')UI.form=null;render();window.scrollTo(0,0);return}
   const d=T.closest('[data-demo]');if(d)return demo(d.dataset.demo);
   if(T.closest('[data-gam]')){if(UI.view!=='rep'){UI.view='rep';render()}setTimeout(()=>{const g=$('#gambtn');g&&gamPop(g)},30);return}
   const s=T.closest('[data-seg]');if(s){UI.seg=s.dataset.seg;UI.view='tasks';return render()}

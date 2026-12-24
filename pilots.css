@@ -1,0 +1,76 @@
+.showPilots{--accent:#199af0;--ink:#283438;--bg:#f2f5f8;background:var(--bg)}
+.showPilots .head{padding:10px 12px 0 8px}
+.showPilots .content{padding:16px 12px 104px 8px}
+.pnav,.pcrumb,.pactions,.pfooter{display:flex;align-items:center;gap:10px}
+.pnav{border-bottom:1px solid #dbe4eb;padding:0 0 12px;min-height:45px;flex-wrap:wrap}
+.pcrumb{min-width:0;max-width:48%;color:#617282}
+.pcrumb h1{font-size:16px;line-height:24px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:inherit}
+.pcrumb h1:only-child{font-size:18px;color:#283438;font-weight:650}
+.pactions{margin-left:auto}
+.plink{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
+.plink:hover{text-decoration:underline}
+.pactions .plink{color:#0878b9;font-size:12px;font-weight:600}
+.pnav .btn,.pilots .btn:not(.ghost),.pilotwin .btn{border-radius:24px}
+.pnav .btn{height:32px;font-size:12px;padding:0 20px}
+.pnav .pilotpath{margin:0;z-index:6}
+.pnav .pilotpath summary,.pstage{display:inline-flex;align-items:center;justify-content:center;background:#e6ebef;color:#485865;border-radius:20px;padding:0 14px;font-weight:500;font-size:12px;height:24px;white-space:nowrap}
+.pnav .pilotpath summary{color:#086ca9;background:#dfedff}
+.pstage.ok{background:#dcf7e3;color:#076e32;transition:background .25s}
+.pilotpath .card{top:32px;color:var(--ink);padding:18px}
+.pilotpath p{margin:14px 0}
+.pilotgrid{gap:clamp(12px,1.2vw,24px);grid-template-columns:minmax(204px,1fr) minmax(0,2.85fr) minmax(194px,1.08fr)}
+.pilotgrid aside:first-child{min-height:calc(100vh - 164px);padding:18px}
+.pilotgrid aside:first-child>p{padding:9px 12px;margin:8px 0}
+.pilotgrid aside:first-child h3{margin-top:2px}
+.pilotgrid aside:last-child{padding:12px}
+.pilotgrid form.card{padding:32px clamp(20px,4.8vw,100px)}
+.pilotgrid form h2{font-size:22px}
+.pilotgrid form legend{font-size:15px}
+.pilotgrid .choices input{width:18px;height:18px;flex-shrink:0}
+.pilotgrid .choices label:has(:checked){background:white;border-color:#94d5fe}
+.pilotgrid .tblwrap{margin-bottom:24px}
+.pilotgrid .fields .sheet{padding:16px 20px}
+.pilotgrid .sheet small:first-child{margin-top:0}
+.pilotgrid .tblwrap th{min-width:92px}
+.pfooter{border-top:1px solid #e8edf1;padding-top:20px;margin-top:36px;justify-content:flex-end;flex-wrap:wrap}
+.pfooter button{min-height:40px}
+.pfooter .psent:disabled{background:#13983c;color:white;opacity:1;animation:pdone 250ms ease-out}
+.pfooter .pri:disabled{opacity:.6}
+.perror{padding:14px;background:#fff0f0;border-radius:15px;color:#992120}
+.pilotempty,#checkdone{text-align:center;padding:48px 12px}
+.pilotempty{min-height:calc(100vh - 256px);display:grid;place-content:center;justify-items:center}
+.pilotempty img,#checkdone img,.pilotwin img{display:block;width:min(100%,360px);margin:0 auto 22px;object-fit:contain;aspect-ratio:4/3}
+.pilotempty img{animation:pfloat 3s ease-in-out infinite}
+.pilotempty h2{font-size:clamp(21px,2vw,28px)}
+.pilotempty p,#checkdone p,.pilotwin p{font-size:16px;color:#617282;line-height:1.5;margin:12px 0 28px}
+#checkdone img{width:min(284px,100%)}
+#checkdone b{font-size:22px}
+#checkdone:not([hidden]){animation:pdone .4s ease-out}
+.pilotveil{background:#e9f6ffd9}
+.pilotwin{position:relative;text-align:center;width:min(580px,100%);max-height:94dvh;overflow:auto;background:linear-gradient(#cbffe0,white 46%);padding:8px 24px 32px;border-radius:22px;animation:pdone .4s ease-out}
+.pilotwin img{width:min(304px,100%);margin-bottom:10px;animation:pwave 2s ease-in-out}
+.pilotwin h2{font-size:clamp(21px,2vw,26px)}
+.pilotwin>div{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.pilotwin .btn{height:44px;padding:0 28px}
+.pcross{position:absolute;right:18px;top:14px;background:none;border:0;color:#283438;font-size:26px;z-index:1}
+.toast.pilotnotice{border-radius:20px;padding:20px;animation:pdone .4s ease-out}
+.toast.pilotnotice .ill{width:112px;height:84px;animation:pwave 2s ease-in-out}
+.toast.pilotnotice .act{border-radius:22px}
+.pdemo select{border:1px solid #52606a;background:#283438;color:white;border-radius:9px;padding:6px 12px;font:inherit;font-size:12px;max-width:56vw}
+.showPilots .pdemo{max-width:calc(100vw - 96px)}
+.showPilots .registry .tblwrap{max-height:calc(100dvh - 290px);min-height:236px}
+.showPilots .registry td{font-size:13px}
+@keyframes pfloat{0%,100%{transform:translateY(4px)}50%{transform:translateY(-4px)}}
+@keyframes pdone{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pwave{0%,100%{transform:none}35%{transform:translateY(-5px) rotate(-3deg)}70%{transform:rotate(2deg)}}
+@media(max-width:1100px){.pilotgrid{grid-template-columns:minmax(0,1fr)}.pilotgrid aside:first-child{min-height:auto}.pilotgrid form{grid-row:1}.pcrumb{max-width:100%}.pnav{gap:8px}}
+@media(max-width:760px){.showPilots .head,.showPilots .content{padding-left:12px;padding-right:12px}.pcrumb{width:100%}.pnav .pilotpath .card{position:fixed;left:12px;right:12px;top:146px;width:auto}.pactions{margin-left:0}.pilotgrid form.card{padding:20px 16px}.pfooter{gap:8px}.pfooter .btn{font-size:13px;padding:8px 14px}.showPilots .pdemo{left:10px;max-width:calc(100vw - 20px)}.pilotempty{padding:26px 4px}.pstage,.pnav .pilotpath summary{padding:0 9px}.pilotwin img{max-height:32vh}.pilotwin .btn{width:100%}.pilotgrid form h2{font-size:19px}.showPilots .demofab{left:12px}}
+@media(prefers-reduced-motion:reduce){.pilotempty img,.pilotwin img,.toast.pilotnotice .ill{animation:none}.pilotwin,#checkdone:not([hidden]),.toast.pilotnotice,.pfooter .psent:disabled{animation:fade .15s ease}}
+.pdemo select{width:auto;max-width:min(54vw,220px);min-width:0}
+.showPilots .pdemo{flex-wrap:nowrap;bottom:10px}
+.showPilots .registry tr td button{white-space:nowrap;display:block;max-width:clamp(180px,20vw,350px);overflow:hidden;text-overflow:ellipsis;text-align:left}
+.showPilots .registry tr td button:hover{text-decoration:underline}
+.showPilots .registry td{height:32px}
+.pilotgrid form:not(.card) .pfooter{margin-top:18px}
+.showPilots form :is(textarea,input,select){scroll-margin-bottom:120px}
+@media(max-width:760px){.showPilots .toasts{bottom:72px}.pfooter .btn{min-height:44px}.pfooter{flex-wrap:nowrap;justify-content:flex-end}.pfooter button:first-child{flex-shrink:0}.pilotgrid .sheet:has(>[data-p=metric]) [data-p=metric]{display:none}}
