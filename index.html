@@ -597,6 +597,9 @@ div.tcard{cursor:default}div.tcard:hover{transform:none;box-shadow:none}
 <style>
 .hrow .crumb16 h1.cur{font:inherit;font-weight:500;letter-spacing:inherit;text-wrap:nowrap}
 </style>
+<link rel="stylesheet" href="dais/ui.css">
+<link rel="stylesheet" href="dais/finai.css">
+<script src="dais/ui.js"></script>
 </head>
 <body>
 
@@ -983,8 +986,8 @@ function vIni(){
   let acts;
   if(res==='appr')acts=`<button class="btn ok pill" disabled style="opacity:1;cursor:default">${ICO.check}Согласовано</button>`;
   else if(res)acts=`<span class="hbadge hb-${res==='rej'?'neg':'wa2'}" style="height:32px">${RES[res][1]}</span>`;
-  else if(rework)acts=`<button class="btn pri pill" id="resend" style="min-width:210px">Отправить на согласование</button>`;
-  else acts=`<button class="btn chip" id="reject">Отклонить</button><button class="btn chip" id="ret">Отправить на доработку</button><button class="btn pri pill" id="approve" style="min-width:140px">Согласовать</button>`;
+  else if(rework)acts=`${actionButton('Отправить на согласование','id="resend"','accent')}`;
+  else acts=`${actionButton('Отклонить','id="reject"','secondary')}${actionButton('Отправить на доработку','id="ret"','secondary')}${actionButton('Согласовать','id="approve"','accent')}`;
   const steps=ROUTE.map((r,i)=>{let c='pend',sub='';
     if(i<ME){c='ok'}
     else if(i===ME){if(res==='appr'){c='ok flash';sub='<small>Вы · согласовано только что</small>'}else if(res==='ret'){c='ret';sub='<small>Вы · возвращено на доработку</small>'}else if(res==='rej'){c='rej';sub='<small>Вы · отклонено</small>'}else{c='cur';sub='<small>Ожидает вашего решения</small>'}}
@@ -1128,7 +1131,7 @@ function previewPilot(v){
 }
 function pilotWin(count){
  const title=count===1?'Первый пилот завершён!':`Завершено пилотов: ${count}`;
- $('#modalroot').innerHTML=`<div class="ovl pilotveil"><div class="pilotwin" role="dialog" aria-modal="true" aria-labelledby="pwin"><button class="pcross" aria-label="Закрыть" data-close><pl-icon class="pi-Close" style="--size:20px" aria-hidden="true"></pl-icon></button><img src="img/pilot-launch.webp" alt="Финни запускает ракету"><h2 id="pwin">${title}</h2><p>Вы прошли все четыре этапа.<br>Итоги и решение сохранены в реестре.</p><div><button class="btn sec" data-go="cab" data-close>Мои достижения</button><button class="btn pri" id="pilotback" data-close>Вернуться в реестр</button></div></div></div>`;
+ $('#modalroot').innerHTML=`<div class="ovl pilotveil"><div class="pilotwin" role="dialog" aria-modal="true" aria-labelledby="pwin"><button class="pcross" aria-label="Закрыть" data-close><pl-icon class="pi-Close" style="--size:20px" aria-hidden="true"></pl-icon></button><img src="img/pilot-launch.webp" alt="Финни запускает ракету"><h2 id="pwin">${title}</h2><p>Вы прошли все четыре этапа.<br>Итоги и решение сохранены в реестре.</p><div>${actionButton('Мои достижения','data-go="cab" data-close','secondary')}${actionButton('Вернуться в реестр','id="pilotback" data-close')}</div></div></div>`;
  $('#pilotback').onclick=()=>{UI.pilotPage='list';UI.previewProject=null;UI.pilotScene=null;UI.afterPilot=true;render()};
  $('#pilotback').focus({preventScroll:true});
  $('.pilotwin').onkeydown=e=>{if(e.key!=='Tab')return;const controls=[...e.currentTarget.querySelectorAll('button')];e.preventDefault();controls[(controls.indexOf(document.activeElement)+(e.shiftKey?2:1))%3].focus()};
@@ -1144,27 +1147,47 @@ function pilotNotice(id,preview=false){
  button.onclick=()=>{UI.view='pilots';UI.pid=id;UI.pilotScene=null;UI.previewProject=preview?{sent:true,fields:{result:'Подтверждена',decision0:'Рекомендуется к тиражу'}}:null;UI.pilotPage='card';render();window.scrollTo(0,0)};
 }
 function pilotEmpty(rest){
- return `<div class="card registry"><div class="seg"><button data-p="filter0">Все пилоты</button><button data-p="filter1" aria-pressed="true">Мои пилоты</button></div><div class="pilotempty"><img src="${rest?IMG('finni_relax'):'img/pilot-start.webp'}" alt="${rest?'Финни отдыхает':'Финни готовит ракету к запуску'}"><h2>${rest?'Все итоги отправлены':'У вас пока нет пилотов'}</h2><p>${rest?'Можно выдохнуть. Сейчас нет пилотов, которые ждут решения.':'Создайте первый пилот, чтобы проверить гипотезу.'}</p><button class="btn pri" data-p="${rest?'filter0':'create'}">${rest?'Все пилоты':'Создать пилот'}</button></div></div>`
+ return `<div class="card registry"><div class="seg"><button data-p="filter0">Все пилоты</button><button data-p="filter1" aria-pressed="true">Мои пилоты</button></div><div class="pilotempty"><img src="${rest?IMG('finni_relax'):'img/pilot-start.webp'}" alt="${rest?'Финни отдыхает':'Финни готовит ракету к запуску'}"><h2>${rest?'Все итоги отправлены':'У вас пока нет пилотов'}</h2><p>${rest?'Можно выдохнуть. Сейчас нет пилотов, которые ждут решения.':'Создайте первый пилот, чтобы проверить гипотезу.'}</p>${actionButton(rest?'Все пилоты':'Создать пилот',rest?'data-p="filter0"':'data-p="create"')}</div></div>`
 }
 
+// DAIS markup is rendered at build time. Keep the existing native form events.
+function actionButton(label,attrs,view='accent',size='s',submit=false){
+ return daisUI[view+size].replace('<button type="button"',`<button type="${submit?'submit':'button'}" ${attrs}`)
+   .replace('d-action"',`d-action ${view==='accent'?'pri':view}"`).replace('TEXT',()=>label)
+}
+function answerControl(question,index,multi,label,checked){
+ const id=`answer-${question}-${index}`;
+ const control=daisUI[multi?'Checkbox':'Radiobox'].replaceAll('FIELD',id)
+  .replace('NAME','q'+question).replace('VALUE',esc(label)).replaceAll('LABEL',esc(label))
+  .replace('<input ',checked?'<input checked ':'<input ');
+ return `<div class="answer">${control}${index?'':daisUI.accent.replace('TEXT','Fast track')}</div>`
+}
 function vPilots(editing=false){
  const db=S.projects??={},page=UI.pilotPage||'list',id=UI.pid||1,p=UI.previewProject||(db[id]??={}),a=(p.fields??={}),list=page==='list',card=page==='card',check=page==='check',metric=page==='metric';
  const name=i=>(!list&&+i===+id&&a.title)||db[i]?.fields?.title||(+i===1?'Пилот «Быстрый запуск» — автоматизация адаптации сотрудников':+i%4?'Название пилотного проекта':'Длинное название пилотного проекта …');
  const phase=i=>db[i]?.sent?'Завершён':db[i]?.phase||['Подготовка к запуску','Запущен','Запущен','Завершён'][i%4];
  const done=p.sent||(!UI.previewProject&&phase(id)==='Завершён'),k=list?(UI.afterPilot||['rest','note'].includes(UI.pilotScene)?4:0):done?4:check?1:metric?2:card?1:3;
- const btn=(key,s,style='sec')=>`<button type="button" class="btn ${style}" data-p="${key}">${s}</button>`;
+ const btn=(key,s,style='sec')=>{
+   if(style!=='pstep'&&!key.startsWith('open')&&key!=='export'){
+     const footer=key==='fill-check'||(key==='metric'&&!card);
+     return actionButton(s,`data-p="${key}"`,style==='pri'?'accent':style==='ghost'?'clear':'secondary',footer?'s':'xs')
+   }
+   return `<button type="button" class="btn ${style}" data-p="${key}">${s}</button>`;
+ };
  const steps=['Основная информация','Конструктор офферов','КПЭ','ФЭО','Чек-лист','Маршрут согласования','Формирование ЦГ/КГ'];
  const stages=['Фактическое изменение КПЭ','Решение по пилоту'];
  const title=list?'Пилоты':card?esc(name(id)):check?'Создание пилота':'Подведение итогов';
 
  const path=`<details class="pilotpath"><summary class="gam">${progressRing(k/4)}<span>Путь пилота · ${k} из 4</span></summary><div class="card"><b>Путь пилота　·　ближайшая цель</b>${['Подготовьте пилот','Укажите фактический КПЭ','Примите решение по пилоту','Отправьте итоги в реестр'].map((s,i)=>`<p>${i<k-1||k===4?'<pl-icon class="pi-Done" style="--size:14px" aria-hidden="true"></pl-icon>':i+1}　${s}</p>`).join('')}<div class="pbar"><i style="width:${25*k}%"></i></div></div></details>`;
  const field=(key,s,val='',type='text')=>`<label class="pf">${s}<input name="${key}" ${key==='to'||key==='from'?'aria-label="'+(key==='from'?'Начало':'Окончание')+'"':''} type="${type}" value="${esc(a[key]??val)}" placeholder="Введите значение"></label>`;
- const area=(key,s,required=false)=>`<label class="pf">${s}<textarea name="${key}" maxlength="500" rows="3" ${required?'required':''} placeholder="Введите комментарий">${esc(a[key]||'')}</textarea><small>${(a[key]||'').length}/500</small></label>`;
+ const area=(key,s,required=false)=>`<label class="pf">${s.replace(/ \*$/,'<span class="requiredMark">*</span>')}<textarea name="${key}" maxlength="500" rows="3" ${required?'required':''} placeholder="Введите комментарий">${esc(a[key]||'')}</textarea><small>${(a[key]||'').length}/500</small></label>`;
  const choices=(key,opts,req=true)=>`<div class="choices">${opts.map((s,j)=>`<label><input type="radio" name="${key}" ${req?'required':''} value="${s}" ${a[key]===s?'checked':''}>${s}</label>`).join('')}</div>`;
  const pair=(s,v)=>`<div><small>${s}</small>${v}</div>`;
- const offers=['Оффер по кэшбэку за оплату картой','Оффер 3','Оффер 3','Оффер 4'];
+ const offers=['Оффер по кэшбэку за оплату картой','Оффер 2','Оффер 3','Оффер 4'];
  const tab=UI.offer||0;
- const tabs=`<div class="seg">${offers.map((s,j)=>`<button type="button" aria-pressed="${j===tab}" data-p="offer${j}">${s}</button>`).join('')}</div>`;
+ const tabs=`<div class="offerTabs">${daisUI['offers'+tab]
+   .replace(/OFFER(\d)/g,(_,i)=>esc(offers[i]))
+   .replace(/<button /g,'<button type="button" ').replace(/data-p="offer(\d)"/g,(_,i)=>`data-p="offer${i}" aria-pressed="${Number(i)===tab}"`)}</div>`;
  const table=(cols,rows)=>`<div class="tblwrap"><table><thead><tr>${cols.map(s=>`<th>${s}</th>`).join('')}</tr></thead><tbody>${rows.join('')}${metric?('<tr aria-hidden="true">'+'<td></td>'.repeat(cols.length)+'</tr>').repeat(5):''}</tbody></table></div>`;
  const file=(key,s,example)=>`<label class="pf">${s}<span class="pfile">${esc(a[key]||example)}</span><input class="pfileinput" type="file" name="${key}" accept=".xlsx,.xls,.pdf"></label>`;
  let body='',left='',right='',actions='',top='';
@@ -1209,7 +1232,10 @@ function vPilots(editing=false){
  right='<div class="progresscard"><b>Процесс создания пилота</b><div><div class="pbar"><i style="width:80%"></i></div>80%</div></div><p>При необходимости вы можете изменить ответы, но прогресс будет сброшен.</p>';
  body=`<h2><button type="button" class="checkback" data-p="cancel" aria-label="Вернуться"><pl-icon class="pi-ChevronLeft" style="--size:16px" aria-hidden="true"></pl-icon></button>Чек-лист</h2><div class="questions"><p class="pilotinfo">Перед заполнением чек-листа ознакомьтесь с критериями Fast track. Затем заполните чек-лист в соответствии с критериями.</p>${Array.from({length:13},(_,j)=>{
  const multi=[1,6,12].includes(j);
- return `<fieldset><legend>${j+1}. Расходы в рамках пилотного проекта учтены в бюджете Банка? <span class="badge sm b-def">Название блока</span></legend><div class="choices">${(multi?['Да','Нет','Ни один из вариантов']:['Да','Нет']).map((s,t)=>`<label><input type="${multi?'checkbox':'radio'}" name="q${j}" value="${s}" ${(a['q'+j]??(j===0?['Нет']:j===1?['Да','Нет']:[])).includes(s)?'checked':''}>${s}${t?'':'<small class="badge sm b-acc">Fast track</small>'}</label>`).join('')}</div></fieldset>`
+ const answers=a['q'+j]??(j===0?['Нет']:j===1?['Да','Нет']:[]);
+ const options=multi?['Да','Нет','Ни один из вариантов']:['Да','Нет'];
+ return `<fieldset><legend>${j+1}. Расходы в рамках пилотного проекта учтены в бюджете Банка? ${daisUI.default.replace('TEXT','Название блока')}</legend>
+ <div class="answers">${options.map((s,t)=>answerControl(j,t,multi,s,answers.includes(s))).join('')}</div></fieldset>`
  }).join('')}<div id="checkdone" hidden><img src="img/pilot-check.webp" alt="Финни с чек-листом"><b>Чек-лист пройден!</b><p>Вы ответили на все 13 вопросов.<br>Чтобы продолжить, нажмите «Далее».</p></div></div>`;
  }else if(metric){
  right='<b>Фактическое изменение КПЭ и метрик мониторинга</b><p>Гипотеза</p>';
@@ -1217,10 +1243,10 @@ function vPilots(editing=false){
  const m=(isK?'k':'m')+tab+i;
  return `<tr><td>Название критерия</td>${isK?`<td>${v}</td><td>${[145,453,235][i]}</td>`:''}<td><input aria-label="Фактическое значение" name="${m}" value="${esc(a[m]??'1 787 000,00')}"></td><td><select aria-label="Значимость" name="${m}s">${['Выберите','Да','Нет'].map((s,j)=>`<option ${(a[m+'s']??['Выберите','Да','Нет'][i])===s?'selected':''}>${s}</option>`).join('')}</select></td><td><input aria-label="Комментарий к расчёту" name="${m}c" value="${esc(a[m+'c']??'Длинный комментарий')}"></td></tr>`
  }));
- body=`<h2>Фактическое изменение КПЭ</h2><div class="period">Фактические даты пилота или акции<div>${field('from','','2026-01-01','date')}<pl-icon class="pi-ArrowRight" style="--size:16px" aria-hidden="true"></pl-icon>${field('to','','2026-12-31','date')}</div></div><h3>Фактическое изменение КПЭ и метрик мониторинга</h3>${tabs}<details class="kpi" open><summary>КПЭ</summary>${grid(true)}</details><details class="kpi" open><summary>Метрики</summary>${grid(false)}</details><h3>Гипотеза</h3><div class="pilotinfo">Гипотеза при запуске<p>Персональный план первой недели сократит срок адаптации сотрудников.</p></div><p>Выберите результат тестирования гипотезы *</p>${choices('result',['Подтверждена','Опровергнута','Не удалось оценить'])}<div id="reason"></div>${area('comment','Комментарий *',true)}`;
+ body=`<h2>Фактическое изменение КПЭ</h2><div class="period">Фактические даты пилота или акции<div>${field('from','','2026-01-01','date')}<pl-icon class="pi-ArrowRight" style="--size:16px" aria-hidden="true"></pl-icon>${field('to','','2026-12-31','date')}</div></div><h3>Фактическое изменение КПЭ и метрик мониторинга</h3>${tabs}<details class="kpi" open><summary>КПЭ</summary>${grid(true)}</details><details class="kpi" open><summary>Метрики</summary>${grid(false)}</details><h3>Гипотеза</h3><div class="pilotinfo">Гипотеза при запуске<p>Персональный план первой недели сократит срок адаптации сотрудников.</p></div><p>Выберите результат тестирования гипотезы<span class="requiredMark">*</span></p>${choices('result',['Подтверждена','Опровергнута','Не удалось оценить'])}<div id="reason"></div>${area('comment','Комментарий *',true)}`;
  }else{
  right='';
- body=`<h2>Решение по пилоту</h2><h3>Финансовый эффект</h3><div class="fields">${['Плановый бюджет, руб.','Фактический потраченный бюджет, руб.','Плановый дополнительный расход на пилот или акцию','Фактический дополнительный расход на пилот или акцию','Ожидаемый финансовый эффект при запуске, руб.','Фактический финансовый эффект, руб.','Расходы на 1 клиента в пилоте, руб.'].map((s,i)=>field('budget'+i,s,[0,1,4,5].includes(i)?'1 345 678,00':'')).join('')}</div>${area('calc','Комментарий: как рассчитан фактический финансовый эффект')}${file('doc','Добавьте документ с расчётом фактического финансового эффекта','Документ.xlsx')}<h3>Решение по пилоту</h3>${tabs}<p>Выберите решение *</p>${choices('decision'+tab,['Рекомендуется к тиражу','Отказ от тиража','Продление'])}${area('next'+tab,'Что в следующий раз делаем по-другому')}<h3>Пост-мониторинг</h3>${field('post','Фактическая дата пост-мониторинга','2026-12-31','date')}<h3>Служебная записка</h3>${file('memo','Скачайте, заполните и загрузите сгенерированный документ','Служебная записка.xlsx')}`;
+ body=`<h2>Решение по пилоту</h2><h3>Финансовый эффект</h3><div class="fields">${['Плановый бюджет, руб.','Фактический потраченный бюджет, руб.','Плановый дополнительный расход на пилот или акцию','Фактический дополнительный расход на пилот или акцию','Ожидаемый финансовый эффект при запуске, руб.','Фактический финансовый эффект, руб.','Расходы на 1 клиента в пилоте, руб.'].map((s,i)=>field('budget'+i,s,[0,1,4,5].includes(i)?'1 345 678,00':'')).join('')}</div>${area('calc','Комментарий: как рассчитан фактический финансовый эффект')}${file('doc','Добавьте документ с расчётом фактического финансового эффекта','Документ.xlsx')}<h3>Решение по пилоту</h3>${tabs}<p>Выберите решение<span class="requiredMark">*</span></p>${choices('decision'+tab,['Рекомендуется к тиражу','Отказ от тиража','Продление'])}${area('next'+tab,'Что в следующий раз делаем по-другому')}<h3>Пост-мониторинг</h3>${field('post','Фактическая дата пост-мониторинга','2026-12-31','date')}<h3>Служебная записка</h3>${file('memo','Скачайте, заполните и загрузите сгенерированный документ','Служебная записка.xlsx')}`;
  }
  }
  const empty=list&&['first','rest'].includes(UI.pilotScene);
@@ -1236,7 +1262,7 @@ function vPilots(editing=false){
   const warning=UI.pilotScene==='error'?'<p class="perror" role="alert">Не удалось отправить решение. Данные сохранены. Попробуйте ещё раз.</p>':'';
   const secondary=check?btn('fill-check','Заполнить пример','ghost'):metric?'':btn('metric','Назад');
   const submit=check||metric?'Далее':UI.pilotScene==='error'?'Повторить отправку':'Отправить решение в реестр';
-  actions=`${warning}<div class="pfooter">${secondary}<button class="btn pri" id="pSend" type="submit">${submit}</button></div>`;
+  actions=`${warning}<div class="pfooter">${secondary}${actionButton(submit,'id="pSend"','accent','s',true)}</div>`;
  }
  $('#head').innerHTML=`<div class="pnav hrow"><div class="pcrumb">${crumb}</div><span id="pstage" class="hbadge hb-def pstage ${k===4?'ok':''}">${stage}</span>${path}<div class="pactions"><button id="useful" class="plink">${ICO.bulb} Полезно знать</button>${tools}</div></div>`;
  $('#view').innerHTML=`<div class="pilots">${list?body:`<div class="pilotgrid ${check?"creation":card?"overview":"results"}"><aside class="card sheet">${left}</aside><form id="pilotform" class="${card?'':'card sheet'}">${body}${actions}</form><aside class="sheet">${right}</aside></div>`}</div>`;
@@ -1294,8 +1320,17 @@ function vPilots(editing=false){
    return
  }
  if(key==='export'){const link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['\ufeff'+Array.from(document.querySelectorAll('.registry tr:not([hidden])'),r=>Array.from(r.cells,c=>'"'+c.innerText.replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(';')).join('\n')],{type:'text/csv'}));link.download='pilots.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),500);return}
- if(key.startsWith('offer')){UI.offer=+key.slice(5);vPilots();return}
- if(key==='save'){before=JSON.stringify(a);save();b.textContent='Сохранено';setTimeout(()=>b.textContent='Сохранить',1500);return}
+ if(key.startsWith('offer')){
+   const scroll=window.scrollY;
+   UI.offer=+key.slice(5);
+   vPilots();
+   const active=$('.offerTabs .selected-segment-item');
+   active.focus({preventScroll:true});
+   active.scrollIntoView({block:'nearest',inline:'nearest'});
+   window.scrollTo(0,scroll);
+   return
+ }
+ if(key==='save'){before=JSON.stringify(a);save();const label=b.querySelector('.sdds-core-text-node');label.textContent='Сохранено';setTimeout(()=>label.textContent='Сохранить',1500);return}
  go(key);
  });
  if(empty)return;
@@ -1361,7 +1396,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.pilotpath'))documen
 function vReq(){
   if(UI.sent){vSent();return}
   if(UI.form){vForm();return}
-  $('#view').innerHTML=`<div class="toolbar"><button class="btn pri" id="newreq"><pl-icon class="pi-Plus" style="--size:16px" aria-hidden="true"></pl-icon>Создать заявку</button><span style="color:var(--ink3);font-size:13px">${S.requests?'Отправлено вами: '+S.requests+' · без возвратов подряд: '+S.reqClean:'Первая заявка принесёт +50 баллов'}</span></div>
+  $('#view').innerHTML=`<div class="toolbar">${actionButton('<pl-icon class="pi-Plus" style="--size:16px" aria-hidden="true"></pl-icon>Создать заявку','id="newreq"','accent')}<span style="color:var(--ink3);font-size:13px">${S.requests?'Отправлено вами: '+S.requests+' · без возвратов подряд: '+S.reqClean:'Первая заявка принесёт +50 баллов'}</span></div>
   <div class="card tblwrap"><table><thead><tr><th>Номер</th><th>Название</th><th>Тип</th><th>Сумма</th><th>Статус</th><th></th></tr></thead><tbody>
   ${S.reqs.map(r=>`<tr class="${r.isNew?'new':''}"><td>${r.id}</td><td><b style="font-weight:600">${esc(r.name)}</b></td><td>${r.type}</td><td>${r.sum}</td>
    <td><span class="badge sm ${r.st==='Утверждена'?'b-pos':r.st==='Черновик'?'b-def':'b-acc'}" id="st-${r.id}">${r.st}</span></td>
@@ -1381,7 +1416,7 @@ function vForm(){
    <span></span>
    <label class="f full ${f.why?'done':''}"><span>Обоснование</span><textarea rows="3" data-f="why" placeholder="Зачем нужна заявка и какой эффект ожидается">${esc(f.why||'')}</textarea></label>
    <label class="check full"><input type="checkbox" data-f="file" ${f.file?'checked':''}> Расчёт экономического эффекта приложен</label>
-   </div><div style="display:flex;gap:8px;margin-top:20px"><button class="btn pri" id="submit" ${FIELDS.every(([k])=>k==='file'||String(f[k]||'').trim())?'':'disabled'} style="min-width:170px">Отправить заявку</button><button class="btn sec" id="cancel">Отмена</button><button class="btn ghost" id="autofill">Заполнить пример</button></div></div>
+   </div><div style="display:flex;gap:8px;margin-top:20px">${actionButton('Отправить заявку',`id="submit" ${FIELDS.every(([k])=>k==='file'||String(f[k]||'').trim())?'':'disabled'}`)}${actionButton('Отмена','id="cancel"','secondary')}${actionButton('Заполнить пример','id="autofill"','clear')}</div></div>
    <aside class="aside" aria-live="polite">${timeline(false)}<b>Заполнено ${n} из ${FIELDS.length}</b><div class="pbar ${n===FIELDS.length?'pos':''}"><i style="width:${pct}%"></i></div>
    <img src="${IMG(n===FIELDS.length?'finni_done':'finni_empty')}" alt="" style="transform:scale(${n===FIELDS.length?1.05:.95})">
    <p class="hint">${n===FIELDS.length?'Всё на месте — заявка с полным расчётом проходит маршрут быстрее.':FIELDS.every(([k])=>k==='file'||String(f[k]||'').trim())?'Можно отправлять. Приложите расчёт, чтобы избежать возврата.':'Заполните обязательные поля — Финни подскажет, когда всё готово.'}</p>
@@ -1396,7 +1431,7 @@ function vSent(){
  <h2>${esc(r.name)}</h2><div class="reqdata"><h3>Основная информация</h3>
  <div class="fields">${[['Тип заявки',r.type],['ЦФО',r.cfo],['Сумма',r.sum],['Расчёт экономического эффекта',r.file?'Приложен':'Не приложен']].map(([k,v])=>`<div><small>${k}</small>${esc(v||'—')}</div>`).join('')}</div>
  <small>Обоснование</small>${esc(r.why||'—')}</div>
- <div class="toolbar"><button class="btn pri" id="toreg">В реестр заявок</button><button class="btn sec" id="newreq">Создать ещё</button></div></div>
+ <div class="toolbar">${actionButton('В реестр заявок','id="toreg"','accent')}${actionButton('Создать ещё','id="newreq"','secondary')}</div></div>
  <aside class="aside">${timeline(true)}<button class="btn chip" data-go="cab">Мои достижения</button></aside></div>`;
 }
 function submitReq(btn){
