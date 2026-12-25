@@ -40,6 +40,14 @@ for(const [count,current] of [[7,4],[2,0],[2,1]]){
   items,current,size:'l',orientation:'vertical',hasLine:true,hasContent:'none'
  }))
 }
+for(let current=0;current<5;current++){
+ const items=['Черновик','Отправлен в реестр','Отправлен в SberDocs','Подведение итогов','Завершён']
+  .map(title=>({title,height:'52px'}))
+ templates['life'+current]=render(h(component('Steps').Steps,{
+  items,current,size:'m',orientation:'vertical',hasLine:true,hasContent:'none',
+  itemView:current===4?'positive':'warning'
+ }))
+}
 const css=sheet.getStyleTags().replace(/<[^>]+>/g,'').replace(/data-styled[^\n]*\n/g,'').replaceAll('/*!sc*/','')
 const tokens=fs.readFileSync(path.join(root,'node_modules/@sddsjs/sdds_finai/css/sdds_finai_default__light.css'),'utf8')
 const used=new Set([...css.matchAll(/var\((--[\w-]+)/g)].map(m=>m[1]))

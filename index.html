@@ -1226,7 +1226,8 @@ function vPilots(editing=false){
  <div class="docRow">Версии<div><span class="badge sm b-acc">Версия 3</span> <span class="badge sm b-acc">+2</span></div></div>
  <div class="docRow">Номер SberDocs<div><span class="badge sm b-def">${sber}</span> ${done?'':`<button type="button" data-p="edit-doc" aria-label="Изменить номер SberDocs"><pl-icon class="pi-EditOutline" style="--size:16px" aria-hidden="true"></pl-icon></button>`}<br><span class="badge sm b-def">DEMO-25</span></div></div></details>
  <details open><summary>Платформы тестирования</summary>${['АС Сегментатор','Платформа ExpLab','АБ-Платформа'].map(t=>`<div class="platform">${t}</div>`).join('')}</details></div>`;
- right=`<h3>Жизненный цикл пилота</h3>${['Черновик','Отправлен в реестр','Отправлен в SberDocs','Подведение итогов','Завершён'].map((s,j)=>`<p class="${j===(done?4:p.phase==='Подведение итогов'?3:p.phase==='Запущен'?2:0)?'current':''}">${s}</p>`).join('')}`;
+ const lifeStep=done?4:({'Отправлен в реестр':1,'Запущен':2,'Отправлен в SberDocs':2,'Подведение итогов':3}[p.phase]??0);
+ right=`<h3>Жизненный цикл пилота</h3>${daisUI['life'+lifeStep]}`;
  body=`<div class="fields projectInfo">
  ${editing?`<div class="full card sheet fields">${info('title','Название пилота',name(id))}${info('sberDocs','Номер SberDocs','DEMO-26')}</div>`:''}
  <div class="card sheet">${info('period','Период','23.07.2025 — 28.07.2025')}${info('method','Метод оценки эффективности','Мэтчинг клиентов (подбор контрольной группы по заданным параметрам)','long')}${info('object','Объект рандомизации','КМ ЮЛ')}</div>
