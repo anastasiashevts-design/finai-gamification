@@ -541,7 +541,7 @@ div.tcard{cursor:default}div.tcard:hover{transform:none;box-shadow:none}
 .pilots p{margin:16px 0;line-height:1.5;overflow-wrap:anywhere}
 .pilotgrid{display:grid;grid-template-columns:1fr 2.6fr 1.1fr;gap:20px;align-items:start}
 .pilotgrid .sheet{min-width:0;padding:24px}
-.pilotgrid .current,.pilotinfo{padding:14px;border-radius:10px;background:#e3f4ff}
+.pilotinfo{padding:14px;border-radius:10px;background:#e3f4ff}
 .pilotgrid h2,.pilotgrid .badge{margin-bottom:20px}
 .pilotgrid .toolbar{margin:32px 0 0;justify-content:flex-end}
 .pilotgrid .pbar{margin-top:14px}
@@ -1235,7 +1235,8 @@ function vPilots(editing=false){
  <div class="full card sheet">${info('subject','Что тестируется','Бонусы, призы и другие вознаграждения клиента (без ПЛ Спасибо), запуск нового продукта, изменение механики продаж существующего продукта (базовая потребность, спутник, КДВ и т. д.), изменение неценовых условий существующего продукта, изменение ценовых условий существующего продукта (тарифы и ставки)','long')}</div>
  <div class="full card sheet fields">${info('communication','Коммуникация через SberCampaining','Да','option')}${info('groups','Как формируется список ЦГ/КГ?','Список ЦГ/КГ формируется до запуска инициативы','long')}</div>${p.sent?`<div class="full card sheet"><h3>Подведение итогов</h3>${pair('Гипотеза',esc(a.result))}${pair('Решение по пилоту',esc(offers.map((s,i)=>a['decision'+i]).filter(Boolean).join(', ')))}</div>`:''}</div>`;
  }else{
- left=(check?steps:stages).map((s,j)=>`<p class="${j===(check?4:metric?0:1)?'current':''}"><span>${j+1}</span>${s}</p>`).join('');
+ const titles=check?steps:stages, currentStep=check?4:metric?0:1;
+ left=daisUI['steps'+titles.length+'_'+currentStep].replace(/TITLE_(\d+)/g,(_,i)=>esc(titles[i]));
  if(check){
  left+='<div class="psupport"><span>КМ</span><div>Поддержка<br><b>Котова Мария</b><br>support@example.com</div></div>';
  right='<div class="progresscard"><b>Процесс создания пилота</b><div><div class="pbar"><i style="width:80%"></i></div>80%</div></div><p>При необходимости вы можете изменить ответы, но прогресс будет сброшен.</p>';

@@ -34,6 +34,12 @@ for(let step=0;step<=4;step++){
 for(const checked of [true,false]){
  templates['goal'+checked]=render(h(component('Checkbox').Checkbox,{size:'s',view:'accent',id:'FIELD',label:'LABEL',checked,readOnly:true,tabIndex:-1})).replaceAll(':R0:','FIELD')
 }
+for(const [count,current] of [[7,4],[2,0],[2,1]]){
+ const items=Array.from({length:count},(_,i)=>({title:'TITLE_'+i,indicator:i+1,height:'60px'}))
+ templates['steps'+count+'_'+current]=render(h(component('Steps').Steps,{
+  items,current,size:'l',orientation:'vertical',hasLine:true,hasContent:'none'
+ }))
+}
 const css=sheet.getStyleTags().replace(/<[^>]+>/g,'').replace(/data-styled[^\n]*\n/g,'').replaceAll('/*!sc*/','')
 const tokens=fs.readFileSync(path.join(root,'node_modules/@sddsjs/sdds_finai/css/sdds_finai_default__light.css'),'utf8')
 const used=new Set([...css.matchAll(/var\((--[\w-]+)/g)].map(m=>m[1]))
