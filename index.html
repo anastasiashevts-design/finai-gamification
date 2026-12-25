@@ -101,7 +101,7 @@ button.badge:hover{filter:brightness(.97)}
 .step.cur{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
 .arrow{width:16px;height:1px;background:var(--line);margin:0 4px}
 .actions{display:flex;gap:8px;flex-wrap:wrap;padding-top:4px;border-top:1px solid var(--line2);padding-top:16px}
-.btn{height:40px;padding:0 18px;border-radius:10px;border:1px solid transparent;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background var(--base) var(--e-std),color var(--base),transform var(--fast),min-width var(--base);white-space:nowrap}
+.btn{height:32px;padding:0 16px;border-radius:999px;border:1px solid transparent;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background var(--base) var(--e-std),color var(--base),transform var(--fast),min-width var(--base);white-space:nowrap}
 .btn:active{transform:scale(.97)}
 .btn.pri{background:var(--accent);color:#fff}
 .btn.pri:hover{background:var(--accent-ink)}
@@ -551,7 +551,7 @@ div.tcard{cursor:default}div.tcard:hover{transform:none;box-shadow:none}
 .choices label{flex:1 0 110px;cursor:pointer;border:1px solid #dae2e8;border-radius:12px;padding:12px}
 .choices label:has(:checked){background:#eaf6ff;border-color:#149bff}
 @media(max-width:1100px){.pilotgrid{grid-template-columns:1fr}.pilotgrid form{grid-row:1}.pilotgrid .sheet{padding:16px}}
-@media(max-width:600px){.side{gap:5px;overflow-x:auto}.side .gsep{display:none}.pilots .btn{white-space:normal;height:auto;min-height:40px}.pilotpath{margin-left:0}.pilotpath .card{left:0;right:auto}.pilots .toolbar{flex-direction:column;align-items:flex-start}}
+@media(max-width:600px){.side{gap:5px;overflow-x:auto}.side .gsep{display:none}.pilots .btn{white-space:normal}.pilotpath{margin-left:0}.pilotpath .card{left:0;right:auto}.pilots .toolbar{flex-direction:column;align-items:flex-start}}
 </style><style>.pilots [data-p=create]{order:2}.pilots .seg{max-width:100%;overflow:auto}
 .pilots .seg button{flex-shrink:0}
 .pilotgrid{grid-template-columns:minmax(200px,1fr) minmax(0,2.9fr) minmax(190px,1fr)}
@@ -586,7 +586,7 @@ div.tcard{cursor:default}div.tcard:hover{transform:none;box-shadow:none}
 .registry th{position:sticky;top:0;z-index:1}
 @media(max-width:1100px){.pilotgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:650px){.pilotgrid .fields{grid-template-columns:minmax(0,1fr)}.pilotgrid fieldset{min-inline-size:0}.pilotgrid legend{max-width:100%}.pilots .choices label{flex-basis:100%}.pilotpath{align-self:flex-end}.pilotpath .card{left:auto;right:0}.head:has(+ .content .pilots) h1{overflow-wrap:anywhere}}
-</style><link rel="stylesheet" href="pilots.css?v=crumbs">
+</style><link rel="stylesheet" href="pilots.css?v=layout32">
 <style>
 /* SDDS FinAI. Compact navigation uses Text, page headings use Display. */
 .pcrumb h1:not(:only-child){font-family:var(--f);letter-spacing:-.02em}
@@ -601,7 +601,7 @@ div.tcard{cursor:default}div.tcard:hover{transform:none;box-shadow:none}
 .hrow .crumb16 h1.cur{font:inherit;font-weight:500;letter-spacing:inherit;text-wrap:nowrap}
 </style>
 <link rel="stylesheet" href="dais/ui.css">
-<link rel="stylesheet" href="dais/finai.css">
+<link rel="stylesheet" href="dais/finai.css?v=layout32">
 <script src="dais/ui.js"></script>
 </head>
 <body>
@@ -1154,8 +1154,8 @@ function pilotEmpty(rest){
 }
 
 // DAIS markup is rendered at build time. Keep the existing native form events.
-function actionButton(label,attrs,view='accent',size='s',submit=false){
- return daisUI[view+size].replace('<button type="button"',`<button type="${submit?'submit':'button'}" ${attrs}`)
+function actionButton(label,attrs,view='accent',submit=false){
+ return daisUI[view+'xs'].replace('<button type="button"',`<button type="${submit?'submit':'button'}" ${attrs}`)
    .replace('d-action"',`d-action ${view==='accent'?'pri':view}"`).replace('TEXT',()=>label)
 }
 function answerControl(question,index,multi,label,checked){
@@ -1172,8 +1172,7 @@ function vPilots(editing=false){
  const done=p.sent||(!UI.previewProject&&phase(id)==='Завершён'),k=list?(UI.afterPilot||['rest','note'].includes(UI.pilotScene)?4:0):done?4:check?1:metric?2:card?1:3;
  const btn=(key,s,style='sec')=>{
    if(style!=='pstep'&&!key.startsWith('open')&&key!=='export'){
-     const footer=key==='fill-check'||(key==='metric'&&!card);
-     return actionButton(s,`data-p="${key}"`,style==='pri'?'accent':style==='ghost'?'clear':'secondary',footer?'s':'xs')
+     return actionButton(s,`data-p="${key}"`,style==='pri'?'accent':style==='ghost'?'clear':'secondary')
    }
    return `<button type="button" class="btn ${style}" data-p="${key}">${s}</button>`;
  };
@@ -1273,7 +1272,7 @@ function vPilots(editing=false){
   const warning=UI.pilotScene==='error'?'<p class="perror" role="alert">Не удалось отправить решение. Данные сохранены. Попробуйте ещё раз.</p>':'';
   const secondary=check?btn('fill-check','Заполнить пример','ghost'):metric?'':btn('metric','Назад');
   const submit=check||metric?'Далее':UI.pilotScene==='error'?'Повторить отправку':'Отправить решение в реестр';
-  actions=`${warning}<div class="pfooter">${secondary}${actionButton(submit,'id="pSend"','accent','s',true)}</div>`;
+  actions=`${warning}<div class="pfooter">${secondary}${actionButton(submit,'id="pSend"','accent',true)}</div>`;
  }
  $('#head').innerHTML=`<div class="pnav hrow"><div class="pcrumb">${crumb}</div><span id="pstage" class="hbadge hb-def pstage ${k===4?'ok':''}">${stage}</span>${path}<div class="pactions"><button id="useful" class="plink">${ICO.bulb} Полезно знать</button>${tools}</div></div>`;
  $('#view').innerHTML=`<div class="pilots">${list?body:`<div class="pilotgrid ${check?"creation":card?"overview":"results"}"><aside class="card sheet">${left}</aside><form id="pilotform" class="${card?'':'card sheet'}">${body}${actions}</form><aside class="sheet">${right}</aside></div>`}</div>`;

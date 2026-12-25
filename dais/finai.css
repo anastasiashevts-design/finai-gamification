@@ -72,3 +72,26 @@
  .application .sheet>div:has(#submit){flex-wrap:wrap}
  .answer{flex-basis:130px}
 }
+
+/* FinAI 2.0 application frame */
+.main > .head{gap:0}
+.main > .head::after{content:"";height:1px;background:var(--line);margin-top:12px}
+.main .head .hrow{min-height:32px}
+@media(min-width:761px){
+ .app .main > .head{padding:10px 8px 0}
+ .app .main > .content{padding-inline:8px;padding-top:17px}
+ .head .crumbs{margin-bottom:4px}
+}
+@media(min-width:1101px){
+ .overview aside:last-child{padding:0}
+ .overview aside:last-child h3{margin:0 0 16px}
+ .results aside{top:72px}
+ .pilotgrid .sheet:first-child{padding:16px}
+}
+body .d-action,body .btn:not(.pstep):not(.chip){
+ --plasma_computed-btn-br:999px!important;
+ border-radius:999px!important;
+ height:32px!important;
+ min-height:32px!important;
+ padding-block:0;
+}

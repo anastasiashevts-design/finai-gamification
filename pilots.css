@@ -40,7 +40,7 @@
 .pilotgrid .sheet small:first-child{margin-top:0}
 .pilotgrid .tblwrap th{min-width:92px}
 .pfooter{border-top:1px solid #e8edf1;padding-top:20px;margin-top:36px;justify-content:flex-end;flex-wrap:wrap}
-.pfooter button{min-height:40px}
+.pfooter button{min-height:32px}
 .pnav .psent{background:#13983c;color:white;opacity:1;animation:pdone 250ms ease-out}
 .pfooter .pri:disabled{opacity:.6}
 .perror{padding:14px;background:#fff0f0;border-radius:15px;color:#992120}
@@ -58,7 +58,7 @@
 .pilotwin img{width:min(304px,100%);margin-bottom:10px;animation:pwave 2s ease-in-out}
 .pilotwin h2{font-size:clamp(21px,2vw,26px)}
 .pilotwin>div{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.pilotwin .btn{height:44px;padding:0 28px}
+.pilotwin .btn{height:32px;padding:0 28px}
 .pcross{position:absolute;right:18px;top:14px;background:none;border:0;color:#283438;font-size:26px;z-index:1}
 .toast.pilotnotice{border-radius:20px;padding:20px;animation:pdone .4s ease-out}
 .toast.pilotnotice .ill{width:112px;height:84px;animation:pwave 2s ease-in-out}
@@ -80,7 +80,7 @@
 .showPilots .registry td{height:32px}
 .pilotgrid form:not(.card) .pfooter{margin-top:18px}
 .showPilots form :is(textarea,input,select){scroll-margin-bottom:120px}
-@media(max-width:760px){.showPilots .toasts{bottom:72px}.pfooter .btn{min-height:44px}.pfooter{flex-wrap:nowrap;justify-content:flex-end}.pfooter button:first-child{flex-shrink:0}}
+@media(max-width:760px){.showPilots .toasts{bottom:72px}.pfooter .btn{min-height:32px}.pfooter{flex-wrap:nowrap;justify-content:flex-end}.pfooter button:first-child{flex-shrink:0}}
 .pnav .psent{display:inline-flex;align-items:center;cursor:default}
 .pilotgrid aside .btn.pstep{display:block;border:none;background:none;color:inherit;text-align:left;font:inherit;padding:8px 0;width:100%;height:auto;border-radius:0}
 .pilotgrid aside .btn.pstep:hover{color:#0878b9;text-decoration:underline}
@@ -211,7 +211,7 @@
 .results .choices label:has([value=Опровергнута]:checked){background:#fee8e7;color:#ad2723}
 @media(min-width:1101px){
  .pilotgrid{grid-template-columns:19.4% minmax(0,1fr) 16.2%}
- .overview{grid-template-columns:19.4% minmax(0,1fr) 18.7%}
+ .overview{grid-template-columns:19.4% minmax(0,1fr) 19.4%}
  .creation{grid-template-columns:19.4% minmax(0,1fr) 23.3%}
  .creation form.card{height:var(--panel);display:flex;flex-direction:column;padding-bottom:16px}
  .creation .questions{overflow:auto;padding-right:14px}
@@ -246,7 +246,7 @@
 .pnav .pilotpath .card{border-color:var(--surface-accent);color:var(--text-accent);border-radius:20px}
 @media(min-width:1101px){
  .creation{grid-template-columns:19.4% minmax(0,1fr) 23.3%}
- .pilotgrid{gap:min(1.24vw,24px)}
+ .pilotgrid{gap:min(1.293%,24px)}
  .pilotgrid form.card{padding-inline:min(5.17vw,100px)}
  .overview aside:first-child{min-height:calc(var(--panel) - 30px)}
  .overview .fields>.card{padding:16px}
@@ -254,7 +254,7 @@
  .results .pf:has(input[type=date]){margin-block:0}
 }
 @media(min-width:1101px){
- .creation form.card{margin-right:.8vw}
+ .creation form.card{margin-right:min(.86vw,16px)}
  .creation .questions{padding-right:0}
  .creation fieldset{margin-right:1vw}
  .registry.card{height:calc(var(--panel) - 7px)}
