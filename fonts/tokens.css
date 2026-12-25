@@ -1,0 +1,199 @@
+/* @sddsjs/sdds_finai 0.2.5 · default light typography */
+:root {
+  --plasma-typo-body-font-family: 'SB Sans Text', sans-serif;
+  --plasma-typo-header-font-family: 'SB Sans Display', sans-serif;
+  --plasma-typo-text-font-family: 'SB Sans Text', sans-serif;
+  --plasma-typo-body-m-bold-font-family: var(--plasma-typo-body-font-family);
+  --plasma-typo-body-m-bold-letter-spacing: -0.02em;
+  --plasma-typo-body-m-font-family: var(--plasma-typo-body-font-family);
+  --plasma-typo-body-m-letter-spacing: -0.02em;
+  --plasma-typo-body-s-medium-font-family: var(--plasma-typo-body-font-family);
+  --plasma-typo-body-s-medium-letter-spacing: -0.02em;
+  --plasma-typo-body-s-font-family: var(--plasma-typo-body-font-family);
+  --plasma-typo-body-s-letter-spacing: -0.02em;
+  --plasma-typo-body-xs-bold-font-family: var(--plasma-typo-body-font-family);
+  --plasma-typo-body-xs-bold-letter-spacing: -0.02em;
+  --plasma-typo-body-xs-font-family: var(--plasma-typo-body-font-family);
+  --plasma-typo-body-xs-letter-spacing: -0.02em;
+  --plasma-typo-body-xxs-medium-font-family: var(--plasma-typo-body-font-family);
+  --plasma-typo-body-xxs-medium-letter-spacing: -0.02em;
+  --plasma-typo-h3-bold-font-family: var(--plasma-typo-header-font-family);
+  --plasma-typo-h3-bold-letter-spacing: normal;
+  --plasma-typo-h4-bold-font-family: var(--plasma-typo-header-font-family);
+  --plasma-typo-h4-bold-letter-spacing: normal;
+  --plasma-typo-h5-bold-font-family: var(--plasma-typo-header-font-family);
+  --plasma-typo-h5-bold-letter-spacing: normal;
+}
+@media (max-width: 959px) {
+:root {
+  --plasma-typo-body-m-bold-font-size: 1rem;
+  --plasma-typo-body-m-bold-font-weight: 600;
+  --plasma-typo-body-m-bold-line-height: 1.25rem;
+  --plasma-typo-body-m-font-size: 1rem;
+  --plasma-typo-body-m-font-weight: 400;
+  --plasma-typo-body-m-line-height: 1.25rem;
+  --plasma-typo-body-s-medium-font-size: 0.875rem;
+  --plasma-typo-body-s-medium-font-weight: 500;
+  --plasma-typo-body-s-medium-line-height: 1.125rem;
+  --plasma-typo-body-s-font-size: 0.875rem;
+  --plasma-typo-body-s-font-weight: 400;
+  --plasma-typo-body-s-line-height: 1.125rem;
+  --plasma-typo-body-xs-bold-font-size: 0.75rem;
+  --plasma-typo-body-xs-bold-font-weight: 600;
+  --plasma-typo-body-xs-bold-line-height: 0.875rem;
+  --plasma-typo-body-xs-font-size: 0.75rem;
+  --plasma-typo-body-xs-font-weight: 400;
+  --plasma-typo-body-xs-line-height: 0.875rem;
+  --plasma-typo-body-xxs-medium-font-size: 0.625rem;
+  --plasma-typo-body-xxs-medium-font-weight: 500;
+  --plasma-typo-body-xxs-medium-line-height: 0.75rem;
+  --plasma-typo-h3-bold-font-size: 1.25rem;
+  --plasma-typo-h3-bold-font-weight: 600;
+  --plasma-typo-h3-bold-line-height: 1.625rem;
+  --plasma-typo-h4-bold-font-size: 1.125rem;
+  --plasma-typo-h4-bold-font-weight: 600;
+  --plasma-typo-h4-bold-line-height: 1.5rem;
+  --plasma-typo-h5-bold-font-size: 1rem;
+  --plasma-typo-h5-bold-font-weight: 600;
+  --plasma-typo-h5-bold-line-height: 1.375rem;
+}
+}
+@media (min-width: 960px) and (max-width: 1280px) {
+:root {
+  --plasma-typo-body-m-bold-font-size: 1rem;
+  --plasma-typo-body-m-bold-font-weight: 600;
+  --plasma-typo-body-m-bold-line-height: 1.25rem;
+  --plasma-typo-body-m-font-size: 1rem;
+  --plasma-typo-body-m-font-weight: 400;
+  --plasma-typo-body-m-line-height: 1.25rem;
+  --plasma-typo-body-s-medium-font-size: 0.875rem;
+  --plasma-typo-body-s-medium-font-weight: 500;
+  --plasma-typo-body-s-medium-line-height: 1.125rem;
+  --plasma-typo-body-s-font-size: 0.875rem;
+  --plasma-typo-body-s-font-weight: 400;
+  --plasma-typo-body-s-line-height: 1.125rem;
+  --plasma-typo-body-xs-bold-font-size: 0.75rem;
+  --plasma-typo-body-xs-bold-font-weight: 600;
+  --plasma-typo-body-xs-bold-line-height: 0.875rem;
+  --plasma-typo-body-xs-font-size: 0.75rem;
+  --plasma-typo-body-xs-font-weight: 400;
+  --plasma-typo-body-xs-line-height: 0.875rem;
+  --plasma-typo-body-xxs-medium-font-size: 0.625rem;
+  --plasma-typo-body-xxs-medium-font-weight: 500;
+  --plasma-typo-body-xxs-medium-line-height: 0.75rem;
+  --plasma-typo-h3-bold-font-size: 1.25rem;
+  --plasma-typo-h3-bold-font-weight: 600;
+  --plasma-typo-h3-bold-line-height: 1.625rem;
+  --plasma-typo-h4-bold-font-size: 1.125rem;
+  --plasma-typo-h4-bold-font-weight: 600;
+  --plasma-typo-h4-bold-line-height: 1.5rem;
+  --plasma-typo-h5-bold-font-size: 1rem;
+  --plasma-typo-h5-bold-font-weight: 600;
+  --plasma-typo-h5-bold-line-height: 1.375rem;
+}
+}
+@media (min-width: 1281px) {
+:root {
+  --plasma-typo-body-m-bold-font-size: 1rem;
+  --plasma-typo-body-m-bold-font-weight: 600;
+  --plasma-typo-body-m-bold-line-height: 1.25rem;
+  --plasma-typo-body-m-font-size: 1rem;
+  --plasma-typo-body-m-font-weight: 400;
+  --plasma-typo-body-m-line-height: 1.25rem;
+  --plasma-typo-body-s-medium-font-size: 0.875rem;
+  --plasma-typo-body-s-medium-font-weight: 500;
+  --plasma-typo-body-s-medium-line-height: 1.125rem;
+  --plasma-typo-body-s-font-size: 0.875rem;
+  --plasma-typo-body-s-font-weight: 400;
+  --plasma-typo-body-s-line-height: 1.125rem;
+  --plasma-typo-body-xs-bold-font-size: 0.75rem;
+  --plasma-typo-body-xs-bold-font-weight: 600;
+  --plasma-typo-body-xs-bold-line-height: 0.875rem;
+  --plasma-typo-body-xs-font-size: 0.75rem;
+  --plasma-typo-body-xs-font-weight: 400;
+  --plasma-typo-body-xs-line-height: 0.875rem;
+  --plasma-typo-body-xxs-medium-font-size: 0.625rem;
+  --plasma-typo-body-xxs-medium-font-weight: 500;
+  --plasma-typo-body-xxs-medium-line-height: 0.75rem;
+  --plasma-typo-h3-bold-font-size: 1.5rem;
+  --plasma-typo-h3-bold-font-weight: 600;
+  --plasma-typo-h3-bold-line-height: 1.875rem;
+  --plasma-typo-h4-bold-font-size: 1.25rem;
+  --plasma-typo-h4-bold-font-weight: 600;
+  --plasma-typo-h4-bold-line-height: 1.625rem;
+  --plasma-typo-h5-bold-font-size: 1.125rem;
+  --plasma-typo-h5-bold-font-weight: 600;
+  --plasma-typo-h5-bold-line-height: 1.5rem;
+}
+}
+:root{--f:var(--plasma-typo-body-font-family);--f-heading:var(--plasma-typo-header-font-family)}
+body,button,input,select,textarea,.pilots .pf,.results .pf,.results .pf :is(input,textarea,select),.toast span,.results .choices label,.results .seg button,.creation .pilotinfo,.results .pilotinfo,.pilotgrid .kpi table,.pilotgrid .kpi td :is(input,select){
+  font-family:var(--plasma-typo-body-s-font-family);
+  font-weight:var(--plasma-typo-body-s-font-weight);
+  font-size:var(--plasma-typo-body-s-font-size);
+  line-height:var(--plasma-typo-body-s-line-height);
+  letter-spacing:var(--plasma-typo-body-s-letter-spacing);
+}
+.pcrumb h1:not(:only-child),.overview .sheet,.overview .stageList,.overview aside .stageList .btn.pstep,.projectInfo .fact :is(input,textarea,select),.creation .choices label,.progresscard,.pilotgrid:not(.overview) aside:first-child>p,.results aside:last-child,.pilotempty p,#checkdone p,.pilotwin p{
+  font-family:var(--plasma-typo-body-m-font-family);
+  font-weight:var(--plasma-typo-body-m-font-weight);
+  font-size:var(--plasma-typo-body-m-font-size);
+  line-height:var(--plasma-typo-body-m-line-height);
+  letter-spacing:var(--plasma-typo-body-m-letter-spacing);
+}
+.overview .sheet .fact small,.results .pf small,.pages label,.pages #pcount{
+  font-family:var(--plasma-typo-body-xs-font-family);
+  font-weight:var(--plasma-typo-body-xs-font-weight);
+  font-size:var(--plasma-typo-body-xs-font-size);
+  line-height:var(--plasma-typo-body-xs-line-height);
+  letter-spacing:var(--plasma-typo-body-xs-letter-spacing);
+}
+.pnav .btn,.pnav .plink#useful,.pilots th,.toast .act{
+  font-family:var(--plasma-typo-body-xs-bold-font-family);
+  font-weight:var(--plasma-typo-body-xs-bold-font-weight);
+  font-size:var(--plasma-typo-body-xs-bold-font-size);
+  line-height:var(--plasma-typo-body-xs-bold-line-height);
+  letter-spacing:var(--plasma-typo-body-xs-bold-letter-spacing);
+}
+.pilots .badge.sm{
+  font-family:var(--plasma-typo-body-xxs-medium-font-family);
+  font-weight:var(--plasma-typo-body-xxs-medium-font-weight);
+  font-size:var(--plasma-typo-body-xxs-medium-font-size);
+  line-height:var(--plasma-typo-body-xxs-medium-line-height);
+  letter-spacing:var(--plasma-typo-body-xxs-medium-letter-spacing);
+}
+.overview .resources,.pfooter .btn,.pilotwin .btn,.pilotempty .btn{
+  font-family:var(--plasma-typo-body-s-medium-font-family);
+  font-weight:var(--plasma-typo-body-s-medium-font-weight);
+  font-size:var(--plasma-typo-body-s-medium-font-size);
+  line-height:var(--plasma-typo-body-s-medium-line-height);
+  letter-spacing:var(--plasma-typo-body-s-medium-letter-spacing);
+}
+.creation form legend,.pilotnotice b{
+  font-family:var(--plasma-typo-body-m-bold-font-family);
+  font-weight:var(--plasma-typo-body-m-bold-font-weight);
+  font-size:var(--plasma-typo-body-m-bold-font-size);
+  line-height:var(--plasma-typo-body-m-bold-line-height);
+  letter-spacing:var(--plasma-typo-body-m-bold-letter-spacing);
+}
+.pilotgrid form.card h2,.pilotempty h2,.pilotwin h2,#checkdone b,.cabhero h2{
+  font-family:var(--plasma-typo-h3-bold-font-family);
+  font-weight:var(--plasma-typo-h3-bold-font-weight);
+  font-size:var(--plasma-typo-h3-bold-font-size);
+  line-height:var(--plasma-typo-h3-bold-line-height);
+  letter-spacing:var(--plasma-typo-h3-bold-letter-spacing);
+}
+.overview aside h3,.results form h3,.modal h2{
+  font-family:var(--plasma-typo-h4-bold-font-family);
+  font-weight:var(--plasma-typo-h4-bold-font-weight);
+  font-size:var(--plasma-typo-h4-bold-font-size);
+  line-height:var(--plasma-typo-h4-bold-line-height);
+  letter-spacing:var(--plasma-typo-h4-bold-letter-spacing);
+}
+.hrow h1,.pcrumb h1:only-child,.ach h4,.toast.pilotnotice b{
+  font-family:var(--plasma-typo-h5-bold-font-family);
+  font-weight:var(--plasma-typo-h5-bold-font-weight);
+  font-size:var(--plasma-typo-h5-bold-font-size);
+  line-height:var(--plasma-typo-h5-bold-line-height);
+  letter-spacing:var(--plasma-typo-h5-bold-letter-spacing);
+}

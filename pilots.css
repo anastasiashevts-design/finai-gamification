@@ -93,7 +93,7 @@
 .pf .pfile{background:#f2f5f8;border-radius:9px;padding:12px;width:fit-content;color:#283438}
 .pf .pfileinput[type=file]{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
 .pf:focus-within .pfile{outline:2px solid #199af0}
-@media(max-width:1100px){.pilotgrid:has(.pstep) aside:first-child{grid-row:1}.pilotgrid:has(.pstep) form{grid-row:2}}
+@media(max-width:1100px){.overview aside:first-child{grid-row:3}.overview form{grid-row:1}}
 .showPilots:has(.pilotwin) .pactions [data-p=list]{display:none}
 
 /* FinAI 2.0 */
@@ -272,4 +272,69 @@
 @media(min-width:1101px) and (max-width:1500px){
  .pilotgrid form.card{padding-inline:3vw}
  .creation .choices label{flex-basis:112px;font-size:14px}
+}
+
+/* Карточка пилота */
+.overview aside:first-child{height:max(620px,calc(var(--panel) - 30px));min-height:0;display:flex;gap:16px}
+.overview aside h3{margin:0;flex:none}
+.overview aside:last-child{padding:0}
+.overview aside:last-child h3{margin-bottom:12px}
+.overview aside:last-child p{padding-block:14px}
+.overview .stageList{min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#cfdde6 transparent;padding-right:8px}
+.overview .stageList details{margin:0;background:#f4f7f9;border-radius:10px;overflow:hidden}
+.overview .stageList summary,.overview .stageList>p,.overview aside .stageList .btn.pstep,.overview .stageList details p{margin:0;padding:12px 8px 12px 14%;line-height:22px}
+.overview .stageList summary{padding-left:20px}
+.overview .stageList details :is(p,.btn.pstep){padding-left:24%}
+.overview .stageList details p:first-of-type{background:#ecf0f2}
+.overview .stageList .pstep:hover{background:#e3f4ff}
+.overview .resources{flex:none;padding:6px;border-radius:16px;overflow-wrap:anywhere}
+.overview .resources details{font:inherit;padding:4px 0 8px}
+.overview .resources summary{padding:10px 4px}
+.overview .resources .badge{font:inherit;font-size:12px;height:auto;max-width:100%;white-space:normal}
+.docRow,.platform{padding:6px 0 6px 8%}
+.docRow{display:grid;grid-template-columns:48% 52%;gap:2px}
+.docRow button{border:none;background:none;vertical-align:middle;padding:0}
+.docRow button:hover{color:var(--surface-accent)}
+.docRow .b-def{margin-bottom:4px}
+.platform:after{content:'↗';color:var(--text-secondary);margin-left:10px;font-size:12px}
+.overview .fields>.card{padding:16px;box-shadow:0 3px 9px #17263612,0 1px 2px #1726360a}
+.projectInfo .fact{display:block;overflow-wrap:anywhere;min-width:0}
+.projectInfo .fact+.fact{margin-top:16px}
+.projectInfo .fields .fact{margin-top:0}
+.projectInfo .fact small{display:block;margin:0 0 6px}
+.projectInfo .fact>div{line-height:22px}
+.projectInfo>.card:first-child .fact:nth-child(2)>div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.projectInfo .team{position:relative}
+.projectInfo .team:has(img){padding-right:36%}
+.cardFinni{width:38%;max-width:196px;position:absolute;right:0;bottom:10px;pointer-events:none}
+.projectInfo .fact :is(input,textarea,select){display:block;width:100%;min-width:0;border:1px solid #c7d9e6;border-radius:8px;padding:10px 12px;background:white;resize:vertical}
+.projectInfo .fact :focus{outline:2px solid var(--surface-accent);outline-offset:1px}
+.overview aside[inert]{opacity:.65}
+.showPilots .toasts:has(.pilotnotice){width:min(428px,calc(100vw - 32px))}
+.toast.pilotnotice .ill{width:100px;height:76px}
+.toast.pilotnotice{padding:16px 20px;gap:6px}
+.pilotwin img{width:min(100%,290px)}
+@media(max-width:1500px){
+ .overview .stageList details :is(p,.btn.pstep){padding-left:14%}
+ .overview .resources .docRow{display:block}
+ .overview .resources .docRow,.platform{padding:3px 6px}
+}
+@media(max-width:1100px){
+ .overview aside:first-child{height:auto;min-height:0}
+ .overview aside:last-child{grid-row:2}
+ .overview .stageList{overflow:visible}
+}
+@media(max-width:760px){
+ .overview .fields .full{gap:16px}
+ .overview .projectInfo>.card:first-child .fact:nth-child(2)>div{white-space:normal}
+ .overview .projectInfo .team:has(img){padding-right:38%}
+}
+.showPilots:has(.editing) .head{position:sticky;top:0;z-index:9;background:var(--bg)}
+.projectInfo .fact :is(input,textarea,select){scroll-margin-top:120px}
+@media(max-width:760px){
+ .showPilots:has(.editing) .head{top:56px;padding-block:4px}
+ .showPilots:has(.editing) .pnav>:not(.pactions){display:none}
+ .showPilots .pactions{gap:6px}
+ .showPilots .pactions .btn{padding-inline:12px}
+ .overview aside[inert],.overview:has(.editing) aside{display:none}
 }
