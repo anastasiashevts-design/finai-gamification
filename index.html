@@ -113,7 +113,7 @@ button.badge:hover{filter:brightness(.97)}
 .btn.sm{height:32px;padding:0 12px;border-radius:8px;font-size:13px}
 .spin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;animation:spin .7s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.chk path{stroke-dasharray:24;stroke-dashoffset:24;animation:draw 380ms 60ms var(--e-std) forwards}
+
 @keyframes draw{to{stroke-dashoffset:0}}
 textarea,input[type=text],input[type=number],select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface);transition:border-color var(--fast)}
 textarea:focus,input:focus,select:focus{border-color:var(--accent);outline:none}
@@ -185,7 +185,7 @@ tr.new td{animation:rowin 1200ms var(--e-std)}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .fields .full{grid-column:1/-1}
 label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink2);font-weight:500}
-label.f.done>span:after{content:" ✓";color:var(--ok)}
+
 .check{display:flex;gap:10px;align-items:center;font-size:14px;cursor:pointer}
 .check input{width:18px;height:18px;accent-color:var(--accent)}
 .aside{background:var(--hover);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px;position:sticky;top:16px}
@@ -324,7 +324,7 @@ div.tcard{cursor:default}div.tcard:hover{transform:none;box-shadow:none}
 .prow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--line2);font-size:14px;align-items:center}
 .prow:last-child{border:0}
 .prow span:first-child{color:var(--ink2);display:flex;gap:8px;align-items:center}
-.prow span:first-child svg{color:var(--accent)}
+.prow span:first-child pl-icon{color:var(--accent)}
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
 .kpis small{display:block;color:var(--ink3);font-size:13px}
 .kpis b{font-size:22px;font-weight:500}
@@ -454,7 +454,7 @@ div.tcard{cursor:default}div.tcard:hover{transform:none;box-shadow:none}
 .swc.on{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--accent)}
 .swc.none{background:linear-gradient(135deg,transparent 47%,var(--danger) 47%,var(--danger) 53%,transparent 53%),var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
 .swc.none.on{box-shadow:inset 0 0 0 1px var(--line),0 0 0 2px var(--surface),0 0 0 4px var(--accent)}
-.swc.lock{filter:saturate(.35);opacity:.75}.swc.lock svg{background:rgba(19,24,27,.55);border-radius:50%;padding:3px;width:18px;height:18px}
+.swc.lock{filter:saturate(.35);opacity:.75}
 .swc.empty{background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);display:inline-block}
 .frs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .frb{display:flex;align-items:center;gap:10px;border:1px solid var(--line2);background:var(--surface);border-radius:12px;padding:8px;text-align:left;font-size:13px}
@@ -583,7 +583,7 @@ div.tcard{cursor:default}div.tcard:hover{transform:none;box-shadow:none}
 .registry th{position:sticky;top:0;z-index:1}
 @media(max-width:1100px){.pilotgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:650px){.pilotgrid .fields{grid-template-columns:minmax(0,1fr)}.pilotgrid fieldset{min-inline-size:0}.pilotgrid legend{max-width:100%}.pilots .choices label{flex-basis:100%}.pilotpath{align-self:flex-end}.pilotpath .card{left:auto;right:0}.head:has(+ .content .pilots) h1{overflow-wrap:anywhere}}
-</style><link rel="stylesheet" href="pilots.css?v=card3">
+</style><link rel="stylesheet" href="pilots.css?v=plasma1">
 <style>
 /* SDDS FinAI. Compact navigation uses Text, page headings use Display. */
 .pcrumb h1:not(:only-child){font-family:var(--f);letter-spacing:-.02em}
@@ -593,6 +593,7 @@ div.tcard{cursor:default}div.tcard:hover{transform:none;box-shadow:none}
 .pilotempty h2,.pilotwin h2{font-size:clamp(22px,2vw,28px);line-height:1.22}
 </style>
 <link rel="stylesheet" href="fonts/tokens.css">
+<link rel="stylesheet" href="icons/plasma.css">
 </head>
 <body>
 
@@ -601,18 +602,18 @@ div.tcard{cursor:default}div.tcard:hover{transform:none;box-shadow:none}
   <nav class="side" aria-label="Разделы FinAI">
     <div class="logo" title="FinAI"><svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="16" fill="#202e3d"/><circle cx="16" cy="16" r="7" fill="#25deef"/><circle cx="32" cy="16" r="7" fill="#25deef"/><circle cx="48" cy="16" r="7" fill="#009efd"/><circle cx="16" cy="32" r="7" fill="#47f991"/><circle cx="32" cy="32" r="7" fill="#25deef"/><circle cx="16" cy="48" r="7" fill="#ad91fc"/></svg></div>
     <div class="gsep"></div>
-    <button class="nav" data-go="tasks" data-tip="Мои задачи" aria-label="Мои задачи"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.3 2.3L16 9.5"/></svg><span class="cnt" id="navcnt"></span></button>
-    <button class="nav deco" data-tip="Календарь" aria-label="Календарь"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg></button>
-    <button class="nav deco" data-tip="Сообщения" aria-label="Сообщения"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18.5V6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7a2.5 2.5 0 0 1-2.5 2.5H9z"/></svg></button>
+    <button class="nav" data-go="tasks" data-tip="Мои задачи" aria-label="Мои задачи"><pl-icon class="pi-DoneCircleOutline" style="--size:18px" aria-hidden="true"></pl-icon><span class="cnt" id="navcnt"></span></button>
+    <button class="nav deco" data-tip="Календарь" aria-label="Календарь"><pl-icon class="pi-CalendarOutline" style="--size:18px" aria-hidden="true"></pl-icon></button>
+    <button class="nav deco" data-tip="Сообщения" aria-label="Сообщения"><pl-icon class="pi-ChatOutline" style="--size:18px" aria-hidden="true"></pl-icon></button>
     <div class="gsep"></div>
-    <button class="nav" data-go="pilots" data-tip="Пилоты" aria-label="Пилоты"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 22V3q4-2 8 0t8 0v11q-4 2-8 0t-8 0"/></svg></button>
-    <button class="nav" data-go="req" data-tip="Заявки" aria-label="Заявки"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7l4.5 4.5v12.5H7z"/><path d="M14 3.5V8h4.5M10 13h5.5M10 16.5h5.5"/></svg></button>
-    <button class="nav" data-go="rep" data-tip="Отчёты" aria-label="Отчёты"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M9.5 9.5v10"/></svg></button>
-    <button class="nav" data-go="cab" data-tip="Достижения" aria-label="Достижения"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM6 5H4v2a3 3 0 0 0 3 3M18 5h2v2a3 3 0 0 1-3 3M12 13v4M8.5 20.5h7M9.5 17h5"/></svg><span class="cnt okc" id="achcnt" hidden></span></button>
+    <button class="nav" data-go="pilots" data-tip="Пилоты" aria-label="Пилоты"><pl-icon class="pi-FlagOutline" style="--size:18px" aria-hidden="true"></pl-icon></button>
+    <button class="nav" data-go="req" data-tip="Заявки" aria-label="Заявки"><pl-icon class="pi-DocumentOutline" style="--size:18px" aria-hidden="true"></pl-icon></button>
+    <button class="nav" data-go="rep" data-tip="Отчёты" aria-label="Отчёты"><pl-icon class="pi-TableOutline" style="--size:18px" aria-hidden="true"></pl-icon></button>
+    <button class="nav" data-go="cab" data-tip="Достижения" aria-label="Достижения"><pl-icon class="pi-CrownOutline" style="--size:18px" aria-hidden="true"></pl-icon><span class="cnt okc" id="achcnt" hidden></span></button>
     <div class="grow" style="flex:1"></div>
-    <button class="nav deco" data-tip="Ещё" aria-label="Ещё"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="18" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg></button>
-    <button class="nav deco" data-tip="Помощь" aria-label="Помощь"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 1 1 3.4 2.4c-.7.3-.9.8-.9 1.6"/><path d="M12 16.6v.4"/></svg></button>
-    <button class="nav" id="bell" data-popbtn data-tip="Уведомления" aria-label="Уведомления"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10a6 6 0 1 1 12 0c0 3 1 4.5 2 5.5H4c1-1 2-2.5 2-5.5z"/><path d="M9.5 18.5a2.5 2.5 0 0 0 5 0"/></svg><span class="cnt" id="bellcnt">99+</span></button>
+    <button class="nav deco" data-tip="Ещё" aria-label="Ещё"><pl-icon class="pi-DotsHorizontalOutline" style="--size:18px" aria-hidden="true"></pl-icon></button>
+    <button class="nav deco" data-tip="Помощь" aria-label="Помощь"><pl-icon class="pi-HelpCircleOutline" style="--size:18px" aria-hidden="true"></pl-icon></button>
+    <button class="nav" id="bell" data-popbtn data-tip="Уведомления" aria-label="Уведомления"><pl-icon class="pi-BellOutline" style="--size:18px" aria-hidden="true"></pl-icon><span class="cnt" id="bellcnt">99+</span></button>
     <button class="me" data-avatar id="me"></button>
   </nav>
   <main class="main">
@@ -703,23 +704,23 @@ function closeAvatar(){const p=$('#avpanel');if(p){p.classList.add('out');setTim
 function renderAv(){
   const A=UI.av;if(!A)return;const d=A.d;
   const prompt=A.prompt||'рыжий кот-финансист в очках, смотрит прямо в камеру';
-  const tabs=`<div class="seg pill avtabs" role="group" aria-label="Тип аватара">${[['ini','Инициалы'],['img','Изображение'],['ai','✦ AI-аватар']].map(([k,l])=>`<button aria-pressed="${A.tab===k}" data-avtab="${k}">${l}</button>`).join('')}</div>`;
+  const tabs=`<div class="seg pill avtabs" role="group" aria-label="Тип аватара">${[['ini','Инициалы'],['img','Изображение'],['ai','<pl-icon class="pi-StarFourFill" style="--size:16px" aria-hidden="true"></pl-icon> AI-аватар']].map(([k,l])=>`<button aria-pressed="${A.tab===k}" data-avtab="${k}">${l}</button>`).join('')}</div>`;
   const palette=`<h4>Однотонный фон</h4><div class="sw">${`<button class="swc none ${d.bg==null&&d.grad==null?'on':''}" data-bg="-1" aria-label="Без фона"></button>`+BGS.map((c,i)=>`<button class="swc ${d.bg===i&&d.grad==null?'on':''}" data-bg="${i}" style="background:${c}" aria-label="Фон ${i+1}"></button>`).join('')}</div>
     <h4>Градиент <small>часть открывается за уровни</small></h4><div class="sw">${GRADS.map((g,i)=>{const lock=g.lvl&&lvlOf(S.points)<g.lvl;return `<button class="swc ${d.grad===i?'on':''} ${lock?'lock':''}" data-grad="${i}" style="background:${g.css}" aria-label="${lock?'Откроется на уровне «'+LEVELS[g.lvl].name+'»':'Градиент '+(i+1)}" title="${lock?'Уровень «'+LEVELS[g.lvl].name+'»':''}">${lock?ICO.lock:''}</button>`}).join('')}</div>`;
   const frames=`<h4>Рамка <small>за уровни и достижения</small></h4><div class="frs">${FRAMES.map(f=>{const ok=!f.req||f.req(S);return `<button class="frb ${d.frame===f.id?'on':''} ${ok?'':'lock'}" data-frame="${f.id}" title="${ok?'':f.why}"><span class="frp" style="${f.css?'background:'+f.css:''}"><span></span></span><span>${f.name}${ok?'':'<small>'+ICO.lock+' закрыто</small>'}</span></button>`}).join('')}</div>`;
   let body='';
   if(A.tab==='ini')body=`<label class="f"><span>Отображаемые символы</span><input type="text" id="avtext" maxlength="2" value="${esc(d.text)}"></label><p class="hint2">Максимум два символа</p>`+palette+frames;
-  if(A.tab==='img')body=`<label class="upl" id="upl"><input type="file" accept="image/*" id="avfile" hidden><span>${d.img?`<img src="${d.img}" alt="">`:'⇪'}</span><b>${d.img?'Заменить изображение':'Загрузить изображение'}</b><small>PNG или JPG, лицо по центру</small></label>`+frames;
+  if(A.tab==='img')body=`<label class="upl" id="upl"><input type="file" accept="image/*" id="avfile" hidden><span>${d.img?`<img src="${d.img}" alt="">`:'<pl-icon class="pi-UploadOutline" style="--size:24px" aria-hidden="true"></pl-icon>'}</span><b>${d.img?'Заменить изображение':'Загрузить изображение'}</b><small>PNG или JPG, лицо по центру</small></label>`+frames;
   if(A.tab==='ai'){const H=S.avHist;
-    body=`<label class="f"><span>Промпт</span></label><div class="prow2"><div class="pin"><span>📎</span><textarea id="avprompt" rows="2" placeholder="Например: панда учёный в халате и очках">${esc(prompt)}</textarea><span class="mic">🎙</span></div><button class="rbtn send" id="avgen" aria-label="Сгенерировать" ${A.gen==='loading'?'disabled':''}>➤</button></div>
+    body=`<label class="f"><span>Промпт</span></label><div class="prow2"><div class="pin"><span><pl-icon class="pi-Clip" style="--size:18px" aria-hidden="true"></pl-icon></span><textarea id="avprompt" rows="2" placeholder="Например: панда учёный в халате и очках">${esc(prompt)}</textarea><span class="mic"><pl-icon class="pi-MicOutline" style="--size:18px" aria-hidden="true"></pl-icon></span></div><button class="rbtn send" id="avgen" aria-label="Сгенерировать" ${A.gen==='loading'?'disabled':''}><pl-icon class="pi-SendOutline" style="--size:20px" aria-hidden="true"></pl-icon></button></div>
     <h4>Предыдущие генерации</h4><div class="sw">${[0,1,2,3,4,5].map(i=>H[i]?`<button class="swc hist ${d.ai===H[i]&&d.mode==='ai'?'on':''}" data-hist="${i}" style="background:url(${IMG(H[i])}) 50% 26%/175% no-repeat,#f2f5f8" aria-label="Генерация ${i+1}"></button>`:`<span class="swc empty"></span>`).join('')}</div>`+palette+frames}
   const loading=A.gen==='loading';
   const showAi=A.tab==='ai';
   $('#avroot').innerHTML=`<aside class="avpanel" id="avpanel" role="dialog" aria-label="Аватар">
    <div class="avhead" style="background:radial-gradient(60% 75% at 50% 48%,${tint(d)} 0,var(--surface) 100%)">
-     <div class="avtop"><h3>Аватар</h3><button class="rbtn" id="avreset" aria-label="Вернуть как было" title="Вернуть как было">↺</button><button class="rbtn" id="avclose" aria-label="Закрыть">✕</button></div>
-     <div class="avprev ${loading?'shim':''} ${A.reveal?'reveal':''}">${loading?'<span class="avc ghost" style="width:84px;height:84px"><i class="aispin">✦</i></span>':avatarHTML(d,84)}</div>
-     ${showAi&&d.ai&&!loading?`<div class="votes"><button class="rbtn ${A.vote===1?'on':''}" data-vote="1" aria-label="Нравится">👍</button><button class="rbtn ${A.vote===-1?'on':''}" data-vote="-1" aria-label="Не нравится">👎</button><button class="rbtn" id="avregen" aria-label="Сгенерировать ещё">⟳</button></div>`:''}
+     <div class="avtop"><h3>Аватар</h3><button class="rbtn" id="avreset" aria-label="Вернуть как было" title="Вернуть как было"><pl-icon class="pi-ArrowBack" style="--size:16px" aria-hidden="true"></pl-icon></button><button class="rbtn" id="avclose" aria-label="Закрыть"><pl-icon class="pi-Close" style="--size:16px" aria-hidden="true"></pl-icon></button></div>
+     <div class="avprev ${loading?'shim':''} ${A.reveal?'reveal':''}">${loading?'<span class="avc ghost" style="width:84px;height:84px"><i class="aispin"><pl-icon class="pi-StarFourFill" style="--size:16px" aria-hidden="true"></pl-icon></i></span>':avatarHTML(d,84)}</div>
+     ${showAi&&d.ai&&!loading?`<div class="votes"><button class="rbtn ${A.vote===1?'on':''}" data-vote="1" aria-label="Нравится"><pl-icon class="pi-LikeOutline" style="--size:18px" aria-hidden="true"></pl-icon></button><button class="rbtn ${A.vote===-1?'on':''}" data-vote="-1" aria-label="Не нравится"><pl-icon class="pi-DislikeOutline" style="--size:18px" aria-hidden="true"></pl-icon></button><button class="rbtn" id="avregen" aria-label="Сгенерировать ещё"><pl-icon class="pi-Refresh" style="--size:18px" aria-hidden="true"></pl-icon></button></div>`:''}
      ${tabs}</div>
    <div class="avbody">${body}</div>
    <div class="avfoot"><button class="btn chip" id="avcancel">Отменить</button><button class="btn pri pill" id="avsave">Сохранить</button></div></aside>`;
@@ -853,10 +854,10 @@ function closeTask(t,kind){
 /* ============ ВЁРСТКА ============ */
 const $=s=>document.querySelector(s);
 const ICO={
- check:'<svg class="chk" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
- flame:'<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2s5 4.6 5 10a5 5 0 0 1-10 0c0-2.3 1.2-3.8 2-4.6 0 1.6.8 2.6 1.8 2.6C12 6 12 2 12 2z"/></svg>',
- target:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg>',
- star:'<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>'};
+ check:'<pl-icon class="pi-Done" style="--size:18px" aria-hidden="true"></pl-icon>',
+ flame:'<pl-icon class="pi-FireFill" style="--size:14px" aria-hidden="true"></pl-icon>',
+ target:'<pl-icon class="pi-TargetOutline" style="--size:14px" aria-hidden="true"></pl-icon>',
+ star:'<pl-icon class="pi-StarFill" style="--size:14px" aria-hidden="true"></pl-icon>'};
 const VIEWS={
  pilots:{info:'Откройте карточку пилота или создайте пилот, заполните чек-лист и отправьте итоги в реестр.'},
  tasks:{info:'Задачи и согласования, назначенные на вас. За действия в срок начисляются баллы: согласование +10, доработка +5, цель дня +15.'},
@@ -865,28 +866,28 @@ const VIEWS={
  rep:{info:'«Путь аналитика»: 6 возможностей отчёта, каждая +10 баллов. 3 из 6 — «Уверенный пользователь», 6 из 6 — «Эксперт отчётов».'},
  cab:{info:'Баллы, уровни и достижения со всех разделов FinAI. Уровни: Новичок 0–199 · Практик 200–599 · Эксперт 600–1499 · Лидер эффективности 1500+.'}};
 Object.assign(ICO,{
- coin:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8.5"/><path d="M9 10.5c0-1.4 1.3-2 3-2s3 .7 3 2-1.3 1.7-3 2-3 .7-3 2 1.3 2 3 2 3-.6 3-2M12 6.5v11"/></svg>',
- ext:'<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M8 16 17 7M9 7h8v8"/></svg>',
- fire:'<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2s5 4.6 5 10a5 5 0 0 1-10 0c0-2.3 1.2-3.8 2-4.6 0 1.6.8 2.6 1.8 2.6C12 6 12 2 12 2z"/></svg>',
- cal:'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>',
- sliders:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>',
- grid:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>',
- list:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.5M4.5 12h.5M4.5 18h.5"/></svg>',
- info:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>',
- bulb:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 15.5h5M10.5 18h3M12 6a4 4 0 0 0-2.2 7.3V15h4.4v-1.7A4 4 0 0 0 12 6z"/></svg>',
- dots:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="6" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="18" r="1.6"/></svg>',
- brief:'<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M9 4h6a1 1 0 0 1 1 1v2h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3V5a1 1 0 0 1 1-1zm1 3h4V6h-4z"/></svg>',
- person:'<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c.8-4 4-6 8-6s7.2 2 8 6z"/></svg>',
- starF:'<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>',
- starO:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 3.5 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>',
- pen:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',
- search:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>',
- filter:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5h16l-6.2 7.3V19l-3.6-1.8v-4.9z"/></svg>',
- sort:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 4v16M4.5 16.5 8 20l3.5-3.5M14 6h6M14 11h4.5M14 16h3"/></svg>',
- save:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg>',
- share:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/></svg>',
- lock:'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>',
- caret:'<svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M6 9h12l-6 7z"/></svg>'});
+ coin:'<pl-icon class="pi-CoinOutline" style="--size:13px" aria-hidden="true"></pl-icon>',
+ ext:'<pl-icon class="pi-ArrowDiagRightUp" style="--size:12px" aria-hidden="true"></pl-icon>',
+ fire:'<pl-icon class="pi-FireFill" style="--size:12px" aria-hidden="true"></pl-icon>',
+ cal:'<pl-icon class="pi-CalendarOutline" style="--size:12px" aria-hidden="true"></pl-icon>',
+ sliders:'<pl-icon class="pi-SettingsFilter" style="--size:16px" aria-hidden="true"></pl-icon>',
+ grid:'<pl-icon class="pi-CardsGridOutline" style="--size:15px" aria-hidden="true"></pl-icon>',
+ list:'<pl-icon class="pi-ListView" style="--size:15px" aria-hidden="true"></pl-icon>',
+ info:'<pl-icon class="pi-InfoCircleOutline" style="--size:16px" aria-hidden="true"></pl-icon>',
+ bulb:'<pl-icon class="pi-LightbulbOutline" style="--size:15px" aria-hidden="true"></pl-icon>',
+ dots:'<pl-icon class="pi-DotsVerticalOutline" style="--size:16px" aria-hidden="true"></pl-icon>',
+ brief:'<pl-icon class="pi-CaseBusinessOutline" style="--size:15px" aria-hidden="true"></pl-icon>',
+ person:'<pl-icon class="pi-ProfileOutline" style="--size:15px" aria-hidden="true"></pl-icon>',
+ starF:'<pl-icon class="pi-StarFill" style="--size:15px" aria-hidden="true"></pl-icon>',
+ starO:'<pl-icon class="pi-StarOutline" style="--size:15px" aria-hidden="true"></pl-icon>',
+ pen:'<pl-icon class="pi-EditOutline" style="--size:14px" aria-hidden="true"></pl-icon>',
+ search:'<pl-icon class="pi-Search" style="--size:15px" aria-hidden="true"></pl-icon>',
+ filter:'<pl-icon class="pi-FilterFunnelOutline" style="--size:14px" aria-hidden="true"></pl-icon>',
+ sort:'<pl-icon class="pi-SortBigSmall" style="--size:14px" aria-hidden="true"></pl-icon>',
+ save:'<pl-icon class="pi-Save" style="--size:14px" aria-hidden="true"></pl-icon>',
+ share:'<pl-icon class="pi-ShareOutline" style="--size:14px" aria-hidden="true"></pl-icon>',
+ lock:'<pl-icon class="pi-LockOutline" style="--size:12px" aria-hidden="true"></pl-icon>',
+ caret:'<pl-icon class="pi-ChevronDown" style="--size:12px" aria-hidden="true"></pl-icon>'});
 
 /* ---- ШАПКА ---- */
 function headHTML(){
@@ -899,7 +900,7 @@ function headHTML(){
     <span class="hbadge ${goalDone?'hb-pos':'hb-def'}" id="goalb">${goalDone?ICO.check:''}Цель дня: ${Math.min(S.dayDone,S.dayGoal)} из ${S.dayGoal}</span>
     <button class="hbadge hb-acc" id="ptsb" data-go="cab">+${fmt(S.week)} баллов за неделю</button>${useful}</div>`;
   if(UI.view==='ini'){const t=findTask(UI.ini);const I=iniOf(t);const st=t.res?RES[t.res]:['acc','На согласовании'];
-    return `<div class="hrow"><div class="crumb16"><button data-go="tasks">Инициативы</button><span class="sep">›</span><span class="cur">${esc(I.name)}</span></div>${info}<span class="hbadge hb-${st[0]==='done'?'pos':st[0]==='ret'?'wa2':st[0]==='rej'?'neg':'acc'}" id="inistat">${st[1]}</span><span class="hbadge hb-def">ID ${I.code}</span><span class="hbadge hb-acc">Ключевая инициатива</span>${useful.replace('margin-left:auto','')}</div>`}
+    return `<div class="hrow"><div class="crumb16"><button data-go="tasks">Инициативы</button><span class="sep"><pl-icon class="pi-ChevronRight" style="--size:12px" aria-hidden="true"></pl-icon></span><span class="cur">${esc(I.name)}</span></div>${info}<span class="hbadge hb-${st[0]==='done'?'pos':st[0]==='ret'?'wa2':st[0]==='rej'?'neg':'acc'}" id="inistat">${st[1]}</span><span class="hbadge hb-def">ID ${I.code}</span><span class="hbadge hb-acc">Ключевая инициатива</span>${useful.replace('margin-left:auto','')}</div>`}
   if(UI.view==='rep'){const n=S.repGoals.length,gp=n/GOALS.length;
     return `<div class="hrow"><div class="crumb16"><span>Инициативы</span><span class="sep">/</span><span>Отчёты</span><span class="sep">/</span><span class="cur">Численность по инициативам</span></div>${info}
     <span class="hbadge hb-pos">${ICO.check}Согласовано</span>
@@ -950,7 +951,7 @@ function vTasks(){
 function tcard(t,arch){
   const rework=t.kind==='rework';
   const st=arch?RES[t.res]:(t.st==='Новая'?['new','Новая']:['work','В работе']);
-  const ico={new:'○',work:'◔',done:'✓',ret:'↺',rej:'✕'}[st[0]];
+  const ico={new:'<pl-icon class="pi-CircleOutline" style="--size:14px" aria-hidden="true"></pl-icon>',work:'<pl-icon class="pi-InProgressOutline" style="--size:14px" aria-hidden="true"></pl-icon>',done:'<pl-icon class="pi-Done" style="--size:14px" aria-hidden="true"></pl-icon>',ret:'<pl-icon class="pi-ArrowBack" style="--size:16px" aria-hidden="true"></pl-icon>',rej:'<pl-icon class="pi-Close" style="--size:16px" aria-hidden="true"></pl-icon>'}[st[0]];
   const inner=`<div class="top"><span class="st ${st[0]}">${ico} ${st[1]}</span>${arch?(t.got?`<span class="ptsc" style="color:var(--ok)">+${t.got}</span>`:''):`<span class="ptsc" title="Баллы за выполнение в срок">${ICO.coin}${rework?5:10}</span>`}</div>
     <h3>${esc(t.title)}</h3>
     <div class="tags"><span class="tag">${t.mod} ${ICO.ext}</span>${(t.roles||[]).map(r=>`<span class="tag role">${r}</span>`).join('')}</div>
@@ -975,20 +976,20 @@ function vIni(){
     if(i<ME){c='ok'}
     else if(i===ME){if(res==='appr'){c='ok flash';sub='<small>Вы · согласовано только что</small>'}else if(res==='ret'){c='ret';sub='<small>Вы · возвращено на доработку</small>'}else if(res==='rej'){c='rej';sub='<small>Вы · отклонено</small>'}else{c='cur';sub='<small>Ожидает вашего решения</small>'}}
     else if(i===ME+1&&res==='appr'){c='cur';sub='<small>Передано только что</small>'}
-    return `<div class="tls ${c}"><i>${c.startsWith('ok')?'✓':''}</i><span>${r}${i===ME?' (вы)':''}${sub}</span></div>`}).join('');
+    return `<div class="tls ${c}"><i>${c.startsWith('ok')?'<pl-icon class="pi-Done" style="--size:14px" aria-hidden="true"></pl-icon>':''}</i><span>${r}${i===ME?' (вы)':''}${sub}</span></div>`}).join('');
   $('#view').innerHTML=`<div class="inibar">${tabs}<div class="acts"><button class="rbtn" aria-label="Ещё">${ICO.dots}</button>${acts}</div></div>
    <div id="retroot"></div>
    <div class="ini"><div class="ini-main">
-     <section class="box"><div class="prow"><span>${ICO.brief}Период</span><span>Q1 2026 — Q4 2026</span></div><div class="prow"><span>${ICO.brief}Тип инициативы</span><span>${I.type}</span></div><div class="prow"><span>${ICO.starF}Оценка</span><span><u>${I.score}</u> · <u>${I.ai}</u> ✦</span></div><div class="prow"><span>${ICO.person}Автор</span><span>${I.author}</span></div></section>
+     <section class="box"><div class="prow"><span>${ICO.cal}Период</span><span>Q1 2026 — Q4 2026</span></div><div class="prow"><span>${ICO.brief}Тип инициативы</span><span>${I.type}</span></div><div class="prow"><span>${ICO.starF}Оценка</span><span><u>${I.score}</u> · <u>${I.ai}</u> <pl-icon class="pi-StarFourFill" style="--size:16px" aria-hidden="true"></pl-icon></span></div><div class="prow"><span>${ICO.person}Автор</span><span>${I.author}</span></div></section>
      <section class="box grad"><h3>Показатели</h3><div class="kpis"><div><small>Затраты, млн ₽</small><b>${I.cost}</b></div><div><small>Эффекты, млн ₽</small><b>${I.eff}</b></div><div><small>C/V, %</small><b>${I.cv}</b></div><div><small>Ставка дисконт, %</small><b>${I.rate}</b></div></div></section>
      <section class="box"><h3>Метрики</h3><p style="color:var(--ink2);font-size:14px">Индивидуальная метрика фин эффективности: объём категорий адресных расходов, участвующих в приоритизации инициатив</p><div class="qs"><div><small>Q1</small><b>0</b></div><div><small>Q2</small><b>0</b></div><div><small>Q3</small><b>0</b></div><div><small>Q4</small><b>0</b></div><div><small>Год, %</small><b>100</b></div></div></section>
      <div class="ini-row2">
        <section class="box"><h3>Подробная информация</h3><div class="fld"><small>Название инициативы</small>${esc(I.name)}</div><div class="fld"><small>Описание</small>Инициатива направлена на повышение эффективности работы сотрудников за счёт автоматизации рутинных операций и прозрачного целеполагания на год, квартал и месяц.</div><div class="fld"><small>Источник инициативы</small>Блок «Финансы» / ГАК Digital Finance / Бюджетирование расходов</div><div class="fld"><small>Версия</small>БП</div></section>
        <div style="display:flex;flex-direction:column;gap:16px;min-width:0"><section class="box"><h3>Классификация</h3><div class="prow"><span>Влияние</span><span>Рост операционной прибыли</span></div><div class="prow"><span>Направление</span><span>Развитие платформы</span></div><div class="prow"><span>Стрим</span><span>—</span></div><div class="prow"><span>Аналитика</span><span>—</span></div></section>
-       <section class="box"><h3>Связи инициативы</h3><div class="links"><div>⁂<span>Объединённые (4)</span></div><div>⌘<span>Квартальные (2)</span></div><div>⇄<span>Кросс-заказы (2)</span></div></div></section></div>
+       <section class="box"><h3>Связи инициативы</h3><div class="links"><div><pl-icon class="pi-GroupOutline" style="--size:20px" aria-hidden="true"></pl-icon><span>Объединённые (4)</span></div><div><pl-icon class="pi-CalendarEventOutline" style="--size:20px" aria-hidden="true"></pl-icon><span>Квартальные (2)</span></div><div><pl-icon class="pi-SwapHoriz" style="--size:20px" aria-hidden="true"></pl-icon><span>Кросс-заказы (2)</span></div></div></section></div>
      </div></div>
      <aside class="tl" aria-label="Маршрут согласования">
-       <div class="tlg green"><span class="dot"></span><h4>Черновик</h4><div class="tls ok"><i>✓</i><span>Создана Лидером продукта</span></div><div class="tls ok"><i>✓</i><span>Отправлена на согласование Лидером продукта<small>Иванова Елена Николаевна · 17.10.2026, 16:45</small></span></div></div>
+       <div class="tlg green"><span class="dot"></span><h4>Черновик</h4><div class="tls ok"><i><pl-icon class="pi-Done" style="--size:14px" aria-hidden="true"></pl-icon></i><span>Создана Лидером продукта</span></div><div class="tls ok"><i><pl-icon class="pi-Done" style="--size:14px" aria-hidden="true"></pl-icon></i><span>Отправлена на согласование Лидером продукта<small>Иванова Елена Николаевна · 17.10.2026, 16:45</small></span></div></div>
        <div class="tlg ${res==='appr'?'orange':'orange'}"><span class="dot"></span><h4>На согласовании</h4>${steps}</div>
        <div class="tlg"><span class="dot"></span><h4>Бюджет выделен</h4></div>
      </aside></div>`;
@@ -1000,7 +1001,7 @@ function doApprove(btn){
   setTimeout(()=>{
     btn.className='btn ok pill';btn.innerHTML=ICO.check+'Согласовано';
     const sb=$('#inistat');if(sb){sb.className='hbadge hb-pos bump';sb.textContent='Согласовано'}
-    const cur=$('.tls.cur');if(cur){cur.className='tls ok flash';cur.querySelector('i').textContent='✓'}
+    const cur=$('.tls.cur');if(cur){cur.className='tls ok flash';cur.querySelector('i').innerHTML='<pl-icon class="pi-Done" style="--size:14px" aria-hidden="true"></pl-icon>'}
     setTimeout(()=>closeTask(t,'appr'),reduce?50:700);
   },reduce?80:650);
 }
@@ -1031,25 +1032,25 @@ function vRep(){
   let rows=ROWS.filter(r=>!R.filter||r.b===R.filter);
   let tb='';
   if(R.sort){rows=rows.slice().sort((a,b)=>b.v[3]-a.v[3]);tb=rows.map(r=>`<tr><td>${r.b}</td><td>${r.k}</td>${r.v.map(x=>`<td class="num">${fmt(x)}</td>`).join('')}</tr>`).join('')}
-  else BANKS.filter(b=>!R.filter||b===R.filter).forEach(b=>{tb+=`<tr class="bank"><td colspan="6">▾ ${b}</td></tr>`+rows.filter(r=>r.b===b).map(r=>`<tr><td></td><td>${r.k}</td>${r.v.map(x=>`<td class="num">${fmt(x)}</td>`).join('')}</tr>`).join('')});
+  else BANKS.filter(b=>!R.filter||b===R.filter).forEach(b=>{tb+=`<tr class="bank"><td colspan="6"><pl-icon class="pi-ChevronDown" style="--size:14px" aria-hidden="true"></pl-icon> ${b}</td></tr>`+rows.filter(r=>r.b===b).map(r=>`<tr><td></td><td>${r.k}</td>${r.v.map(x=>`<td class="num">${fmt(x)}</td>`).join('')}</tr>`).join('')});
   $('#view').innerHTML=`<div class="rep">
    <aside class="box rcat" aria-label="Каталог отчётов"><h3>Каталог</h3>
-     <div class="grp">▾ Избранное <span class="cnt2">${favs.length}</span></div>
+     <div class="grp"><pl-icon class="pi-ChevronDown" style="--size:14px" aria-hidden="true"></pl-icon> Избранное <span class="cnt2">${favs.length}</span></div>
      ${favs.map(f=>`<div class="ritem"><span>${f[0]}<small>${f[1]}</small></span><span class="starb on" style="flex:0 0 26px">${ICO.starF}</span></div>`).join('')}
-     <div class="grp">▾ Инициативы</div>
+     <div class="grp"><pl-icon class="pi-ChevronDown" style="--size:14px" aria-hidden="true"></pl-icon> Инициативы</div>
      ${CAT.map(c=>c[1]?`<div class="ritem cur"><span>${c[0]}</span><button class="starb ${R.fav?'on':''}" id="favbtn" aria-label="${R.fav?'Убрать из избранного':'В избранное'}" aria-pressed="${R.fav}">${R.fav?ICO.starF:ICO.starO}</button></div>`:`<div class="ritem"><span>${c[0]}</span></div>`).join('')}
-     <div class="grp">▸ Сводная модель</div><div class="grp">▸ Аллокация и свод OPEX</div><div class="grp">▸ Финансовые модели</div>
+     <div class="grp"><pl-icon class="pi-ChevronRight" style="--size:14px" aria-hidden="true"></pl-icon> Сводная модель</div><div class="grp"><pl-icon class="pi-ChevronRight" style="--size:14px" aria-hidden="true"></pl-icon> Аллокация и свод OPEX</div><div class="grp"><pl-icon class="pi-ChevronRight" style="--size:14px" aria-hidden="true"></pl-icon> Финансовые модели</div>
    </aside>
    <section class="box rtab">
      <div class="rtool"><button class="tb">${ICO.pen}Редактировать</button><span class="search">${ICO.search}Поиск по таблице</span>
        <button class="tb${R.filter?' on':''}${done('filter')}" id="fltbtn" data-popbtn>${ICO.filter}Фильтр ${ICO.caret}</button>
-       <button class="tb${R.sort?' on':''}${done('sort')}" id="sortbtn">${ICO.sort}${R.sort?'По 2026 ↓':'Сортировка'}</button>
+       <button class="tb${R.sort?' on':''}${done('sort')}" id="sortbtn">${ICO.sort}${R.sort?'По 2026 <pl-icon class="pi-ArrowDown" style="--size:14px" aria-hidden="true"></pl-icon>':'Сортировка'}</button>
        <button class="tb${done('save')}" id="savebtn" data-popbtn>${ICO.save}Сохранить вид</button>
        <button class="tb${done('share')}" id="sharebtn" data-popbtn>${ICO.share}Поделиться</button></div>
      <div class="rflt">Фильтры <span class="fchip">${ICO.lock}Версия: Бюджет 2026 · основная</span>
-       ${R.filter?`<span class="fchip">Подразделение: ${R.filter} <button data-clearf aria-label="Сбросить фильтр">✕</button></span>`:'<span style="color:var(--ink3)">не применены</span>'}
+       ${R.filter?`<span class="fchip">Подразделение: ${R.filter} <button data-clearf aria-label="Сбросить фильтр"><pl-icon class="pi-Close" style="--size:16px" aria-hidden="true"></pl-icon></button></span>`:'<span style="color:var(--ink3)">не применены</span>'}
        ${R.view?`<span class="fchip view">Вид: ${esc(R.view)}</span>`:''}</div>
-     <div class="rtbl"><table><thead><tr><th>Подразделение</th><th>Функциональный блок</th>${[2023,2024,2025].map(y=>`<th class="num">${y} · Прибыль, руб.</th>`).join('')}<th class="num ${R.sort?'sorted':''}">2026 · Прибыль, руб.${R.sort?' ↓':''}<button class="ib" id="glossbtn" data-popbtn aria-label="Описание показателя">${ICO.info}</button></th></tr></thead><tbody>${tb}</tbody></table></div>
+     <div class="rtbl"><table><thead><tr><th>Подразделение</th><th>Функциональный блок</th>${[2023,2024,2025].map(y=>`<th class="num">${y} · Прибыль, руб.</th>`).join('')}<th class="num ${R.sort?'sorted':''}">2026 · Прибыль, руб.${R.sort?' <pl-icon class="pi-ArrowDown" style="--size:14px" aria-hidden="true"></pl-icon>':''}<button class="ib" id="glossbtn" data-popbtn aria-label="Описание показателя">${ICO.info}</button></th></tr></thead><tbody>${tb}</tbody></table></div>
    </section></div>`;
 }
 function burstAt(el,opt={}){if(!el||reduce)return;const r=el.getBoundingClientRect();const b=document.createElement('div');b.className='burst';b.style.left=(r.left+r.width/2)+'px';b.style.top=(r.top+r.height/2)+'px';
@@ -1068,7 +1069,7 @@ function repGoal(id,el){
 function gamPop(anchor){const n=S.repGoals.length;
   pop(anchor,`<h5>Путь аналитика <span class="glvl">${repLevel(n)}</span></h5><div class="pbar" style="height:6px"><i style="width:${n/GOALS.length*100}%"></i></div>
   <p style="font-size:12px;color:var(--ink3);margin:6px 0">${n===GOALS.length?'60 баллов · 6 из 6. Вы освоили все возможности отчёта.':n*10+' баллов · '+n+' из '+GOALS.length+'. Каждое действие открывает новую возможность отчёта.'}</p>
-  ${GOALS.map(g=>{const ok=S.repGoals.includes(g.id);return `<div class="gitem ${ok?'ok':''}"><img src="${IMG(g.img)}" alt=""><span style="flex:1;min-width:0"><b>${g.t}</b><div class="sub2">${g.d}</div></span><span class="xp">${ok?'✓ ':''}+10</span></div>`}).join('')}`,330)}
+  ${GOALS.map(g=>{const ok=S.repGoals.includes(g.id);return `<div class="gitem ${ok?'ok':''}"><img src="${IMG(g.img)}" alt=""><span style="flex:1;min-width:0"><b>${g.t}</b><div class="sub2">${g.d}</div></span><span class="xp">${ok?'<pl-icon class="pi-Done" style="--size:14px" aria-hidden="true"></pl-icon> ':''}+10</span></div>`}).join('')}`,330)}
 function pop(anchor,html,w=300){closePop();const r=anchor.getBoundingClientRect();const d=document.createElement('div');d.className='pop';d.id='pop';d.style.width=w+'px';
   d.style.left=Math.max(16,Math.min(r.left,innerWidth-w-16))+'px';d.style.top=Math.min(r.bottom+6,innerHeight-200)+'px';d.innerHTML=html;document.body.appendChild(d);return d}
 function closePop(){const p=document.getElementById('pop');if(p)p.remove()}
@@ -1077,7 +1078,7 @@ function closePop(){const p=document.getElementById('pop');if(p)p.remove()}
 function showCsat(){
   if(S.csatShown||$('.csat'))return;S.csatShown=true;save();
   const el=document.createElement('div');el.className='csat';el.setAttribute('role','dialog');el.setAttribute('aria-label','Оценка раздела');
-  el.innerHTML=`<button class="x" data-csat="x" aria-label="Закрыть">✕</button><h4>Как вам работа с задачами?</h4><div class="stars">${[1,2,3,4,5].map(i=>`<button data-cs="${i}" aria-label="${i} из 5">★</button>`).join('')}</div><button class="send" data-csat="send" disabled>Отправить</button>`;
+  el.innerHTML=`<button class="x" data-csat="x" aria-label="Закрыть"><pl-icon class="pi-Close" style="--size:16px" aria-hidden="true"></pl-icon></button><h4>Как вам работа с задачами?</h4><div class="stars">${[1,2,3,4,5].map(i=>`<button data-cs="${i}" aria-label="${i} из 5"><pl-icon class="pi-StarFill" style="--size:28px" aria-hidden="true"></pl-icon></button>`).join('')}</div><button class="send" data-csat="send" disabled>Отправить</button>`;
   $('#toasts').appendChild(el);
 }
 
@@ -1091,7 +1092,7 @@ let pilotCelebrated=false;
 function pilotDemo(){
  const host=$('#demoroot');
  if(!new URLSearchParams(location.search).has('demo')){host.replaceChildren();return}
- host.innerHTML=demoOpen?`<div class="demo pdemo"><b>Демо</b><select aria-label="Сценарий пилота"><option value="">Выбрать состояние</option>`+pilotScenes.map(([v,n])=>`<option value="${v}">${n}</option>`).join('')+`</select><button data-demo="hide" aria-label="Скрыть">✕</button></div>`:'<button class="demofab" data-demo="show">Демо</button>';
+ host.innerHTML=demoOpen?`<div class="demo pdemo"><b>Демо</b><select aria-label="Сценарий пилота"><option value="">Выбрать состояние</option>`+pilotScenes.map(([v,n])=>`<option value="${v}">${n}</option>`).join('')+`</select><button data-demo="hide" aria-label="Скрыть"><pl-icon class="pi-Close" style="--size:16px" aria-hidden="true"></pl-icon></button></div>`:'<button class="demofab" data-demo="show">Демо</button>';
  const select=host.querySelector('select');
  if(select&&UI.pilotScene)select.value=UI.pilotScene;
  if(select)select.onchange=()=>previewPilot(select.value);
@@ -1114,7 +1115,7 @@ function previewPilot(v){
 }
 function pilotWin(count){
  const title=count===1?'Первый пилот завершён!':`Завершено пилотов: ${count}`;
- $('#modalroot').innerHTML=`<div class="ovl pilotveil"><div class="pilotwin" role="dialog" aria-modal="true" aria-labelledby="pwin"><button class="pcross" aria-label="Закрыть" data-close>×</button><img src="img/pilot-launch.webp" alt="Финни запускает ракету"><h2 id="pwin">${title}</h2><p>Вы прошли все четыре этапа.<br>Итоги и решение сохранены в реестре.</p><div><button class="btn sec" data-go="cab" data-close>Мои достижения</button><button class="btn pri" id="pilotback" data-close>Вернуться в реестр</button></div></div></div>`;
+ $('#modalroot').innerHTML=`<div class="ovl pilotveil"><div class="pilotwin" role="dialog" aria-modal="true" aria-labelledby="pwin"><button class="pcross" aria-label="Закрыть" data-close><pl-icon class="pi-Close" style="--size:20px" aria-hidden="true"></pl-icon></button><img src="img/pilot-launch.webp" alt="Финни запускает ракету"><h2 id="pwin">${title}</h2><p>Вы прошли все четыре этапа.<br>Итоги и решение сохранены в реестре.</p><div><button class="btn sec" data-go="cab" data-close>Мои достижения</button><button class="btn pri" id="pilotback" data-close>Вернуться в реестр</button></div></div></div>`;
  $('#pilotback').onclick=()=>{UI.pilotPage='list';UI.previewProject=null;UI.pilotScene=null;UI.afterPilot=true;render()};
  $('#pilotback').focus({preventScroll:true});
  $('.pilotwin').onkeydown=e=>{if(e.key!=='Tab')return;const controls=[...e.currentTarget.querySelectorAll('button')];e.preventDefault();controls[(controls.indexOf(document.activeElement)+(e.shiftKey?2:1))%3].focus()};
@@ -1143,7 +1144,7 @@ function vPilots(editing=false){
  const stages=['Фактическое изменение КПЭ','Решение по пилоту'];
  const title=list?'Пилоты':card?esc(name(id)):check?'Создание пилота':'Подведение итогов';
 
- const path=`<details class="pilotpath"><summary>Путь пилота　·　${k} из 4</summary><div class="card"><b>Путь пилота　·　ближайшая цель</b>${['Подготовьте пилот','Укажите фактический КПЭ','Примите решение по пилоту','Отправьте итоги в реестр'].map((s,i)=>`<p>${i<k-1||k===4?'✓':i+1}　${s}</p>`).join('')}<div class="pbar"><i style="width:${25*k}%"></i></div></div></details>`;
+ const path=`<details class="pilotpath"><summary>Путь пилота　·　${k} из 4</summary><div class="card"><b>Путь пилота　·　ближайшая цель</b>${['Подготовьте пилот','Укажите фактический КПЭ','Примите решение по пилоту','Отправьте итоги в реестр'].map((s,i)=>`<p>${i<k-1||k===4?'<pl-icon class="pi-Done" style="--size:14px" aria-hidden="true"></pl-icon>':i+1}　${s}</p>`).join('')}<div class="pbar"><i style="width:${25*k}%"></i></div></div></details>`;
  const field=(key,s,val='',type='text')=>`<label class="pf">${s}<input name="${key}" ${key==='to'||key==='from'?'aria-label="'+(key==='from'?'Начало':'Окончание')+'"':''} type="${type}" value="${esc(a[key]??val)}" placeholder="Введите значение"></label>`;
  const area=(key,s,required=false)=>`<label class="pf">${s}<textarea name="${key}" maxlength="500" rows="3" ${required?'required':''} placeholder="Введите комментарий">${esc(a[key]||'')}</textarea><small>${(a[key]||'').length}/500</small></label>`;
  const choices=(key,opts,req=true)=>`<div class="choices">${opts.map((s,j)=>`<label><input type="radio" name="${key}" ${req?'required':''} value="${s}" ${a[key]===s?'checked':''}>${s}</label>`).join('')}</div>`;
@@ -1178,7 +1179,7 @@ function vPilots(editing=false){
  left=`<h3>Этапы пилота</h3><div class="stageList"><details open><summary>Создание пилота</summary>${steps.map((s,j)=>j===4&&!done?btn('check',s,'pstep'):`<p>${s}</p>`).join('')}</details><p>Файлы пилота</p>${!done?btn('metric','Подведение итогов','pstep'):''}</div>
  <div class="resources"><details open><summary>Версии и SberDocs</summary>
  <div class="docRow">Версии<div><span class="badge sm b-acc">Версия 3</span> <span class="badge sm b-acc">+2</span></div></div>
- <div class="docRow">Номер SberDocs<div><span class="badge sm b-def">${sber}</span> ${done?'':`<button type="button" data-p="edit-doc" aria-label="Изменить номер SberDocs"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M2 11l9-9 3 3-9 9-4 1zM9 4l3 3"/></svg></button>`}<br><span class="badge sm b-def">DEMO-25</span></div></div></details>
+ <div class="docRow">Номер SberDocs<div><span class="badge sm b-def">${sber}</span> ${done?'':`<button type="button" data-p="edit-doc" aria-label="Изменить номер SberDocs"><pl-icon class="pi-EditOutline" style="--size:16px" aria-hidden="true"></pl-icon></button>`}<br><span class="badge sm b-def">DEMO-25</span></div></div></details>
  <details open><summary>Платформы тестирования</summary>${['АС Сегментатор','Платформа ExpLab','АБ-Платформа'].map(t=>`<div class="platform">${t}</div>`).join('')}</details></div>`;
  right=`<h3>Жизненный цикл пилота</h3>${['Черновик','Отправлен в реестр','Отправлен в SberDocs','Подведение итогов','Завершён'].map((s,j)=>`<p class="${j===(done?4:p.phase==='Подведение итогов'?3:p.phase==='Запущен'?2:0)?'current':''}">${s}</p>`).join('')}`;
  body=`<div class="fields projectInfo">
@@ -1193,7 +1194,7 @@ function vPilots(editing=false){
  if(check){
  left+='<div class="psupport"><span>КМ</span><div>Поддержка<br><b>Котова Мария</b><br>support@example.com</div></div>';
  right='<div class="progresscard"><b>Процесс создания пилота</b><div><div class="pbar"><i style="width:80%"></i></div>80%</div></div><p>При необходимости вы можете изменить ответы, но прогресс будет сброшен.</p>';
- body=`<h2><button type="button" class="checkback" data-p="cancel" aria-label="Вернуться">‹</button>Чек-лист</h2><div class="questions"><p class="pilotinfo">Перед заполнением чек-листа ознакомьтесь с критериями Fast track. Затем заполните чек-лист в соответствии с критериями.</p>${Array.from({length:13},(_,j)=>{
+ body=`<h2><button type="button" class="checkback" data-p="cancel" aria-label="Вернуться"><pl-icon class="pi-ChevronLeft" style="--size:16px" aria-hidden="true"></pl-icon></button>Чек-лист</h2><div class="questions"><p class="pilotinfo">Перед заполнением чек-листа ознакомьтесь с критериями Fast track. Затем заполните чек-лист в соответствии с критериями.</p>${Array.from({length:13},(_,j)=>{
  const multi=[1,6,12].includes(j);
  return `<fieldset><legend>${j+1}. Расходы в рамках пилотного проекта учтены в бюджете Банка? <span class="badge sm b-def">Название блока</span></legend><div class="choices">${(multi?['Да','Нет','Ни один из вариантов']:['Да','Нет']).map((s,t)=>`<label><input type="${multi?'checkbox':'radio'}" name="q${j}" value="${s}" ${(a['q'+j]??(j===0?['Нет']:j===1?['Да','Нет']:[])).includes(s)?'checked':''}>${s}${t?'':'<small class="badge sm b-acc">Fast track</small>'}</label>`).join('')}</div></fieldset>`
  }).join('')}<div id="checkdone" hidden><img src="img/pilot-check.webp" alt="Финни с чек-листом"><b>Чек-лист пройден!</b><p>Вы ответили на все 13 вопросов.<br>Чтобы продолжить, нажмите «Далее».</p></div></div>`;
@@ -1203,7 +1204,7 @@ function vPilots(editing=false){
  const m=(isK?'k':'m')+tab+i;
  return `<tr><td>Название критерия</td>${isK?`<td>${v}</td><td>${[145,453,235][i]}</td>`:''}<td><input aria-label="Фактическое значение" name="${m}" value="${esc(a[m]??'1 787 000,00')}"></td><td><select aria-label="Значимость" name="${m}s">${['Выберите','Да','Нет'].map((s,j)=>`<option ${(a[m+'s']??['Выберите','Да','Нет'][i])===s?'selected':''}>${s}</option>`).join('')}</select></td><td><input aria-label="Комментарий к расчёту" name="${m}c" value="${esc(a[m+'c']??'Длинный комментарий')}"></td></tr>`
  }));
- body=`<h2>Фактическое изменение КПЭ</h2><div class="period">Фактические даты пилота или акции<div>${field('from','','2026-01-01','date')}→${field('to','','2026-12-31','date')}</div></div><h3>Фактическое изменение КПЭ и метрик мониторинга</h3>${tabs}<details class="kpi" open><summary>КПЭ</summary>${grid(true)}</details><details class="kpi" open><summary>Метрики</summary>${grid(false)}</details><h3>Гипотеза</h3><div class="pilotinfo">Гипотеза при запуске<p>Персональный план первой недели сократит срок адаптации сотрудников.</p></div><p>Выберите результат тестирования гипотезы *</p>${choices('result',['Подтверждена','Опровергнута','Не удалось оценить'])}<div id="reason"></div>${area('comment','Комментарий *',true)}`;
+ body=`<h2>Фактическое изменение КПЭ</h2><div class="period">Фактические даты пилота или акции<div>${field('from','','2026-01-01','date')}<pl-icon class="pi-ArrowRight" style="--size:16px" aria-hidden="true"></pl-icon>${field('to','','2026-12-31','date')}</div></div><h3>Фактическое изменение КПЭ и метрик мониторинга</h3>${tabs}<details class="kpi" open><summary>КПЭ</summary>${grid(true)}</details><details class="kpi" open><summary>Метрики</summary>${grid(false)}</details><h3>Гипотеза</h3><div class="pilotinfo">Гипотеза при запуске<p>Персональный план первой недели сократит срок адаптации сотрудников.</p></div><p>Выберите результат тестирования гипотезы *</p>${choices('result',['Подтверждена','Опровергнута','Не удалось оценить'])}<div id="reason"></div>${area('comment','Комментарий *',true)}`;
  }else{
  right='';
  body=`<h2>Решение по пилоту</h2><h3>Финансовый эффект</h3><div class="fields">${['Плановый бюджет, руб.','Фактический потраченный бюджет, руб.','Плановый дополнительный расход на пилот или акцию','Фактический дополнительный расход на пилот или акцию','Ожидаемый финансовый эффект при запуске, руб.','Фактический финансовый эффект, руб.','Расходы на 1 клиента в пилоте, руб.'].map((s,i)=>field('budget'+i,s,[0,1,4,5].includes(i)?'1 345 678,00':'')).join('')}</div>${area('calc','Комментарий: как рассчитан фактический финансовый эффект')}${file('doc','Добавьте документ с расчётом фактического финансового эффекта','Документ.xlsx')}<h3>Решение по пилоту</h3>${tabs}<p>Выберите решение *</p>${choices('decision'+tab,['Рекомендуется к тиражу','Отказ от тиража','Продление'])}${area('next'+tab,'Что в следующий раз делаем по-другому')}<h3>Пост-мониторинг</h3>${field('post','Фактическая дата пост-мониторинга','2026-12-31','date')}<h3>Служебная записка</h3>${file('memo','Скачайте, заполните и загрузите сгенерированный документ','Служебная записка.xlsx')}`;
@@ -1212,9 +1213,9 @@ function vPilots(editing=false){
  const empty=list&&['first','rest'].includes(UI.pilotScene);
  if(empty)body=pilotEmpty(UI.pilotScene==='rest');
  const stage=list?(UI.afterPilot||UI.pilotScene==='note'?'В реестре':UI.allPilots?'Все пилоты':'Мои пилоты'):card?(done?'Завершён':p.phase||'Черновик ЦА'):check?'Чек-лист':metric?'Изменение КПЭ':done?'В реестре':'Решение по пилоту';
- const crumb=list?'<h1>Пилоты</h1>':`<button data-p="list" class="plink">Пилоты</button><span>›</span><h1 title="${title}">${check?title:card?title:esc(name(id).split(' — ')[0])+'　›　Подведение итогов'}</h1>`;
+ const crumb=list?'<h1>Пилоты</h1>':`<button data-p="list" class="plink">Пилоты</button><span><pl-icon class="pi-ChevronRight" style="--size:12px" aria-hidden="true"></pl-icon></span><h1 title="${title}">${check?title:card?title:esc(name(id).split(' — ')[0])+'　<pl-icon class="pi-ChevronRight" style="--size:12px" aria-hidden="true"></pl-icon>　Подведение итогов'}</h1>`;
  const tools=list?top:card?(done?'':editing?btn('discard','Отменить')+btn('apply','Сохранить','pri'):btn('remove','Удалить')+btn('edit','Редактировать','pri')):
-  done?btn('list','К реестру')+'<span class="btn psent" role="status">✓　Отправлено</span>':
+  done?btn('list','К реестру')+'<span class="btn psent" role="status"><pl-icon class="pi-Done" style="--size:14px" aria-hidden="true"></pl-icon>　Отправлено</span>':
   (check||metric?btn('cancel','Отменить'):'')+btn('save','Сохранить');
  if(!list&&!card&&!done){
   const warning=UI.pilotScene==='error'?'<p class="perror" role="alert">Не удалось отправить решение. Данные сохранены. Попробуйте ещё раз.</p>':'';
@@ -1345,7 +1346,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.pilotpath'))documen
 function vReq(){
   if(UI.sent){vSent();return}
   if(UI.form){vForm();return}
-  $('#view').innerHTML=`<div class="toolbar"><button class="btn pri" id="newreq">+ Создать заявку</button><span style="color:var(--ink3);font-size:13px">${S.requests?'Отправлено вами: '+S.requests+' · без возвратов подряд: '+S.reqClean:'Первая заявка принесёт +50 баллов'}</span></div>
+  $('#view').innerHTML=`<div class="toolbar"><button class="btn pri" id="newreq"><pl-icon class="pi-Plus" style="--size:16px" aria-hidden="true"></pl-icon>Создать заявку</button><span style="color:var(--ink3);font-size:13px">${S.requests?'Отправлено вами: '+S.requests+' · без возвратов подряд: '+S.reqClean:'Первая заявка принесёт +50 баллов'}</span></div>
   <div class="card tblwrap"><table><thead><tr><th>Номер</th><th>Название</th><th>Тип</th><th>Сумма</th><th>Статус</th><th></th></tr></thead><tbody>
   ${S.reqs.map(r=>`<tr class="${r.isNew?'new':''}"><td>${r.id}</td><td><b style="font-weight:600">${esc(r.name)}</b></td><td>${r.type}</td><td>${r.sum}</td>
    <td><span class="badge sm ${r.st==='Утверждена'?'b-pos':r.st==='Черновик'?'b-def':'b-acc'}" id="st-${r.id}">${r.st}</span></td>
@@ -1357,7 +1358,7 @@ function formPct(){const f=UI.form;return FIELDS.filter(([k])=>k==='file'?f.file
 function vForm(){
   const f=UI.form,n=formPct(),pct=Math.round(n/FIELDS.length*100);
   const first=!S.requests;
-  $('#view').innerHTML=`<div class="form application"><div class="card sheet"><div class="reqline">Заявки　›　Создание <span class="badge b-def">Черновик</span></div><h2 style="font-size:18px;margin-bottom:16px">Новая заявка</h2><div class="fields">
+  $('#view').innerHTML=`<div class="form application"><div class="card sheet"><div class="reqline">Заявки　<pl-icon class="pi-ChevronRight" style="--size:12px" aria-hidden="true"></pl-icon>　Создание <span class="badge b-def">Черновик</span></div><h2 style="font-size:18px;margin-bottom:16px">Новая заявка</h2><div class="fields">
    <label class="f ${f.type?'done':''}"><span>Тип заявки</span><select data-f="type"><option value="">Выберите</option>${['Бюджетная','Закупка','Командировка'].map(o=>`<option ${f.type===o?'selected':''}>${o}</option>`).join('')}</select></label>
    <label class="f ${f.cfo?'done':''}"><span>ЦФО</span><select data-f="cfo"><option value="">Выберите</option>${['Финансы','ИТ','Логистика','Маркетинг'].map(o=>`<option ${f.cfo===o?'selected':''}>${o}</option>`).join('')}</select></label>
    <label class="f full ${f.name?'done':''}"><span>Название</span><input type="text" data-f="name" value="${esc(f.name||'')}" placeholder="Например, бюджет на обучение команды"></label>
@@ -1376,7 +1377,7 @@ function timeline(sent){
 }
 function vSent(){
  const r=UI.sent;
- $('#view').innerHTML=`<div class="form application"><div class="card sheet"><div class="reqline">Заявки　›　${r.id} <span class="badge b-acc">На согласовании</span><span class="badge b-pos">✓ Отправлено</span></div>
+ $('#view').innerHTML=`<div class="form application"><div class="card sheet"><div class="reqline">Заявки　<pl-icon class="pi-ChevronRight" style="--size:12px" aria-hidden="true"></pl-icon>　${r.id} <span class="badge b-acc">На согласовании</span><span class="badge b-pos"><pl-icon class="pi-Done" style="--size:14px" aria-hidden="true"></pl-icon> Отправлено</span></div>
  <h2>${esc(r.name)}</h2><div class="reqdata"><h3>Основная информация</h3>
  <div class="fields">${[['Тип заявки',r.type],['ЦФО',r.cfo],['Сумма',r.sum],['Расчёт экономического эффекта',r.file?'Приложен':'Не приложен']].map(([k,v])=>`<div><small>${k}</small>${esc(v||'—')}</div>`).join('')}</div>
  <small>Обоснование</small>${esc(r.why||'—')}</div>
@@ -1432,7 +1433,7 @@ function vCab(){
     body=`<div class="catalog"><div>${banner}${list(items(cat))}</div>
       <aside class="card summary"><h3>Мои достижения</h3><div class="donut" style="--part:${got/ACH.length*100}%"><div><b>${got} из ${ACH.length}</b>достижений</div></div>
       <p>${fmt(S.points)} баллов · ${left}</p><h4>Категории</h4>
-      ${['Все достижения',...SECS].map(sec=>`<button data-category="${sec}" aria-pressed="${sec===cat}">${sec}<span>${items(sec).length}　›</span></button>`).join('')}</aside></div>`;
+      ${['Все достижения',...SECS].map(sec=>`<button data-category="${sec}" aria-pressed="${sec===cat}">${sec}<span>${items(sec).length}　<pl-icon class="pi-ChevronRight" style="--size:12px" aria-hidden="true"></pl-icon></span></button>`).join('')}</aside></div>`;
   }else{
     const nexts=ACH.filter(a=>!S.unlocked.includes(a.id)&&!a.ext).sort((a,b)=>b.v(S)/b.goal-a.v(S)/a.goal).slice(0,3);
     const recent=S.unlocked.slice().reverse().slice(0,3).map(id=>ACH.find(a=>a.id===id)).filter(Boolean);
@@ -1452,7 +1453,7 @@ function toast(o){
   if(!o.preview)logNotif(o);
   const el=document.createElement('div');el.className='toast';el.setAttribute('role','status');
   const act=o.act?(o.act[1]==='gam'?`<button class="act" data-gam data-popbtn>${o.act[0]}</button>`:`<button class="act" data-go="${o.act[1]}">${o.act[0]}</button>`):'';
-  el.innerHTML=`${o.img?`<img class="ill ${o.cat?'cat':''}" src="${o.img}" alt="">`:''}<b>${esc(o.title)}</b><span>${esc(o.text)}</span>${act}<button class="x" aria-label="Закрыть">✕</button><i class="bar"></i>`;
+  el.innerHTML=`${o.img?`<img class="ill ${o.cat?'cat':''}" src="${o.img}" alt="">`:''}<b>${esc(o.title)}</b><span>${esc(o.text)}</span>${act}<button class="x" aria-label="Закрыть"><pl-icon class="pi-Close" style="--size:16px" aria-hidden="true"></pl-icon></button><i class="bar"></i>`;
   const box=$('#toasts');box.appendChild(el);const ts=box.querySelectorAll('.toast');if(ts.length>3)ts[0].remove();
   let timer;const kill=()=>{el.classList.add('out');setTimeout(()=>el.remove(),260)};
   const arm=()=>{clearTimeout(timer);timer=setTimeout(kill,6000)};
@@ -1470,7 +1471,7 @@ function showModal(e){
   else if(e.kind==='ach'&&e.a.id==='rep_exp'){img='lvl_expert';title='Эксперт отчётов!';pts='60 баллов';sub='Вы освоили все возможности отчёта. Фильтры, сортировка, свой вид, избранное, совместный доступ и справочник показателей — теперь вы работаете с отчётом как эксперт.';acts=[['Мои достижения','cab'],['Отлично','']]}
   else if(e.kind==='ach'){img=e.a.img;title='Достижение «'+e.a.name+'»';pts='+'+e.a.pts+' баллов';sub=e.a.desc;acts=[['Мои достижения','cab'],['Продолжить','']]}
   $('#modalroot').innerHTML=`<div class="ovl" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="modal">
-   <button class="mx" data-close aria-label="Закрыть">✕</button>
+   <button class="mx" data-close aria-label="Закрыть"><pl-icon class="pi-Close" style="--size:16px" aria-hidden="true"></pl-icon></button>
    <div class="hero"><img src="${IMG(img)}" alt="Финни празднует"></div>
    <div class="tt"><h2 id="mt">${esc(title)}</h2><span class="hbadge hb-def">${pts}</span></div><p>${esc(sub)}</p>
    <div class="acts"><button class="btn chip" data-go="${acts[0][1]}" data-close>${acts[0][0]}</button><button class="btn pri pill" ${acts[1][1]?`data-go="${acts[1][1]}"`:''} data-close>${acts[1][0]}</button></div></div></div>`;
@@ -1494,7 +1495,7 @@ let demoOpen=innerWidth>760;
 function vDemo(){
   if(UI.view==='pilots')return pilotDemo();
   $('#demoroot').innerHTML=demoOpen?`<div class="demo" role="region" aria-label="Демо-сценарии"><b>Демо</b>
-    <button data-demo="first">Первое согласование</button><button data-demo="ms">Веха 10</button><button data-demo="lvl">Почти «Практик»</button><button data-demo="done">Одна задача до конца</button><button data-demo="rep5">Отчёты 5 из 6</button><button data-demo="thr">Пауза тостов 30 с: ${UI.throttle?'вкл':'выкл'}</button><button data-demo="reset">Сброс</button><button class="x" data-demo="hide" aria-label="Скрыть">✕</button></div>`:
+    <button data-demo="first">Первое согласование</button><button data-demo="ms">Веха 10</button><button data-demo="lvl">Почти «Практик»</button><button data-demo="done">Одна задача до конца</button><button data-demo="rep5">Отчёты 5 из 6</button><button data-demo="thr">Пауза тостов 30 с: ${UI.throttle?'вкл':'выкл'}</button><button data-demo="reset">Сброс</button><button class="x" data-demo="hide" aria-label="Скрыть"><pl-icon class="pi-Close" style="--size:16px" aria-hidden="true"></pl-icon></button></div>`:
     `<button class="demofab" data-demo="show">Демо</button>`;
 }
 function demo(k){
@@ -1541,7 +1542,7 @@ document.addEventListener('click',e=>{
   if(id==='sharego'){const who=$('#sharewho').value;closePop();if(S.repGoals.includes('share'))toast({img:IMG('ach_team'),title:'Отчёт отправлен',text:who+' получит ссылку с вашими настройками'});repGoal('share',$('#sharebtn'));return}
   if(id==='gambtn')return gamPop(btn);
   if(id==='bell'){if($('#pop .npanel')){closePop();return}return bellPop(btn)}
-  if(id==='fltbtn')return pop(btn,`<h5>Подразделение</h5>${BANKS.map(b=>`<button class="popbtn" data-bank="${b}">${b}${UI.rep.filter===b?' ✓':''}</button>`).join('')}`,260);
+  if(id==='fltbtn')return pop(btn,`<h5>Подразделение</h5>${BANKS.map(b=>`<button class="popbtn" data-bank="${b}">${b}${UI.rep.filter===b?' <pl-icon class="pi-Done" style="--size:14px" aria-hidden="true"></pl-icon>':''}</button>`).join('')}`,260);
   if(id==='savebtn')return pop(btn,`<h5>Сохранить вид таблицы</h5><input type="text" id="viewname" value="${esc(UI.rep.view||'Прибыль 2026 по банкам')}"><p style="font-size:12px;color:var(--ink3);margin:8px 0">Сохранятся фильтры, сортировка и ширина колонок.</p><button class="btn pri sm" id="savego" style="width:100%">Сохранить</button>`,300);
   if(id==='sharebtn')return pop(btn,`<h5>Поделиться отчётом</h5><select id="sharewho"><option>Иванова Е.Н.</option><option>Смирнов Д.А.</option><option>Орлова Е.П.</option></select><p style="font-size:12px;color:var(--ink3);margin:8px 0">Коллега откроет отчёт с вашими фильтрами и видом.</p><button class="btn pri sm" id="sharego" style="width:100%">Поделиться</button>`,300);
   if(id==='glossbtn'){pop(btn,`<h5>Прибыль, руб.</h5><p style="font-size:13px;color:var(--ink2)">Операционная прибыль инициативы: эффекты минус прямые и аллоцированные затраты за календарный год. Источник — методика ФП-12, раздел 3.2.</p>`,320);repGoal('gloss',btn);return}

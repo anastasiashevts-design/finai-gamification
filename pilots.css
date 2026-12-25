@@ -113,10 +113,8 @@
 .registry .seg button{font-size:12px;border-radius:0;color:var(--text-secondary)}
 .registry .seg button[aria-pressed=true]{box-shadow:inset 0 -2px var(--ink);color:var(--ink)}
 .pilots .registry .toolbar{flex-flow:row nowrap;align-items:center;padding:4px 10px;margin:0;border-inline:1px solid var(--rule);gap:4px}
-.registry .toolbar:before{content:"";width:15px;height:15px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%238a959d' stroke-width='1.5'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='M12 12l6 6'/%3E%3C/svg%3E")}
 .registry #psearch{flex:1;height:24px;margin:0;border:none;padding:0 4px;font-size:12px}
 .registry .toolbar .btn{height:24px;min-height:24px;font-size:12px;border-radius:6px;padding:0 10px}
-.registry .toolbar .btn:before{content:'⤓';font-size:16px}
 .showPilots .registry .tblwrap{flex:1;min-height:0;max-height:none;border-radius:0;overflow:auto}
 .pilots .tblwrap,.questions{scrollbar-width:thin;scrollbar-color:#cfdee7 transparent}
 .pilots :is(td,th){border-bottom:1px solid var(--rule);padding:0 7px;height:32px;text-align:left}
@@ -244,10 +242,8 @@
  .pilots .registry{height:max(420px,calc(100dvh - 220px))}
 }
 .pnav #useful{display:inline-flex;gap:6px;align-items:center}
-.pnav #useful svg{height:16px;width:16px}
 .results aside:empty{display:none}
 .results .pf .pfile{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:16px}
-.pfile:before{content:'';width:14px;height:18px;border:1.5px solid;border-radius:3px;background:linear-gradient(45deg,transparent 49%,currentColor 50% 60%,white 61%) top right/6px 6px no-repeat}
 .results .pf:hover .pfile{color:var(--text-accent)}
 .pilotgrid .kpi th:first-child{min-width:265px}
 .kpi td:first-child{white-space:nowrap}
@@ -296,7 +292,6 @@
 .docRow button{border:none;background:none;vertical-align:middle;padding:0}
 .docRow button:hover{color:var(--surface-accent)}
 .docRow .b-def{margin-bottom:4px}
-.platform:after{content:'↗';color:var(--text-secondary);margin-left:10px;font-size:12px}
 .overview .fields>.card{padding:16px;box-shadow:0 3px 9px #17263612,0 1px 2px #1726360a}
 .projectInfo .fact{display:block;overflow-wrap:anywhere;min-width:0}
 .projectInfo .fact+.fact{margin-top:16px}
