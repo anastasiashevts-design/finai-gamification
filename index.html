@@ -583,7 +583,7 @@ div.tcard{cursor:default}div.tcard:hover{transform:none;box-shadow:none}
 .registry th{position:sticky;top:0;z-index:1}
 @media(max-width:1100px){.pilotgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:650px){.pilotgrid .fields{grid-template-columns:minmax(0,1fr)}.pilotgrid fieldset{min-inline-size:0}.pilotgrid legend{max-width:100%}.pilots .choices label{flex-basis:100%}.pilotpath{align-self:flex-end}.pilotpath .card{left:auto;right:0}.head:has(+ .content .pilots) h1{overflow-wrap:anywhere}}
-</style><link rel="stylesheet" href="pilots.css">
+</style><link rel="stylesheet" href="pilots.css?v=finai2">
 <style>
 /* SDDS FinAI. Compact navigation uses Text, page headings use Display. */
 .pcrumb h1:not(:only-child){font-family:var(--f);letter-spacing:-.02em}
@@ -1108,7 +1108,7 @@ function previewPilot(v){
  render();window.scrollTo(0,0);
  if(v==='win')pilotWin(1);
  if(v==='note')pilotNotice(1,true);
- if(['ready','error'].includes(v))$('.pfooter').scrollIntoView({block:'center'});
+ if(v==='ready'||v==='error')$(v==='ready'?'#checkdone':'.pfooter').scrollIntoView({block:'center'});
 }
 function pilotWin(count){
  const title=count===1?'Первый пилот завершён!':`Завершено пилотов: ${count}`;
@@ -1141,16 +1141,16 @@ function vPilots(){
  const stages=['Фактическое изменение КПЭ','Решение по пилоту'];
  const title=list?'Пилоты':card?esc(name(id)):check?'Создание пилота':'Подведение итогов';
 
- const path=`<details class="pilotpath"><summary>Путь пилота　·　${k} из 4　⌄</summary><div class="card"><b>Путь пилота</b>${['Подготовьте пилот','Укажите фактический КПЭ','Примите решение по пилоту','Отправьте итоги в реестр'].map((s,i)=>`<p>${i<k-1||k===4?'✓':i+1}　${s}</p>`).join('')}<div class="pbar"><i style="width:${25*k}%"></i></div></div></details>`;
- const field=(key,s,val='',type='text')=>`<label class="pf">${s}<input name="${key}" type="${type}" value="${esc(a[key]??val)}" placeholder="Введите значение"></label>`;
+ const path=`<details class="pilotpath"><summary>Путь пилота　·　${k} из 4</summary><div class="card"><b>Путь пилота　·　ближайшая цель</b>${['Подготовьте пилот','Укажите фактический КПЭ','Примите решение по пилоту','Отправьте итоги в реестр'].map((s,i)=>`<p>${i<k-1||k===4?'✓':i+1}　${s}</p>`).join('')}<div class="pbar"><i style="width:${25*k}%"></i></div></div></details>`;
+ const field=(key,s,val='',type='text')=>`<label class="pf">${s}<input name="${key}" ${key==='to'||key==='from'?'aria-label="'+(key==='from'?'Начало':'Окончание')+'"':''} type="${type}" value="${esc(a[key]??val)}" placeholder="Введите значение"></label>`;
  const area=(key,s,required=false)=>`<label class="pf">${s}<textarea name="${key}" maxlength="500" rows="3" ${required?'required':''} placeholder="Введите комментарий">${esc(a[key]||'')}</textarea><small>${(a[key]||'').length}/500</small></label>`;
  const choices=(key,opts,req=true)=>`<div class="choices">${opts.map((s,j)=>`<label><input type="radio" name="${key}" ${req?'required':''} value="${s}" ${a[key]===s?'checked':''}>${s}</label>`).join('')}</div>`;
  const pair=(s,v)=>`<div><small>${s}</small>${v}</div>`;
  const offers=['Оффер по кэшбэку за оплату картой','Оффер 3','Оффер 3','Оффер 4'];
  const tab=UI.offer||0;
  const tabs=`<div class="seg">${offers.map((s,j)=>`<button type="button" aria-pressed="${j===tab}" data-p="offer${j}">${s}</button>`).join('')}</div>`;
- const table=(cols,rows)=>`<div class="tblwrap"><table><thead><tr>${cols.map(s=>`<th>${s}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
- const file=(key,s,example)=>`<label class="pf">${s}<span class="pfile">↥　${esc(a[key]||example)}</span><input class="pfileinput" type="file" name="${key}" accept=".xlsx,.xls,.pdf"></label>`;
+ const table=(cols,rows)=>`<div class="tblwrap"><table><thead><tr>${cols.map(s=>`<th>${s}</th>`).join('')}</tr></thead><tbody>${rows.join('')}${metric?('<tr aria-hidden="true">'+'<td></td>'.repeat(cols.length)+'</tr>').repeat(5):''}</tbody></table></div>`;
+ const file=(key,s,example)=>`<label class="pf">${s}<span class="pfile">${esc(a[key]||example)}</span><input class="pfileinput" type="file" name="${key}" accept=".xlsx,.xls,.pdf"></label>`;
  let body='',left='',right='',actions='',top='';
  if(list){
  const ids=[...Object.keys(db).filter(x=>+x>28).reverse(),...Array.from({length:24},(_,j)=>j+1)];
@@ -1160,30 +1160,31 @@ function vPilots(){
  top=btn('create','Создать пилот','pri');
  body=`<div class="card registry"><div class="seg">${['Все пилоты','Мои пилоты'].map((s,j)=>`<button data-p="filter${j}" aria-pressed="${!!UI.allPilots===!j}">${s}</button>`).join('')}</div><div class="toolbar"><input type="search" id="psearch" placeholder="Поиск" aria-label="Поиск">${btn('export','Выгрузить')}</div>${table(cols,visibleIds.map((i,j)=>{
  const st=phase(i),end=st==='Завершён';
- return `<tr><td>${j+1}</td><td>${btn('open'+i,esc(name(i)),'ghost')}</td><td>Пилот</td><td>${i%5?'Финансы':'Риски'}</td><td><span class="badge sm ${end?'b-pos':st==='Запущен'?'b-acc':'b-def'}">${st}</span></td><td>${end?'Завершён':'В реестре'}</td><td>01.01.2026</td><td>31.12.2026</td><td>${i>24&&i<=28?'Иванов В. И.':'Котова М. А.'}</td><td>Котова М. А. + 6</td><td>Пилот</td><td>Название территории + 7</td><td>Сегмент</td><td>Модель обслуживания</td><td>31.12.2026</td><td>Гипотеза пилота</td><td>56 567 000</td></tr>`
- }))}<p id="pcount">Всего пилотов · ${visibleIds.length}</p></div>`;
+ return `<tr><td>${j+1}</td><td>${btn('open'+i,esc(name(i)),'ghost')}</td><td>Пилот</td><td>${i%5?'Финансы':'Риски'}</td><td><span class="badge sm ${end?'b-pos':st==='Запущен'?'b-acc':'b-def'}">${st}</span></td><td><span class="badge sm ${end?'b-def':'b-acc'}">${end?'Завершён':'В реестре'}</span></td><td>01.01.2026</td><td>31.12.2026</td><td>${i>24&&i<=28?'Иванов В. И.':'Котова М. А.'}</td><td>Котова М. А. + 6</td><td>Пилот</td><td>Название территории + 7</td><td>Сегмент</td><td>Модель обслуживания</td><td>31.12.2026</td><td>Гипотеза пилота</td><td>56 567 000</td></tr>`
+ }))}<div class="pages"><nav aria-label="Страницы пилотов"></nav><span id="pcount"></span><label>Показывать по <select aria-label="Пилотов на странице"><option>10</option><option>20</option><option selected>50</option></select></label></div></div>`;
  }else if(card){
- left=`<h3>Этапы пилота</h3><details open><summary>Создание пилота</summary>${steps.map((s,j)=>j===4&&!done?btn('check',s,'pstep'):`<p>${s}</p>`).join('')}</details><p>Файлы пилота</p>${!done?btn('metric','Подведение итогов','pstep'):''}<hr><details open><summary>Версии и SberDocs</summary><p>Версия 3　+2</p>Номер SberDocs · DEMO-26</details><details open><summary>Платформы тестирования</summary>АС Сегментатор<br>Платформа ExpLab<br>АБ-Платформа</details>`;
- right=`<h3>Жизненный цикл пилота</h3>${['Черновик','Отправлен в реестр','Отправлен в SberDocs','Подведение итогов','Завершён'].map((s,j)=>`<p class="${j===(done?4:p.phase?3:0)?'current':''}">○　${s}</p>`).join('')}`;
+ left=`<h3>Этапы пилота</h3><details open><summary>Создание пилота</summary>${steps.map((s,j)=>j===4&&!done?btn('check',s,'pstep'):`<p>${s}</p>`).join('')}</details><p>Файлы пилота</p>${!done?btn('metric','Подведение итогов','pstep'):''}<div class="resources"><details open><summary>Версии и SberDocs</summary><p>Версии　<span class="badge sm b-acc">Версия 3</span> +2</p>Номер SberDocs · DEMO-26</details><details open><summary>Платформы тестирования</summary>АС Сегментатор<br>Платформа ExpLab<br>АБ-Платформа</details></div>`;
+ right=`<h3>Жизненный цикл пилота</h3>${['Черновик','Отправлен в реестр','Отправлен в SberDocs','Подведение итогов','Завершён'].map((s,j)=>`<p class="${j===(done?4:p.phase?3:0)?'current':''}">${s}</p>`).join('')}`;
  body=`<div class="fields"><div class="card sheet">${pair('Период','23.07.2025 — 28.07.2025')}${pair('Метод оценки эффективности','Мэтчинг клиентов (подбор контрольной группы по заданным параметрам)')}${pair('Объект рандомизации','КМ ЮЛ')}</div><div class="card sheet">${pair('Автор документа','Котова М. А.')}${pair('Блок инициатора','Розничный бизнес')}${pair('Руководитель пилота','Котова М. А.')}</div><div class="full card sheet">${pair('Что тестируется','Бонусы, призы и другие вознаграждения клиента (без ПЛ Спасибо), запуск нового продукта, изменение механики продаж существующего продукта, изменение неценовых и ценовых условий существующего продукта')}</div><div class="full card sheet fields">${pair('Коммуникация через SberCampaining','Да')}${pair('Как формируется список ЦГ/КГ?','Список ЦГ/КГ формируется до запуска инициативы')}</div>${p.sent?`<div class="full card sheet"><h3>Подведение итогов</h3>${pair('Гипотеза',esc(a.result))}${pair('Решение по пилоту',esc(offers.map((s,i)=>a['decision'+i]).filter(Boolean).join(', ')))}</div>`:''}</div>`;
  }else{
- left=(check?steps:stages).map((s,j)=>`<p class="${j===(check?4:metric?0:1)?'current':''}">${j+1}　${s}</p>`).join('');
+ left=(check?steps:stages).map((s,j)=>`<p class="${j===(check?4:metric?0:1)?'current':''}"><span>${j+1}</span>${s}</p>`).join('');
  if(check){
- right='<b>Процесс создания пилота</b><div class="pbar"><i style="width:80%"></i></div>80%<p>При необходимости вы можете изменить ответы, но прогресс будет сброшен.</p>';
- body=`<h2>Чек-лист</h2><p class="pilotinfo">Перед заполнением чек-листа ознакомьтесь с критериями Fast track. Затем заполните чек-лист в соответствии с критериями.</p>${Array.from({length:13},(_,j)=>{
+ left+='<div class="psupport"><span>КМ</span><div>Поддержка<br><b>Котова Мария</b><br>support@example.com</div></div>';
+ right='<div class="progresscard"><b>Процесс создания пилота</b><div><div class="pbar"><i style="width:80%"></i></div>80%</div></div><p>При необходимости вы можете изменить ответы, но прогресс будет сброшен.</p>';
+ body=`<h2><button type="button" class="checkback" data-p="cancel" aria-label="Вернуться">‹</button>Чек-лист</h2><div class="questions"><p class="pilotinfo">Перед заполнением чек-листа ознакомьтесь с критериями Fast track. Затем заполните чек-лист в соответствии с критериями.</p>${Array.from({length:13},(_,j)=>{
  const multi=[1,6,12].includes(j);
  return `<fieldset><legend>${j+1}. Расходы в рамках пилотного проекта учтены в бюджете Банка? <span class="badge sm b-def">Название блока</span></legend><div class="choices">${(multi?['Да','Нет','Ни один из вариантов']:['Да','Нет']).map((s,t)=>`<label><input type="${multi?'checkbox':'radio'}" name="q${j}" value="${s}" ${(a['q'+j]??(j===0?['Нет']:j===1?['Да','Нет']:[])).includes(s)?'checked':''}>${s}${t?'':'<small class="badge sm b-acc">Fast track</small>'}</label>`).join('')}</div></fieldset>`
- }).join('')}<div id="checkdone" hidden><img src="img/pilot-check.webp" alt="Финни с чек-листом"><b>Чек-лист пройден!</b><p>Вы ответили на все 13 вопросов.<br>Чтобы продолжить, нажмите «Далее».</p></div>`;
+ }).join('')}<div id="checkdone" hidden><img src="img/pilot-check.webp" alt="Финни с чек-листом"><b>Чек-лист пройден!</b><p>Вы ответили на все 13 вопросов.<br>Чтобы продолжить, нажмите «Далее».</p></div></div>`;
  }else if(metric){
  right='<b>Фактическое изменение КПЭ и метрик мониторинга</b><p>Гипотеза</p>';
  const grid=(isK)=>table(['Название критерия успешности',...(isK?['Целевое значение при запуске, %','Целевое изменение']:[]),'Фактическое значение целевой метрики','Оценка стат. значимости аплифта','Комментарий к расчёту'],[30,20,26].map((v,i)=>{
  const m=(isK?'k':'m')+tab+i;
  return `<tr><td>Название критерия</td>${isK?`<td>${v}</td><td>${[145,453,235][i]}</td>`:''}<td><input aria-label="Фактическое значение" name="${m}" value="${esc(a[m]??'1 787 000,00')}"></td><td><select aria-label="Значимость" name="${m}s">${['Выберите','Да','Нет'].map((s,j)=>`<option ${(a[m+'s']??['Выберите','Да','Нет'][i])===s?'selected':''}>${s}</option>`).join('')}</select></td><td><input aria-label="Комментарий к расчёту" name="${m}c" value="${esc(a[m+'c']??'Длинный комментарий')}"></td></tr>`
  }));
- body=`<h2>Фактическое изменение КПЭ</h2><div class="fields">${field('from','Фактические даты пилота или акции','2026-01-01','date')}${field('to','Окончание','2026-12-31','date')}</div><h3>Фактическое изменение КПЭ и метрик мониторинга</h3>${tabs}<h4>КПЭ</h4>${grid(true)}<h4>Метрики</h4>${grid(false)}<h3>Гипотеза</h3><div class="pilotinfo">Гипотеза при запуске<p>Персональный план первой недели сократит срок адаптации сотрудников.</p></div><p>Выберите результат тестирования гипотезы *</p>${choices('result',['Подтверждена','Опровергнута','Не удалось оценить'])}<div id="reason"></div>${area('comment','Комментарий *',true)}`;
+ body=`<h2>Фактическое изменение КПЭ</h2><div class="period">Фактические даты пилота или акции<div>${field('from','','2026-01-01','date')}→${field('to','','2026-12-31','date')}</div></div><h3>Фактическое изменение КПЭ и метрик мониторинга</h3>${tabs}<details class="kpi" open><summary>КПЭ</summary>${grid(true)}</details><details class="kpi" open><summary>Метрики</summary>${grid(false)}</details><h3>Гипотеза</h3><div class="pilotinfo">Гипотеза при запуске<p>Персональный план первой недели сократит срок адаптации сотрудников.</p></div><p>Выберите результат тестирования гипотезы *</p>${choices('result',['Подтверждена','Опровергнута','Не удалось оценить'])}<div id="reason"></div>${area('comment','Комментарий *',true)}`;
  }else{
- right='<b>Финансовый эффект</b><p>Решение по пилоту</p><p>Пост-мониторинг</p><p>Служебная записка</p>';
- body=`<h2>Решение по пилоту</h2><h3>Финансовый эффект</h3><div class="fields">${['Плановый бюджет, руб.','Фактический потраченный бюджет, руб.','Плановый дополнительный расход на пилот или акцию','Фактический дополнительный расход на пилот или акцию','Ожидаемый финансовый эффект при запуске, руб.','Фактический финансовый эффект, руб.','Расходы на 1 клиента в пилоте, руб.'].map((s,i)=>field('budget'+i,s,i<2?'1 345 678,00':'')).join('')}</div>${area('calc','Комментарий: как рассчитан фактический финансовый эффект')}${file('doc','Добавьте документ с расчётом фактического финансового эффекта','Документ.xlsx')}<h3>Решение по пилоту</h3>${tabs}<p>Выберите решение *</p>${choices('decision'+tab,['Рекомендуется к тиражу','Отказ от тиража','Продление'])}${area('next'+tab,'Что в следующий раз делаем по-другому')}<h3>Пост-мониторинг</h3>${field('post','Фактическая дата пост-мониторинга','2026-12-31','date')}<h3>Служебная записка</h3>${file('memo','Скачайте, заполните и загрузите сгенерированный документ','Служебная записка.xlsx')}`;
+ right='';
+ body=`<h2>Решение по пилоту</h2><h3>Финансовый эффект</h3><div class="fields">${['Плановый бюджет, руб.','Фактический потраченный бюджет, руб.','Плановый дополнительный расход на пилот или акцию','Фактический дополнительный расход на пилот или акцию','Ожидаемый финансовый эффект при запуске, руб.','Фактический финансовый эффект, руб.','Расходы на 1 клиента в пилоте, руб.'].map((s,i)=>field('budget'+i,s,[0,1,4,5].includes(i)?'1 345 678,00':'')).join('')}</div>${area('calc','Комментарий: как рассчитан фактический финансовый эффект')}${file('doc','Добавьте документ с расчётом фактического финансового эффекта','Документ.xlsx')}<h3>Решение по пилоту</h3>${tabs}<p>Выберите решение *</p>${choices('decision'+tab,['Рекомендуется к тиражу','Отказ от тиража','Продление'])}${area('next'+tab,'Что в следующий раз делаем по-другому')}<h3>Пост-мониторинг</h3>${field('post','Фактическая дата пост-мониторинга','2026-12-31','date')}<h3>Служебная записка</h3>${file('memo','Скачайте, заполните и загрузите сгенерированный документ','Служебная записка.xlsx')}`;
  }
  }
  const empty=list&&['first','rest'].includes(UI.pilotScene);
@@ -1199,8 +1200,8 @@ function vPilots(){
   const submit=check||metric?'Далее':UI.pilotScene==='error'?'Повторить отправку':'Отправить решение в реестр';
   actions=`${warning}<div class="pfooter">${secondary}<button class="btn pri" id="pSend" type="submit">${submit}</button></div>`;
  }
- $('#head').innerHTML=`<div class="pnav"><div class="pcrumb">${crumb}</div><span id="pstage" class="pstage ${k===4?'ok':''}">${stage}</span>${path}<div class="pactions"><button id="useful" class="plink">ⓘ　Полезно знать</button>${tools}</div></div>`;
- $('#view').innerHTML=`<div class="pilots">${list?body:`<div class="pilotgrid"><aside class="card sheet">${left}</aside><form id="pilotform" class="${card?'':'card sheet'}">${body}${actions}</form><aside class="sheet">${right}</aside></div>`}</div>`;
+ $('#head').innerHTML=`<div class="pnav"><div class="pcrumb">${crumb}</div><span id="pstage" class="pstage ${k===4?'ok':''}">${stage}</span>${path}<div class="pactions"><button id="useful" class="plink">${ICO.bulb} Полезно знать</button>${tools}</div></div>`;
+ $('#view').innerHTML=`<div class="pilots">${list?body:`<div class="pilotgrid ${check?"creation":card?"overview":"results"}"><aside class="card sheet">${left}</aside><form id="pilotform" class="${card?'':'card sheet'}">${body}${actions}</form><aside class="sheet">${right}</aside></div>`}</div>`;
  const go=s=>{if(s==='list'){UI.previewProject=null;UI.pilotScene=null;UI.afterPilot=!!p.sent}if(s!=='decision'&&UI.pilotScene==='error')UI.pilotScene=null;UI.pilotPage=s;save();render();window.scrollTo(0,0)};
 
  const form=$('#pilotform');
@@ -1236,7 +1237,25 @@ function vPilots(){
  go(key);
  });
  if(empty)return;
- if(list){$('#psearch').oninput=e=>{let count=0;document.querySelectorAll('.registry tbody tr').forEach(row=>{row.hidden=!row.textContent.toLowerCase().includes(e.target.value.toLowerCase());if(!row.hidden)count++});$('#pcount').textContent='Всего пилотов · '+count};return}
+ if(list){
+   const rows=[...document.querySelectorAll('.registry tbody tr')], size=$('.pages select'),search=$('#psearch');
+   function showPage(page=0){
+     const matches=rows.filter(row=>row.textContent.toLowerCase().includes(search.value.trim().toLowerCase()));
+     const start=page*size.value, visible=new Set(matches.slice(start,start+Number(size.value)));
+     rows.forEach(row=>row.hidden=!visible.has(row));
+     $('#pcount').textContent='Всего пилотов · '+matches.length;
+     $('.pages nav').replaceChildren(...Array.from({length:Math.ceil(matches.length/size.value)},(_,i)=>{
+       const button=document.createElement('button');
+       button.textContent=i+1;
+       if(i===page)button.setAttribute('aria-current','page');
+       button.onclick=()=>showPage(i);
+       return button;
+     }));
+     $('.registry .tblwrap').scrollTop=0;
+   }
+   search.oninput=size.onchange=()=>showPage();
+   showPage();return
+ }
  function reason(){if(!metric)return;
  const q=a.result==='Опровергнута'?'Почему гипотеза опровергнута':a.result==='Не удалось оценить'?'Почему не удалось оценить гипотезу':'';
  $('#reason').innerHTML=q?`<label class="pf">${q} *<select name="reason" required><option>Другое</option></select></label>`:''}
