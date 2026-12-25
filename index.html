@@ -534,7 +534,10 @@ div.tcard{cursor:default}div.tcard:hover{transform:none;box-shadow:none}
 <style>.pilots .toolbar{display:flex;flex-wrap:wrap;gap:12px}
 .pilotpath{position:relative;margin-left:auto;color:#056fb9}
 .pilotpath summary{cursor:pointer;list-style:none;background:#dff2ff;border-radius:24px;padding:10px 18px;font-weight:600;font-size:14px}
-.pilotpath .card{position:absolute;z-index:8;right:0;top:46px;width:min(350px,83vw);padding:20px;box-shadow:0 8px 30px #12223222;border:1px solid #89ccff}
+.pilotpath .card{position:absolute;z-index:8;right:0;top:46px;width:min(400px,83vw);padding:16px;box-shadow:0 0 20px #00baff55;display:grid;gap:14px;color:var(--ink)}
+.pilotpath .goalhead{color:#283438;display:flex;align-items:center;justify-content:space-between}
+.pilotpath .goalhint{color:var(--ink3)}
+.pilotpath .goalrow{min-height:40px}
 .pilots p{margin:16px 0;line-height:1.5;overflow-wrap:anywhere}
 .pilotgrid{display:grid;grid-template-columns:1fr 2.6fr 1.1fr;gap:20px;align-items:start}
 .pilotgrid .sheet{min-width:0;padding:24px}
@@ -1178,7 +1181,13 @@ function vPilots(editing=false){
  const stages=['Фактическое изменение КПЭ','Решение по пилоту'];
  const title=list?'Пилоты':card?esc(name(id)):check?'Создание пилота':'Подведение итогов';
 
- const path=`<details class="pilotpath"><summary class="gam">${progressRing(k/4)}<span>Путь пилота · ${k} из 4</span></summary><div class="card"><b>Путь пилота　·　ближайшая цель</b>${['Подготовьте пилот','Укажите фактический КПЭ','Примите решение по пилоту','Отправьте итоги в реестр'].map((s,i)=>`<p>${i<k-1||k===4?'<pl-icon class="pi-Done" style="--size:14px" aria-hidden="true"></pl-icon>':i+1}　${s}</p>`).join('')}<div class="pbar"><i style="width:${25*k}%"></i></div></div></details>`;
+ const goals=['Подготовьте пилот','Укажите фактический КПЭ','Примите решение по пилоту','Отправьте итоги в реестр'];
+ const next=['подготовить пилот','указать фактический КПЭ','принять решение по пилоту','отправить итоги в реестр'];
+ const path=`<details class="pilotpath"><summary class="gam">${progressRing(k/4)}<span>Путь пилота · ${k} из 4</span></summary>
+ <div class="card"><div class="goalhead"><strong>Путь пилота</strong>${daisUI.accent.replace('TEXT',k+' из 4')}</div>
+ <div class="goalhint">${k===4?'Все четыре этапа пройдены.':'Ближайшая цель — '+next[k]+'.'}</div>
+ ${daisUI['pilotProgress'+k]}
+ ${goals.map((label,i)=>`<div class="goalrow" inert>${daisUI['goal'+(i<k)].replaceAll('FIELD','pilotGoal'+i).replaceAll('LABEL',label)}</div>`).join('')}</div></details>`;
  const field=(key,s,val='',type='text')=>`<label class="pf">${s}<input name="${key}" ${key==='to'||key==='from'?'aria-label="'+(key==='from'?'Начало':'Окончание')+'"':''} type="${type}" value="${esc(a[key]??val)}" placeholder="Введите значение"></label>`;
  const area=(key,s,required=false)=>`<label class="pf">${s.replace(/ \*$/,'<span class="requiredMark">*</span>')}<textarea name="${key}" maxlength="500" rows="3" ${required?'required':''} placeholder="Введите комментарий">${esc(a[key]||'')}</textarea><small>${(a[key]||'').length}/500</small></label>`;
  const choices=(key,opts,req=true)=>`<div class="choices">${opts.map((s,j)=>`<label><input type="radio" name="${key}" ${req?'required':''} value="${s}" ${a[key]===s?'checked':''}>${s}</label>`).join('')}</div>`;

@@ -28,6 +28,12 @@ for(let selected=0;selected<4;selected++){
   h(SegmentGroup,{selectionMode:'single',hasBackground:true,size:'s'},[0,1,2,3].map(i=>
    h(SegmentItem,{key:i,value:String(i),label:'OFFER'+i,size:'s',view:'secondary','data-p':'offer'+i})))))
 }
+for(let step=0;step<=4;step++){
+ templates['pilotProgress'+step]=render(h(component('Progress').Progress,{value:step*25,valuePlacement:'none',hasValue:false}))
+}
+for(const checked of [true,false]){
+ templates['goal'+checked]=render(h(component('Checkbox').Checkbox,{size:'s',view:'accent',id:'FIELD',label:'LABEL',checked,readOnly:true,tabIndex:-1})).replaceAll(':R0:','FIELD')
+}
 const css=sheet.getStyleTags().replace(/<[^>]+>/g,'').replace(/data-styled[^\n]*\n/g,'').replaceAll('/*!sc*/','')
 const tokens=fs.readFileSync(path.join(root,'node_modules/@sddsjs/sdds_finai/css/sdds_finai_default__light.css'),'utf8')
 const used=new Set([...css.matchAll(/var\((--[\w-]+)/g)].map(m=>m[1]))
