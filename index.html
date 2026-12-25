@@ -583,7 +583,7 @@ div.tcard{cursor:default}div.tcard:hover{transform:none;box-shadow:none}
 .registry th{position:sticky;top:0;z-index:1}
 @media(max-width:1100px){.pilotgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:650px){.pilotgrid .fields{grid-template-columns:minmax(0,1fr)}.pilotgrid fieldset{min-inline-size:0}.pilotgrid legend{max-width:100%}.pilots .choices label{flex-basis:100%}.pilotpath{align-self:flex-end}.pilotpath .card{left:auto;right:0}.head:has(+ .content .pilots) h1{overflow-wrap:anywhere}}
-</style><link rel="stylesheet" href="pilots.css?v=plasma1">
+</style><link rel="stylesheet" href="pilots.css?v=crumbs">
 <style>
 /* SDDS FinAI. Compact navigation uses Text, page headings use Display. */
 .pcrumb h1:not(:only-child){font-family:var(--f);letter-spacing:-.02em}
@@ -594,6 +594,9 @@ div.tcard{cursor:default}div.tcard:hover{transform:none;box-shadow:none}
 </style>
 <link rel="stylesheet" href="fonts/tokens.css">
 <link rel="stylesheet" href="icons/plasma.css">
+<style>
+.hrow .crumb16 h1.cur{font:inherit;font-weight:500;letter-spacing:inherit;text-wrap:nowrap}
+</style>
 </head>
 <body>
 
@@ -890,6 +893,16 @@ Object.assign(ICO,{
  caret:'<pl-icon class="pi-ChevronDown" style="--size:12px" aria-hidden="true"></pl-icon>'});
 
 /* ---- ШАПКА ---- */
+function progressRing(gp){
+ return `<svg width="24" height="24" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="10" fill="none" stroke="var(--line)" stroke-width="3"/><circle class="v" cx="13" cy="13" r="10" fill="none" stroke="${gp===1?'var(--ok)':'var(--accent)'}" stroke-width="3" stroke-linecap="round" transform="rotate(-90 13 13)" stroke-dasharray="62.83" stroke-dashoffset="${62.83*(1-gp)}"/></svg>`;
+}
+function breadcrumb(parents,current){
+ const items=parents.map(([text,action])=>action
+   ? `<button type="button" data-p="${action}" title="${esc(text)}">${esc(text)}</button>`
+   : `<span>${esc(text)}</span>`);
+ items.push(`<h1 class="cur" title="${esc(current)}" aria-current="page">${esc(current)}</h1>`);
+ return `<nav class="crumb16" aria-label="Хлебные крошки">${items.join('<span class="sep" aria-hidden="true">/</span>')}</nav>`;
+}
 function headHTML(){
   const li=lvlOf(S.points),L=LEVELS[li];
   const info=`<button class="info" id="infobtn" aria-label="О разделе">${ICO.info}</button>`;
@@ -902,9 +915,9 @@ function headHTML(){
   if(UI.view==='ini'){const t=findTask(UI.ini);const I=iniOf(t);const st=t.res?RES[t.res]:['acc','На согласовании'];
     return `<div class="hrow"><div class="crumb16"><button data-go="tasks">Инициативы</button><span class="sep"><pl-icon class="pi-ChevronRight" style="--size:12px" aria-hidden="true"></pl-icon></span><span class="cur">${esc(I.name)}</span></div>${info}<span class="hbadge hb-${st[0]==='done'?'pos':st[0]==='ret'?'wa2':st[0]==='rej'?'neg':'acc'}" id="inistat">${st[1]}</span><span class="hbadge hb-def">ID ${I.code}</span><span class="hbadge hb-acc">Ключевая инициатива</span>${useful.replace('margin-left:auto','')}</div>`}
   if(UI.view==='rep'){const n=S.repGoals.length,gp=n/GOALS.length;
-    return `<div class="hrow"><div class="crumb16"><span>Инициативы</span><span class="sep">/</span><span>Отчёты</span><span class="sep">/</span><span class="cur">Численность по инициативам</span></div>${info}
+    return `<div class="hrow">${breadcrumb([['Инициативы'],['Отчёты']],'Численность по инициативам')}${info}
     <span class="hbadge hb-pos">${ICO.check}Согласовано</span>
-    <button class="gam ${n===GOALS.length?'full':''}" id="gambtn" data-popbtn title="Путь аналитика: освоено возможностей отчёта" aria-label="Путь аналитика: ${n} из ${GOALS.length}"><svg width="24" height="24" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="10" fill="none" stroke="var(--line)" stroke-width="3"/><circle class="v" cx="13" cy="13" r="10" fill="none" stroke="${n===GOALS.length?'var(--ok)':'var(--accent)'}" stroke-width="3" stroke-linecap="round" transform="rotate(-90 13 13)" stroke-dasharray="62.83" stroke-dashoffset="${62.83*(1-gp)}"/></svg><span>Путь аналитика · ${n} из ${GOALS.length}</span></button>
+    <button class="gam ${n===GOALS.length?'full':''}" id="gambtn" data-popbtn title="Путь аналитика: освоено возможностей отчёта" aria-label="Путь аналитика: ${n} из ${GOALS.length}">${progressRing(gp)}<span>Путь аналитика · ${n} из ${GOALS.length}</span></button>
     <button class="hbadge hb-def" id="ptsb" data-go="cab" style="margin-left:auto">${fmt(S.points)} баллов</button></div>`}
   const c=UI.view==='pilots'?['Пилоты']:UI.view==='req'?['Заявки']:['Профиль','Достижения'];
   const title=UI.view==='pilots'?'Пилоты':UI.view==='req'?'Заявки':'Кабинет достижений';
@@ -1144,7 +1157,7 @@ function vPilots(editing=false){
  const stages=['Фактическое изменение КПЭ','Решение по пилоту'];
  const title=list?'Пилоты':card?esc(name(id)):check?'Создание пилота':'Подведение итогов';
 
- const path=`<details class="pilotpath"><summary>Путь пилота　·　${k} из 4</summary><div class="card"><b>Путь пилота　·　ближайшая цель</b>${['Подготовьте пилот','Укажите фактический КПЭ','Примите решение по пилоту','Отправьте итоги в реестр'].map((s,i)=>`<p>${i<k-1||k===4?'<pl-icon class="pi-Done" style="--size:14px" aria-hidden="true"></pl-icon>':i+1}　${s}</p>`).join('')}<div class="pbar"><i style="width:${25*k}%"></i></div></div></details>`;
+ const path=`<details class="pilotpath"><summary class="gam">${progressRing(k/4)}<span>Путь пилота · ${k} из 4</span></summary><div class="card"><b>Путь пилота　·　ближайшая цель</b>${['Подготовьте пилот','Укажите фактический КПЭ','Примите решение по пилоту','Отправьте итоги в реестр'].map((s,i)=>`<p>${i<k-1||k===4?'<pl-icon class="pi-Done" style="--size:14px" aria-hidden="true"></pl-icon>':i+1}　${s}</p>`).join('')}<div class="pbar"><i style="width:${25*k}%"></i></div></div></details>`;
  const field=(key,s,val='',type='text')=>`<label class="pf">${s}<input name="${key}" ${key==='to'||key==='from'?'aria-label="'+(key==='from'?'Начало':'Окончание')+'"':''} type="${type}" value="${esc(a[key]??val)}" placeholder="Введите значение"></label>`;
  const area=(key,s,required=false)=>`<label class="pf">${s}<textarea name="${key}" maxlength="500" rows="3" ${required?'required':''} placeholder="Введите комментарий">${esc(a[key]||'')}</textarea><small>${(a[key]||'').length}/500</small></label>`;
  const choices=(key,opts,req=true)=>`<div class="choices">${opts.map((s,j)=>`<label><input type="radio" name="${key}" ${req?'required':''} value="${s}" ${a[key]===s?'checked':''}>${s}</label>`).join('')}</div>`;
@@ -1213,7 +1226,9 @@ function vPilots(editing=false){
  const empty=list&&['first','rest'].includes(UI.pilotScene);
  if(empty)body=pilotEmpty(UI.pilotScene==='rest');
  const stage=list?(UI.afterPilot||UI.pilotScene==='note'?'В реестре':UI.allPilots?'Все пилоты':'Мои пилоты'):card?(done?'Завершён':p.phase||'Черновик ЦА'):check?'Чек-лист':metric?'Изменение КПЭ':done?'В реестре':'Решение по пилоту';
- const crumb=list?'<h1>Пилоты</h1>':`<button data-p="list" class="plink">Пилоты</button><span><pl-icon class="pi-ChevronRight" style="--size:12px" aria-hidden="true"></pl-icon></span><h1 title="${title}">${check?title:card?title:esc(name(id).split(' — ')[0])+'　<pl-icon class="pi-ChevronRight" style="--size:12px" aria-hidden="true"></pl-icon>　Подведение итогов'}</h1>`;
+ const parents=[['Пилоты','list']];
+ if(metric||page==='decision')parents.push([name(id).split(' — ')[0],'card']);
+ const crumb=list?'<h1>Пилоты</h1>':breadcrumb(parents,card?name(id):title);
  const tools=list?top:card?(done?'':editing?btn('discard','Отменить')+btn('apply','Сохранить','pri'):btn('remove','Удалить')+btn('edit','Редактировать','pri')):
   done?btn('list','К реестру')+'<span class="btn psent" role="status"><pl-icon class="pi-Done" style="--size:14px" aria-hidden="true"></pl-icon>　Отправлено</span>':
   (check||metric?btn('cancel','Отменить'):'')+btn('save','Сохранить');
@@ -1223,7 +1238,7 @@ function vPilots(editing=false){
   const submit=check||metric?'Далее':UI.pilotScene==='error'?'Повторить отправку':'Отправить решение в реестр';
   actions=`${warning}<div class="pfooter">${secondary}<button class="btn pri" id="pSend" type="submit">${submit}</button></div>`;
  }
- $('#head').innerHTML=`<div class="pnav"><div class="pcrumb">${crumb}</div><span id="pstage" class="pstage ${k===4?'ok':''}">${stage}</span>${path}<div class="pactions"><button id="useful" class="plink">${ICO.bulb} Полезно знать</button>${tools}</div></div>`;
+ $('#head').innerHTML=`<div class="pnav hrow"><div class="pcrumb">${crumb}</div><span id="pstage" class="hbadge hb-def pstage ${k===4?'ok':''}">${stage}</span>${path}<div class="pactions"><button id="useful" class="plink">${ICO.bulb} Полезно знать</button>${tools}</div></div>`;
  $('#view').innerHTML=`<div class="pilots">${list?body:`<div class="pilotgrid ${check?"creation":card?"overview":"results"}"><aside class="card sheet">${left}</aside><form id="pilotform" class="${card?'':'card sheet'}">${body}${actions}</form><aside class="sheet">${right}</aside></div>`}</div>`;
  const go=s=>{if(s==='list'){UI.previewProject=null;UI.pilotScene=null;UI.afterPilot=!!p.sent}if(s!=='decision'&&UI.pilotScene==='error')UI.pilotScene=null;UI.pilotPage=s;save();render();window.scrollTo(0,0)};
 

@@ -11,13 +11,10 @@
   --text-secondary: #485056B0;
   --accent:var(--surface-accent);--ink:var(--text-primary);--bg:var(--background-primary);background:var(--bg)
 }
-.showPilots .head{padding:10px 8px 0 8px}
+.showPilots .head{padding:14px 8px 0 8px}
 .showPilots .content{padding:17px 8px 24px 8px}
-.pnav,.pcrumb,.pactions,.pfooter{display:flex;align-items:center;gap:10px}
-.pnav{border-bottom:1px solid #dbe4eb;padding:0 0 12px;min-height:45px;flex-wrap:wrap}
-.pcrumb{min-width:0;max-width:48%;color:#617282}
-.pcrumb h1{font-size:16px;line-height:24px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:inherit}
-.pcrumb h1:only-child{font-size:18px;color:#283438;font-weight:650}
+.pactions,.pfooter{display:flex;align-items:center;gap:10px}
+.pnav{padding:0;min-height:40px;flex-wrap:wrap}
 .pactions{margin-left:auto}
 .plink{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
 .plink:hover{text-decoration:underline}
@@ -25,8 +22,6 @@
 .pnav .btn,.pilots .btn:not(.ghost),.pilotwin .btn{border-radius:24px}
 .pnav .btn{height:32px;font-size:12px;padding:0 20px}
 .pnav .pilotpath{margin:0;z-index:6}
-.pnav .pilotpath summary,.pstage{display:inline-flex;align-items:center;justify-content:center;background:#e6ebef;color:#485865;border-radius:20px;padding:0 14px;font-weight:500;font-size:12px;height:24px;white-space:nowrap}
-.pnav .pilotpath summary{color:#086ca9;background:#dfedff}
 .pstage.ok{background:#dcf7e3;color:#076e32;transition:background .25s}
 .pilotpath .card{top:32px;color:var(--ink);padding:18px}
 .pilotpath p{margin:14px 0}
@@ -76,7 +71,7 @@
 @keyframes pdone{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes pwave{0%,100%{transform:none}35%{transform:translateY(-5px) rotate(-3deg)}70%{transform:rotate(2deg)}}
 @media(max-width:1100px){.pilotgrid{grid-template-columns:minmax(0,1fr)}.pilotgrid aside:first-child{min-height:auto}.pilotgrid form{grid-row:1}.pcrumb{max-width:100%}.pnav{gap:8px}}
-@media(max-width:760px){.showPilots .head,.showPilots .content{padding-left:12px;padding-right:12px}.pcrumb{width:100%}.pnav .pilotpath .card{position:fixed;left:12px;right:12px;top:146px;width:auto}.pactions{margin-left:0}.pilotgrid form.card{padding:20px 16px}.pfooter{gap:8px}.pfooter .btn{font-size:13px;padding:8px 14px}.showPilots .pdemo{left:10px;max-width:calc(100vw - 20px)}.pilotempty{padding:26px 4px}.pstage,.pnav .pilotpath summary{padding:0 9px}.pilotwin img{max-height:32vh}.pilotwin .btn{width:100%}.pilotgrid form h2{font-size:19px}.showPilots .demofab{left:12px}}
+@media(max-width:760px){.showPilots .head,.showPilots .content{padding-left:12px;padding-right:12px}.pcrumb{width:100%}.pnav .pilotpath .card{position:fixed;left:12px;right:12px;top:146px;width:auto}.pactions{margin-left:0}.pilotgrid form.card{padding:20px 16px}.pfooter{gap:8px}.pfooter .btn{font-size:13px;padding:8px 14px}.showPilots .pdemo{left:10px;max-width:calc(100vw - 20px)}.pilotempty{padding:26px 4px}.pilotwin img{max-height:32vh}.pilotwin .btn{width:100%}.pilotgrid form h2{font-size:19px}.showPilots .demofab{left:12px}}
 @media(prefers-reduced-motion:reduce){.pilotempty img,.pilotwin img,.toast.pilotnotice .ill{animation:none}.pilotwin,#checkdone:not([hidden]),.toast.pilotnotice,.pnav .psent{animation:fade .15s ease}}
 .pdemo select{width:auto;max-width:min(54vw,220px);min-width:0}
 .showPilots .pdemo{flex-wrap:nowrap;bottom:10px}
@@ -332,4 +327,33 @@
  .showPilots .pactions{gap:6px}
  .showPilots .pactions .btn{padding-inline:12px}
  .overview aside[inert],.overview:has(.editing) aside{display:none}
+}
+
+.pnav.hrow{gap:8px}
+.pnav .pcrumb{min-width:0;flex:0 1 auto}
+.pnav .crumb16{flex-wrap:nowrap}
+.pnav .crumb16 :is(button,.cur){white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.pnav .crumb16 button:first-child,.pnav .crumb16 .sep{flex:none}
+.pnav .crumb16 button:not(:first-child){min-width:36px;flex-shrink:10}
+.pnav .crumb16 button:hover{text-decoration:underline}
+.pnav .pilotpath .gam{background:var(--chip);padding:0 12px 0 4px;white-space:nowrap}
+.pnav .pilotpath .gam::-webkit-details-marker{display:none}
+.pnav .pilotpath .card{top:38px}
+@media(min-width:1101px){
+ .pnav.hrow{flex-wrap:nowrap}
+ .pnav .pactions,.pnav .pilotpath,.pnav .pstage{flex:none}
+}
+@media(max-width:1100px){
+ .pnav .pcrumb:has(nav){flex-basis:100%}
+ .pnav .pilotpath .card{left:auto;right:0}
+}
+@media(max-width:760px){
+ .pnav .pilotpath .card{left:12px;right:12px;top:152px}
+ .pnav .pactions{flex-wrap:wrap}
+ .pnav .pstage{font-size:11px}
+}
+.pnav .crumb16 button:not(:first-child)~.cur{flex:none}
+@media(max-width:360px){
+ .pnav .crumb16:has(button:nth-of-type(2)){flex-wrap:wrap;row-gap:4px}
+ .pnav .crumb16 button:nth-of-type(2){max-width:calc(100% - 112px)}
 }
