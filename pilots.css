@@ -357,15 +357,30 @@
 .fileHeading{justify-content:space-between;flex-wrap:wrap}
 .pilotSection .fileHeading h2{margin:0}
 .pilotSection,.results #pilotform{container-type:inline-size}
-#pilotform .pilotSection .pilotBanner{padding:20px 42% 20px 24px;background:white url(img/pilot-settings.png) right center/100% auto no-repeat;min-height:196px}
+#pilotform .pilotSection .pilotBanner{padding:20px 42% 20px 24px;background:white no-repeat right center/100% auto;min-height:196px}
 #pilotform .pilotSection .segmentBanner{background-image:url(img/pilot-rocket.png);padding-right:31%;min-height:164px;margin-bottom:16px;border-radius:12px}
 .pilotBanner .d-action{margin:4px 4px 0 0}
+/* The straight edges in the 1088 × 244 artwork run from y=13 to y=210. */
+#pilotform .pilotSection .pilotAB{
+ position:relative;isolation:isolate;overflow:hidden;padding:20px 44% 20px 20px;
+}
+.pilotAB::before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ top:auto;height:17.8cqw;
+ background:url(img/pilot-settings.png) right 30%/100% auto no-repeat;
+}
+@container(min-width:781px) and (max-width:1160px){.pilotAB::before{mask-image:linear-gradient(transparent,#000 11%)}}
+#pilotform .pilotAB h2{font-size:var(--plasma-typo-h4-font-size,20px);line-height:30px;margin:0}
+#pilotform .pilotAB p{font-size:var(--plasma-typo-body-xs-font-size,12px);line-height:16px;margin:8px 0 24px;max-width:588px}
+#pilotform .pilotAB .d-action{margin-block:0}
 .pilotSection .scenarioArt{min-height:192px;background:white url(img/pilot-target.png) right bottom/100% auto no-repeat}
 .scenarioArt .fact{max-width:60%}
 .results .period{position:relative;min-height:160px;padding:20px 32% 20px 0;display:flex;flex-direction:column;justify-content:center;border-radius:12px;overflow:hidden}
 .period>img{position:absolute;bottom:0;right:0;width:30%;max-width:317px}
 @container(max-width:780px){
  #pilotform .pilotSection .pilotBanner{padding:16px 16px 23%;background-position:right bottom}
+ #pilotform .pilotSection .pilotAB{padding:16px 16px calc(17.8cqw + 16px)}
+ #pilotform .pilotAB .d-action{margin-top:4px}
  .pilotSection .kpiSummary{grid-template-columns:minmax(0,1fr)}
  .pilotSection .scenarioArt{background-size:min(100%,536px) auto}
  .results .period{padding-right:0;padding-bottom:100px}
