@@ -34,21 +34,17 @@
 #newreq pl-icon{margin-right:8px}
 #approve{min-width:140px}
 .pilots .pf .requiredMark,.results .requiredMark{display:inline;color:#d42637;margin:0 0 0 4px}
-.results .pf input:not([type=file]),.results .pf select,.results .pf textarea,.application .f :is(input,textarea,select),.projectInfo .fact :is(input,textarea,select){
+.results .pf >input:not([type=file]),.results .pf select,.results .pf >textarea,.application .f :is(input,textarea,select),.projectInfo .fact >:is(input,textarea,select){
  border-radius:8px;border-color:#c8d8e4;box-shadow:none;
  color:var(--text-primary);font-family:var(--plasma-typo-body-font-family);
  font-size:var(--plasma-typo-body-s-font-size);line-height:var(--plasma-typo-body-s-line-height)
 }
 .application .f :is(input,select){height:40px;padding-block:8px}
-.results .pf :is(input,select,textarea):focus,.application .f :is(input,select,textarea):focus{
+.results .pf >:is(input,select,textarea):focus,.application .f :is(input,select,textarea):focus{
  border-color:var(--surface-accent);outline:1px solid var(--surface-accent)
 }
-.results .period .pf input{background:none}
+.results .period .pf >input{background:none}
 .results .pf:has([name=post]) input{width:100%}
-.results .choices label{background:var(--surface-transparent-secondary);font-size:var(--plasma-typo-body-s-font-size)}
-.results .choices label:has(:checked){background:var(--surface-transparent-accent);color:var(--text-accent)}
-.results .choices label:has([value=Подтверждена]:checked){background:#dcf7e3;color:#076e32}
-.results .choices label:has([value=Опровергнута]:checked){background:#fee8e7;color:#ad2723}
 @media(max-width:760px){
  .pnav .d-action.pri,.pilotwin .d-action{min-width:0}
  .pilotwin .d-action{width:100%}
@@ -109,4 +105,12 @@ body .d-action,body .btn:not(.pstep):not(.chip){
 .registry .table__header-cell-element,.registry .table__body-row-element>:first-child{background:#eaf4fa}
 .registry .table__body-cell-element{white-space:nowrap}
 .registry .table__body-cell-element button.ghost{height:30px!important;min-height:0!important}
-.registry #psearch{background:transparent;min-width:0}
+
+.registry .toolbar>[data-root],.progresscard>div>div{flex:1;min-width:0}
+.pf>[data-root]{margin-top:6px}
+.pf:has(textarea) small{position:static;display:block}
+.registry [role=tablist]{background:transparent;width:100%}
+.registry .table__body-cell-element .d-action.clear{padding:0;text-align:left;justify-content:flex-start}
+.pilots [data-root] input::placeholder,.pilots [data-root] textarea::placeholder{opacity:1;color:var(--text-secondary)}
+.pilots .textarea-placeholder{display:none}
+.pages .pagination-page-button{--plasma_computed-btn-br:999px!important;height:32px;min-width:32px}

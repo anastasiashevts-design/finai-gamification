@@ -28,11 +28,20 @@ for(let selected=0;selected<4;selected++){
   h(SegmentGroup,{selectionMode:'single',hasBackground:true,size:'s'},[0,1,2,3].map(i=>
    h(SegmentItem,{key:i,value:String(i),label:'OFFER'+i,size:'s',view:'secondary','data-p':'offer'+i})))))
 }
-for(let step=0;step<=4;step++){
- templates['pilotProgress'+step]=render(h(component('Progress').Progress,{value:step*25,valuePlacement:'none',hasValue:false}))
+const finai=req('@salutejs/sdds-finai')
+for(const value of [0,17,25,33,50,67,75,80,83,100]){
+ const {Progress,ProgressBarCircular}=component('Progress')
+ templates['pathProgress'+value]=render(h(Progress,{value,view:"accent",valuePlacement:'none',hasValue:false}))
+ templates['pathRing'+value]=render(h(ProgressBarCircular,{value,size:'s',view:value===100?'positive':'accent',hasTrack:true}))
 }
-for(const checked of [true,false]){
- templates['goal'+checked]=render(h(component('Checkbox').Checkbox,{size:'s',view:'accent',id:'FIELD',label:'LABEL',checked,readOnly:true,tabIndex:-1})).replaceAll(':R0:','FIELD')
+for(const index of [0,1]){
+ const {Tabs,TabItem}=component('Tabs')
+ templates['regTabs'+index]=render(h(Tabs,{index,size:'s',clip:'showAll',hasDivider:true},
+  ['Все пилоты','Мои пилоты'].map((title,i)=>h(TabItem,{key:i,'data-p':'filter'+i,'aria-selected':index===i,selected:index===i},title))))
+}
+for(const kind of ['TextField','TextArea']){
+ templates[kind]=render(h(finai[kind],{id:'FIELD',name:'NAME',size:'s',defaultValue:'VALUE',placeholder:'HINT',...(kind==='TextArea'?{rows:3}:{})}))
+  .replace(/ aria-(labelledby|describedby)="[^"]*"/g,'')
 }
 for(const [count,current] of [[7,4],[2,0],[2,1]]){
  const items=Array.from({length:count},(_,i)=>({title:'TITLE_'+i,indicator:i+1,height:'60px'}))
@@ -40,6 +49,12 @@ for(const [count,current] of [[7,4],[2,0],[2,1]]){
   items,current,size:'l',orientation:'vertical',hasLine:true,hasContent:'none'
  }))
 }
+templates.supportAvatar=render(h(component('Avatar').Avatar,{size:'s',shape:'circled',customText:'КМ','aria-hidden':true}))
+// Reuse the two page states for the filtered registry.
+const pages=render(h(finai.Pagination,{count:3,value:1,perPage:1,size:'s',hasQuickJump:false,hasTotalPages:false,hasPerPage:false}))
+const pageItems=pages.match(/<button [^>]*pagination-page-button[^>]*>.*?<\/button>/g)
+templates.currentPage=pageItems[0].replace('>1<','>PAGE<')
+templates.otherPage=pageItems[1].replace('>2<','>PAGE<')
 for(let current=0;current<5;current++){
  const items=['Черновик','Отправлен в реестр','Отправлен в SberDocs','Подведение итогов','Завершён']
   .map(title=>({title,height:'52px',completedItemView:'positive'}))

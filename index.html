@@ -115,7 +115,7 @@ button.badge:hover{filter:brightness(.97)}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 @keyframes draw{to{stroke-dashoffset:0}}
-textarea,input[type=text],input[type=number],select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface);transition:border-color var(--fast)}
+textarea:not(.textarea),input[type=text]:not(.textfield-input-text-ellipsis),input[type=number],select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface);transition:border-color var(--fast)}
 textarea:focus,input:focus,select:focus{border-color:var(--accent);outline:none}
 
 /* empty states */
@@ -533,11 +533,11 @@ div.tcard{cursor:default}div.tcard:hover{transform:none;box-shadow:none}
 </style>
 <style>.pilots .toolbar{display:flex;flex-wrap:wrap;gap:12px}
 .pilotpath{position:relative;margin-left:auto;color:#056fb9}
-.pilotpath summary{cursor:pointer;list-style:none;background:#dff2ff;border-radius:24px;padding:10px 18px;font-weight:600;font-size:14px}
-.pilotpath .card{position:absolute;z-index:8;right:0;top:46px;width:min(400px,83vw);padding:16px;box-shadow:0 0 20px #00baff55;display:grid;gap:14px;color:var(--ink)}
-.pilotpath .goalhead{color:#283438;display:flex;align-items:center;justify-content:space-between}
-.pilotpath .goalhint{color:var(--ink3)}
-.pilotpath .goalrow{min-height:40px}
+
+
+
+
+
 .pilots p{margin:16px 0;line-height:1.5;overflow-wrap:anywhere}
 .pilotgrid{display:grid;grid-template-columns:1fr 2.6fr 1.1fr;gap:20px;align-items:start}
 .pilotgrid .sheet{min-width:0;padding:24px}
@@ -547,11 +547,8 @@ div.tcard{cursor:default}div.tcard:hover{transform:none;box-shadow:none}
 .pilotgrid .pbar{margin-top:14px}
 .pilotgrid fieldset{border:none;min-width:0;padding:0;margin:24px 0}
 .pilotgrid legend{font-weight:600;margin-bottom:12px}
-.choices{display:flex;gap:10px;flex-wrap:wrap}
-.choices label{flex:1 0 110px;cursor:pointer;border:1px solid #dae2e8;border-radius:12px;padding:12px}
-.choices label:has(:checked){background:#eaf6ff;border-color:#149bff}
 @media(max-width:1100px){.pilotgrid{grid-template-columns:1fr}.pilotgrid form{grid-row:1}.pilotgrid .sheet{padding:16px}}
-@media(max-width:600px){.side{gap:5px;overflow-x:auto}.side .gsep{display:none}.pilots .btn{white-space:normal}.pilotpath{margin-left:0}.pilotpath .card{left:0;right:auto}.pilots .toolbar{flex-direction:column;align-items:flex-start}}
+@media(max-width:600px){.side{gap:5px;overflow-x:auto}.side .gsep{display:none}.pilots .btn{white-space:normal}.pilotpath{margin-left:0}.pilots .toolbar{flex-direction:column;align-items:flex-start}}
 </style><style>.pilots [data-p=create]{order:2}.pilots .seg{max-width:100%;overflow:auto}
 .pilots .seg button{flex-shrink:0}
 .pilotgrid{grid-template-columns:minmax(200px,1fr) minmax(0,2.9fr) minmax(190px,1fr)}
@@ -562,14 +559,11 @@ div.tcard{cursor:default}div.tcard:hover{transform:none;box-shadow:none}
 .pilotgrid aside details{margin:16px 0;line-height:1.7}
 .pilotgrid summary{cursor:pointer;font-weight:600}
 .pilotgrid small{display:block;margin:12px 0 4px;color:var(--ink3)}
-.pilotgrid .choices small{margin:0 0 0 auto;display:inline-flex}
-.pilots .choices label{display:flex;align-items:center;gap:8px;font-size:14px}
-.pilots .choices input{accent-color:#1599f1}
 .pilots .pf{display:block;margin:12px 0;font-size:13px;color:var(--ink2)}
-.pf input,.pf textarea,.pf select,#psearch{display:block;width:100%;border:1px solid #dae2e8;border-radius:10px;padding:12px;background:white;color:var(--ink);margin-top:6px;font:inherit;min-width:0}
-.pf textarea{resize:vertical}
-.pf span{display:block;margin-top:8px}
-.pf input[type=file]{max-width:100%}
+.pf >input,.pf >textarea,.pf select{display:block;width:100%;border:1px solid #dae2e8;border-radius:10px;padding:12px;background:white;color:var(--ink);margin-top:6px;font:inherit;min-width:0}
+.pf >textarea{resize:vertical}
+.pf >span{display:block;margin-top:8px}
+.pf >input[type=file]{max-width:100%}
 .pf small{text-align:right}
 .pilots .tblwrap{border:1px solid #e0e6eb;border-radius:12px}
 .pilotgrid th{white-space:normal;min-width:102px}
@@ -577,12 +571,12 @@ div.tcard{cursor:default}div.tcard:hover{transform:none;box-shadow:none}
 .registry{padding:16px}
 .registry td button{padding:4px;height:30px;font-size:13px}
 .registry .toolbar{margin:10px 0}
-#psearch{flex:1;margin:0;background:var(--hover)}
+
 .registry .tblwrap{max-height:65vh}
 .registry th{position:sticky;top:0;z-index:1}
 @media(max-width:1100px){.pilotgrid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:650px){.pilotgrid .fields{grid-template-columns:minmax(0,1fr)}.pilotgrid fieldset{min-inline-size:0}.pilotgrid legend{max-width:100%}.pilots .choices label{flex-basis:100%}.pilotpath{align-self:flex-end}.pilotpath .card{left:auto;right:0}.head:has(+ .content .pilots) h1{overflow-wrap:anywhere}}
-</style><link rel="stylesheet" href="pilots.css?v=56fa35a33d36">
+@media(max-width:650px){.pilotgrid .fields{grid-template-columns:minmax(0,1fr)}.pilotgrid fieldset{min-inline-size:0}.pilotgrid legend{max-width:100%}.pilotpath{align-self:flex-end}.head:has(+ .content .pilots) h1{overflow-wrap:anywhere}}
+</style><link rel="stylesheet" href="pilots.css?v=2ec794acd31e">
 <style>
 /* SDDS FinAI. Compact navigation uses Text, page headings use Display. */
 .pcrumb h1:not(:only-child){font-family:var(--f);letter-spacing:-.02em}
@@ -596,9 +590,9 @@ div.tcard{cursor:default}div.tcard:hover{transform:none;box-shadow:none}
 <style>
 .hrow .crumb16 h1.cur{font:inherit;font-weight:500;letter-spacing:inherit;text-wrap:nowrap}
 </style>
-<link rel="stylesheet" href="dais/ui.css?v=11b1775466a8">
-<link rel="stylesheet" href="dais/finai.css?v=2dc904692fa8">
-<script src="dais/ui.js?v=653a75336e36"></script>
+<link rel="stylesheet" href="dais/ui.css?v=b1406fb08d59">
+<link rel="stylesheet" href="dais/finai.css?v=581c1b565bed">
+<script src="dais/ui.js?v=218c5ffacaf9"></script>
 <script src="pilot-examples.js?v=e1d23deca971"></script>
 <script src="pilot-sections.js?v=acd26103f485"></script>
 </head>
@@ -907,9 +901,7 @@ Object.assign(ICO,{
  caret:'<pl-icon class="pi-ChevronDown" style="--size:12px" aria-hidden="true"></pl-icon>'});
 
 /* ---- ШАПКА ---- */
-function progressRing(gp){
- return `<svg width="24" height="24" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="10" fill="none" stroke="var(--line)" stroke-width="3"/><circle class="v" cx="13" cy="13" r="10" fill="none" stroke="${gp===1?'var(--ok)':'var(--accent)'}" stroke-width="3" stroke-linecap="round" transform="rotate(-90 13 13)" stroke-dasharray="62.83" stroke-dashoffset="${62.83*(1-gp)}"/></svg>`;
-}
+function progressRing(gp){return daisUI['pathRing'+Math.round(gp*100)]}
 function breadcrumb(parents,current){
  const items=parents.map(([text,action])=>action
    ? `<button type="button" data-p="${action}" title="${esc(text)}">${esc(text)}</button>`
@@ -931,7 +923,7 @@ function headHTML(){
   if(UI.view==='rep'){const n=S.repGoals.length,gp=n/GOALS.length;
     return `<div class="hrow">${breadcrumb([['Инициативы'],['Отчёты']],'Численность по инициативам')}${info}
     <span class="hbadge hb-pos">${ICO.check}Согласовано</span>
-    <button class="gam ${n===GOALS.length?'full':''}" id="gambtn" data-popbtn title="Путь аналитика: освоено возможностей отчёта" aria-label="Путь аналитика: ${n} из ${GOALS.length}">${progressRing(gp)}<span>Путь аналитика · ${n} из ${GOALS.length}</span></button>
+    <button class="gam ${n===GOALS.length?'full':''}" id="gambtn" aria-expanded="false" aria-controls="pop" data-popbtn title="Путь аналитика: освоено возможностей отчёта" aria-label="Путь аналитика: ${n} из ${GOALS.length}">${progressRing(gp)}<span>Путь аналитика · ${n} из ${GOALS.length}</span></button>
     <button class="hbadge hb-def" id="ptsb" data-go="cab" style="margin-left:auto">${fmt(S.points)} баллов</button></div>`}
   const c=UI.view==='pilots'?['Пилоты']:UI.view==='req'?['Заявки']:['Профиль','Достижения'];
   const title=UI.view==='pilots'?'Пилоты':UI.view==='req'?'Заявки':'Кабинет достижений';
@@ -1099,13 +1091,38 @@ function repGoal(id,el){
   checkAch().forEach(a=>evs.push({kind:'ach',a,big:a.id==='rep_exp'}));
   celebrate(evs);
 }
-function gamPop(anchor){const n=S.repGoals.length;
-  pop(anchor,`<h5>Путь аналитика <span class="glvl">${repLevel(n)}</span></h5><div class="pbar" style="height:6px"><i style="width:${n/GOALS.length*100}%"></i></div>
-  <p style="font-size:12px;color:var(--ink3);margin:6px 0">${n===GOALS.length?'60 баллов · 6 из 6. Вы освоили все возможности отчёта.':n*10+' баллов · '+n+' из '+GOALS.length+'. Каждое действие открывает новую возможность отчёта.'}</p>
-  ${GOALS.map(g=>{const ok=S.repGoals.includes(g.id);return `<div class="gitem ${ok?'ok':''}"><img src="${IMG(g.img)}" alt=""><span style="flex:1;min-width:0"><b>${g.t}</b><div class="sub2">${g.d}</div></span><span class="xp">${ok?'<pl-icon class="pi-Done" style="--size:14px" aria-hidden="true"></pl-icon> ':''}+10</span></div>`}).join('')}`,330)}
+function goalPath(anchor,title,level,hint,goals){
+ if(anchor.getAttribute('aria-expanded')==='true')return closePop();
+ const percent=Math.round(100*goals.filter(g=>g.done).length/goals.length);
+ const panel=pop(anchor,`<h5>${title}${daisUI.accents.replace('TEXT',()=>esc(level))}</h5>
+ ${daisUI['pathProgress'+percent]}
+ <p style="font-size:12px;color:var(--ink3);margin:6px 0">${hint}</p>
+ ${goals.map(g=>`<div class="gitem ${g.done?'ok':''}"><img src="${IMG(g.img)}" alt=""><div style="flex:1;min-width:0"><b>${g.t}</b><div class="sub2">${g.d}</div></div><span class="xp">${g.done?'<pl-icon class="pi-Done" style="--size:14px" aria-label="Выполнено"></pl-icon> ':''}${g.reward||''}</span></div>`).join('')}`,330);
+ panel.style.maxHeight=Math.max(150,innerHeight-parseFloat(panel.style.top)-16)+'px';
+ panel.style.overflowY='auto';
+ panel.setAttribute('aria-label',title);
+ panel.setAttribute('role','region');
+ anchor.setAttribute('aria-expanded','true');
+}
+function gamPop(anchor){
+ const n=S.repGoals.length;
+ goalPath(anchor,'Путь аналитика',repLevel(n),n===GOALS.length?'60 баллов · 6 из 6. Вы освоили все возможности отчёта.':n*10+' баллов · '+n+' из '+GOALS.length+'. Каждое действие открывает новую возможность отчёта.',
+  GOALS.map(g=>({...g,done:S.repGoals.includes(g.id),reward:'+10'})));
+}
+function pilotPop(anchor){
+ const n=Number(anchor.dataset.count);
+ const goals=[
+  {t:'Подготовьте пилот',d:'Заполните чек-лист',img:'ach_collector'},
+  {t:'Укажите фактический КПЭ',d:'Внесите результаты измерений',img:'ach_rating'},
+  {t:'Примите решение по пилоту',d:'Оцените гипотезу и выберите решение',img:'ach_focus'},
+  {t:'Отправьте итоги в реестр',d:'Проверьте и отправьте результаты',img:'ach_team'}
+ ];
+ goalPath(anchor,'Путь пилота',n+' из '+goals.length,goals[n]?'Пройдено этапов — '+n+' из '+goals.length+'. '+goals[n].t+'.':'Все четыре этапа пройдены.',
+  goals.map((g,i)=>({...g,done:i<n})));
+}
 function pop(anchor,html,w=300){closePop();const r=anchor.getBoundingClientRect();const d=document.createElement('div');d.className='pop';d.id='pop';d.style.width=w+'px';
   d.style.left=Math.max(16,Math.min(r.left,innerWidth-w-16))+'px';d.style.top=Math.min(r.bottom+6,innerHeight-200)+'px';d.innerHTML=html;document.body.appendChild(d);return d}
-function closePop(){const p=document.getElementById('pop');if(p)p.remove()}
+function closePop(){document.querySelector('.gam[aria-expanded=true]')?.setAttribute('aria-expanded','false');const p=document.getElementById('pop');if(p)p.remove()}
 
 /* ---- CSAT ---- */
 function showCsat(){
@@ -1164,7 +1181,7 @@ function pilotNotice(id,preview=false){
  button.onclick=()=>{UI.view='pilots';UI.pid=id;UI.pilotScene=null;UI.previewProject=preview?{sent:true,fields:{result:'Подтверждена',decision0:'Рекомендуется к тиражу'}}:null;UI.pilotPage='card';render();window.scrollTo(0,0)};
 }
 function pilotEmpty(rest){
- return `<div class="card registry"><div class="seg"><button data-p="filter0">Все пилоты</button><button data-p="filter1" aria-pressed="true">Мои пилоты</button></div><div class="pilotempty"><img src="${rest?IMG('finni_relax'):pilotArt('start')}" alt="${rest?'Финни отдыхает':'Финни готовит ракету к запуску'}"><h2>${rest?'Все итоги отправлены':'У вас пока нет пилотов'}</h2><p>${rest?'Можно выдохнуть. Сейчас нет пилотов, которые ждут решения.':'Создайте первый пилот, чтобы проверить гипотезу.'}</p>${actionButton(rest?'Все пилоты':'Создать пилот',rest?'data-p="filter0"':'data-p="create"')}</div></div>`
+ return `<div class="card registry">${daisUI['regTabs1']}<div class="pilotempty"><img src="${rest?IMG('finni_relax'):pilotArt('start')}" alt="${rest?'Финни отдыхает':'Финни готовит ракету к запуску'}"><h2>${rest?'Все итоги отправлены':'У вас пока нет пилотов'}</h2><p>${rest?'Можно выдохнуть. Сейчас нет пилотов, которые ждут решения.':'Создайте первый пилот, чтобы проверить гипотезу.'}</p>${actionButton(rest?'Все пилоты':'Создать пилот',rest?'data-p="filter0"':'data-p="create"')}</div></div>`
 }
 
 // DAIS markup is rendered at build time. Keep the existing native form events.
@@ -1179,32 +1196,29 @@ function answerControl(question,index,multi,label,checked){
   .replace('<input ',checked?'<input checked ':'<input ');
  return `<div class="answer">${control}${index?'':daisUI.accent.replace('TEXT','Fast track')}</div>`
 }
+function pilotInput(kind,key,value,attrs='',hint=''){
+ const slots={FIELD:key==='psearch'?key:'pilot-'+key,NAME:key,VALUE:esc(String(value)),HINT:esc(hint)};
+ return daisUI[kind].replace(/<(input|textarea) /,`<$1 ${attrs} `).replace(/FIELD|NAME|VALUE|HINT/g,k=>slots[k]);
+}
 function vPilots(editing=false){
  const db=S.projects??={},page=UI.pilotPage||'list',id=UI.pid||1,p=UI.previewProject||(db[id]??={}),a=(p.fields??={}),list=page==='list',card=page==='card',check=page==='check',metric=page==='metric';
  const name=i=>(!list&&+i===+id&&a.title)||db[i]?.fields?.title||(+i===1?'Пилот «Быстрый запуск» — автоматизация адаптации сотрудников':+i%4?'Название пилотного проекта':'Длинное название пилотного проекта …');
  const phase=i=>db[i]?.sent?'Завершён':db[i]?.phase||['Подготовка к запуску','Запущен','Запущен','Завершён'][i%4];
  const done=p.sent||(!UI.previewProject&&phase(id)==='Завершён'),k=list?(UI.afterPilot||['rest','note'].includes(UI.pilotScene)?4:0):done?4:check?1:metric?2:card?1:3;
- const btn=(key,s,style='sec')=>{
-   if(style!=='pstep'&&!key.startsWith('open')&&key!=='export'){
-     return actionButton(s,`data-p="${key}"`,style==='pri'?'accent':style==='ghost'?'clear':'secondary')
-   }
-   return `<button type="button" class="btn ${style}" data-p="${key}">${s}</button>`;
- };
+ const btn=(key,s,style='sec')=>actionButton(s,`data-p="${key}"`,style==='pri'?'accent':style==='ghost'?'clear':'secondary');
  const steps=['Основная информация','Конструктор офферов','КПЭ','ФЭО','Чек-лист','Маршрут согласования','Формирование ЦГ/КГ'];
  const stages=['Фактическое изменение КПЭ','Решение по пилоту'];
  const title=list?'Пилоты':card?esc(name(id)):check?'Создание пилота':'Подведение итогов';
  const badge=(label,view="default",size="s")=>daisUI[view+size].replace("TEXT",()=>esc(label));
 
- const goals=['Подготовьте пилот','Укажите фактический КПЭ','Примите решение по пилоту','Отправьте итоги в реестр'];
- const next=['подготовить пилот','указать фактический КПЭ','принять решение по пилоту','отправить итоги в реестр'];
- const path=`<details class="pilotpath"><summary class="gam">${progressRing(k/4)}<span>Путь пилота · ${k} из 4</span></summary>
- <div class="card"><div class="goalhead"><strong>Путь пилота</strong>${badge(k+' из 4','accent','m')}</div>
- <div class="goalhint">${k===4?'Все четыре этапа пройдены.':'Ближайшая цель — '+next[k]+'.'}</div>
- ${daisUI['pilotProgress'+k]}
- ${goals.map((label,i)=>`<div class="goalrow" inert>${daisUI['goal'+(i<k)].replaceAll('FIELD','pilotGoal'+i).replaceAll('LABEL',label)}</div>`).join('')}</div></details>`;
- const field=(key,s,val='',type='text')=>`<label class="pf">${s}<input name="${key}" ${key==='to'||key==='from'?'aria-label="'+(key==='from'?'Начало':'Окончание')+'"':''} type="${type}" value="${esc(a[key]??val)}" placeholder="Введите значение"></label>`;
- const area=(key,s,required=false)=>`<label class="pf">${s.replace(/ \*$/,'<span class="requiredMark">*</span>')}<textarea name="${key}" maxlength="500" rows="3" ${required?'required':''} placeholder="Введите комментарий">${esc(a[key]||'')}</textarea><small>${(a[key]||'').length}/500</small></label>`;
- const choices=(key,opts,req=true)=>`<div class="choices">${opts.map((s,j)=>`<label><input type="radio" name="${key}" ${req?'required':''} value="${s}" ${a[key]===s?'checked':''}>${s}</label>`).join('')}</div>`;
+ const path=`<button type="button" id="pilotPath" class="gam pilotpath" data-popbtn data-count="${k}" aria-expanded="false" aria-controls="pop">${progressRing(k/4)}<span>Путь пилота · ${k} из 4</span></button>`;
+ const field=(key,s,val='',type='text')=>`<label class="pf">${s}${pilotInput('TextField',key,a[key]??val,`type="${type}" aria-label="${s||(key==='from'?'Начало':'Окончание')}"`,type==='date'?'':'Введите значение')}</label>`;
+ const area=(key,s,required=false)=>`<label class="pf">${s.replace(/ \*$/,'<span class="requiredMark">*</span>')}${pilotInput('TextArea',key,a[key]||'','maxlength="500" '+(required?'required':''),'Введите комментарий')}<small>${(a[key]||'').length}/500</small></label>`;
+ const choices=(key,opts)=>`<div class="answers">${opts.map((label,i)=>{
+   const slots={FIELD:'choice-'+key+'-'+i,NAME:key,LABEL:esc(label),VALUE:esc(label)};
+   return '<div class="answer">'+daisUI.Radiobox.replace('<input ',a[key]===label?'<input required checked ':'<input required ')
+    .replace(/FIELD|NAME|LABEL|VALUE/g,k=>slots[k])+'</div>';
+ }).join('')}</div>`;
  const pair=(s,v)=>`<div><small>${s}</small>${v}</div>`;
  const section=card?(UI.cardSection||0):0;
  const offers=['Оффер по кэшбэку за оплату картой',section===2?'Оффер по подписке СберПрайм':'Оффер 2','Оффер 3','Оффер 4'];
@@ -1228,7 +1242,7 @@ function vPilots(editing=false){
  const visibleIds=ids.filter(i=>!db[i]?.deleted);
  const cols=['№','Название','Тип пилота','Блок','Этап','Подстатус','Начало пилота','Окончание пилота','Автор пилота','Руководитель пилота','Тема тестирования','Территории','Клиентские сегменты','Модель обслуживания','Плановая дата подведения итогов','Гипотеза','Плановый бюджет, млн руб.'];
  top=btn('create','Создать пилот','pri');
- body=`<div class="card registry"><div class="seg">${['Все пилоты','Мои пилоты'].map((s,j)=>`<button data-p="filter${j}" aria-pressed="${!!UI.allPilots===!j}">${s}</button>`).join('')}</div><div class="toolbar"><input type="search" id="psearch" placeholder="Поиск" aria-label="Поиск">${btn('export','Выгрузить')}</div>${table(cols,visibleIds.map((i,j)=>{
+ body=`<div class="card registry">${daisUI[UI.allPilots?'regTabs0':'regTabs1']}<div class="toolbar">${pilotInput('TextField','psearch','','type="search" aria-label="Поиск"','Поиск')}${btn('export','Выгрузить')}</div>${table(cols,visibleIds.map((i,j)=>{
  const st=phase(i),end=st==='Завершён';
  return [j+1,btn('open'+i,esc(name(i)),'ghost'),'Пилот',esc(db[i]?.fields?.unit||(i%5?'Финансы':'Риски')),
    badge(st,end?'positive':st==='Запущен'?'accent':'default'),badge(end?'Завершён':'В реестре',end?'default':'accent'),
@@ -1240,9 +1254,9 @@ function vPilots(editing=false){
    const value=esc(a[key]??fallback);
    if(!editing)return `<div class="fact"><small>${label}</small><div title="${value}">${value}</div></div>`;
    const props=`name="${key}" required`;
-   const control=kind==='long'?`<textarea ${props} rows="3" maxlength="1500">${value}</textarea>`:
+   const control=kind==='long'?pilotInput('TextArea',key,a[key]??fallback,'required maxlength="1500"'):
     kind==='option'?`<select ${props}>${['Да','Нет'].map(v=>`<option ${value===v?'selected':''}>${v}</option>`).join('')}</select>`:
-    `<input ${props} maxlength="200" value="${value}">`;
+    pilotInput('TextField',key,a[key]??fallback,'required maxlength="200"');
    return `<label class="fact"><small>${label}</small>${control}</label>`
  };
  const sectionLink=(label,i)=>`<button type="button" class="btn pstep" data-p="section${i}" ${section===i?'aria-current="page"':''}>${label}</button>`;
@@ -1265,8 +1279,8 @@ function vPilots(editing=false){
  const titles=check?steps:stages, currentStep=check?4:metric?0:1;
  left=daisUI['steps'+titles.length+'_'+currentStep].replace(/TITLE_(\d+)/g,(_,i)=>esc(titles[i]));
  if(check){
- left+='<div class="psupport"><span>КМ</span><div>Поддержка<br><b>Котова Мария</b><br>support@example.com</div></div>';
- right='<div class="progresscard"><b>Процесс создания пилота</b><div><div class="pbar"><i style="width:80%"></i></div>80%</div></div><p>При необходимости вы можете изменить ответы, но прогресс будет сброшен.</p>';
+ left+='<div class="psupport">'+daisUI.supportAvatar+'<div>Поддержка<br><b>Котова Мария</b><br>support@example.com</div></div>';
+ right='<div class="progresscard"><b>Процесс создания пилота</b><div>'+daisUI.pathProgress80+'80%</div></div><p>При необходимости вы можете изменить ответы, но прогресс будет сброшен.</p>';
  body=`<h2><button type="button" class="checkback" data-p="cancel" aria-label="Вернуться"><pl-icon class="pi-ChevronLeft" style="--size:16px" aria-hidden="true"></pl-icon></button>Чек-лист</h2><div class="questions"><p class="pilotinfo">Перед заполнением чек-листа ознакомьтесь с критериями Fast track. Затем заполните чек-лист в соответствии с критериями.</p>${Array.from({length:13},(_,j)=>{
  const multi=[1,6,12].includes(j);
  const answers=a['q'+j]??(UI.fromCard&&UI.cardSection===4?([1,6].includes(j)?['Да','Нет']:['Да']):j===0?['Нет']:j===1?['Да','Нет']:[]);
@@ -1390,8 +1404,9 @@ function vPilots(editing=false){
      rows.forEach(row=>row.hidden=!visible.has(row));
      $('#pcount').textContent='Всего пилотов · '+matches.length;
      $('.pages nav').replaceChildren(...Array.from({length:Math.ceil(matches.length/size.value)},(_,i)=>{
-       const button=document.createElement('button');
-       button.textContent=i+1;
+       const template=document.createElement('template');
+       template.innerHTML=daisUI[i===page?'currentPage':'otherPage'].replace('PAGE',String(i+1));
+       const button=template.content.firstElementChild;
        if(i===page)button.setAttribute('aria-current','page');
        button.onclick=()=>showPage(i);
        return button;
@@ -1411,7 +1426,7 @@ function vPilots(editing=false){
  const inputs=[...t.closest('fieldset').querySelectorAll('input')];
  if(t.checked)inputs.forEach(x=>{if(x!==t&&(x===inputs[2]||t===inputs[2]))x.checked=false});
  a[t.name]=inputs.filter(x=>x.checked).map(x=>x.value);validate()
- }else{a[t.name]=t.type==='file'?t.files[0]?.name:t.value;if(t.type==='file')t.previousElementSibling.textContent=a[t.name];if(t.tagName==='TEXTAREA')t.nextElementSibling.textContent=t.value.length+'/500';if(t.name==='result')reason()}
+ }else{a[t.name]=t.type==='file'?t.files[0]?.name:t.value;if(t.type==='file')t.previousElementSibling.textContent=a[t.name];if(t.tagName==='TEXTAREA')t.closest('label').querySelector('small').textContent=t.value.length+'/500';if(t.name==='result')reason()}
  save()};
  form.onsubmit=e=>{e.preventDefault();if(card||done)return;
  if(check){if(UI.previewProject&&UI.fromCard)S.cardExample={...S.cardExample,...Object.fromEntries(Object.entries(a).filter(([k])=>/^q[0-9]+$/.test(k)))};if(!UI.fromCard)p.phase='Запущен';return go('card')}
@@ -1438,8 +1453,11 @@ function vPilots(editing=false){
  };
 }
 
-document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelector('.pilotpath')?.removeAttribute('open')});
-document.addEventListener('click',e=>{if(!e.target.closest('.pilotpath'))document.querySelector('.pilotpath')?.removeAttribute('open')});
+document.addEventListener('keydown',e=>{
+ const trigger=document.querySelector('.gam[aria-expanded=true]');
+ if(trigger&&e.key==='Escape'){closePop();trigger.focus()}
+});
+window.addEventListener('resize',()=>{if(document.querySelector('.gam[aria-expanded=true]'))closePop()});
 
 function vReq(){
   if(UI.sent){vSent();return}
@@ -1638,6 +1656,7 @@ document.addEventListener('click',e=>{
   const btn=T.closest('button');const id=btn&&btn.id;
   if(id==='savego'){const v=($('#viewname').value||'').trim()||'Мой вид';UI.rep.view=v;closePop();render();repGoal('save',$('#savebtn'));return}
   if(id==='sharego'){const who=$('#sharewho').value;closePop();if(S.repGoals.includes('share'))toast({img:IMG('ach_team'),title:'Отчёт отправлен',text:who+' получит ссылку с вашими настройками'});repGoal('share',$('#sharebtn'));return}
+  if(id==='pilotPath')return pilotPop(btn);
   if(id==='gambtn')return gamPop(btn);
   if(id==='bell'){if($('#pop .npanel')){closePop();return}return bellPop(btn)}
   if(id==='fltbtn')return pop(btn,`<h5>Подразделение</h5>${BANKS.map(b=>`<button class="popbtn" data-bank="${b}">${b}${UI.rep.filter===b?' <pl-icon class="pi-Done" style="--size:14px" aria-hidden="true"></pl-icon>':''}</button>`).join('')}`,260);
