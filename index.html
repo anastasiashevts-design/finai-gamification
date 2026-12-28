@@ -582,7 +582,7 @@ div.tcard{cursor:default}div.tcard:hover{transform:none;box-shadow:none}
 .registry th{position:sticky;top:0;z-index:1}
 @media(max-width:1100px){.pilotgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:650px){.pilotgrid .fields{grid-template-columns:minmax(0,1fr)}.pilotgrid fieldset{min-inline-size:0}.pilotgrid legend{max-width:100%}.pilots .choices label{flex-basis:100%}.pilotpath{align-self:flex-end}.pilotpath .card{left:auto;right:0}.head:has(+ .content .pilots) h1{overflow-wrap:anywhere}}
-</style><link rel="stylesheet" href="pilots.css?v=finni">
+</style><link rel="stylesheet" href="pilots.css?v=56fa35a33d36">
 <style>
 /* SDDS FinAI. Compact navigation uses Text, page headings use Display. */
 .pcrumb h1:not(:only-child){font-family:var(--f);letter-spacing:-.02em}
@@ -596,11 +596,11 @@ div.tcard{cursor:default}div.tcard:hover{transform:none;box-shadow:none}
 <style>
 .hrow .crumb16 h1.cur{font:inherit;font-weight:500;letter-spacing:inherit;text-wrap:nowrap}
 </style>
-<link rel="stylesheet" href="dais/ui.css">
-<link rel="stylesheet" href="dais/finai.css?v=layout32">
-<script src="dais/ui.js"></script>
-<script src="pilot-examples.js"></script>
-<script src="pilot-sections.js"></script>
+<link rel="stylesheet" href="dais/ui.css?v=11b1775466a8">
+<link rel="stylesheet" href="dais/finai.css?v=2dc904692fa8">
+<script src="dais/ui.js?v=653a75336e36"></script>
+<script src="pilot-examples.js?v=e1d23deca971"></script>
+<script src="pilot-sections.js?v=acd26103f485"></script>
 </head>
 <body>
 
@@ -780,7 +780,16 @@ if(!S||!S.tasks||!S.archive||!S.notifs||!S.avatar)S=fresh();
 S.unlocked=S.unlocked.filter(id=>ACH.some(a=>a.id===id));
 function save(){try{localStorage.setItem('finai-gam3',JSON.stringify(S))}catch(e){}}
 let UI={view:'tasks',seg:'all',grid:true,ini:null,iniTab:'Общее',rep:{},form:null,cabVar:'A',sent:null,throttle:true};
-try{const h=location.hash.slice(1);if(['tasks','req','rep','cab','pilots'].includes(h))UI.view=h}catch(e){}
+const sections=['tasks','req','rep','cab','pilots'];
+if(sections.includes(location.hash.slice(1)))UI.view=location.hash.slice(1);
+window.addEventListener('hashchange',()=>{
+ const next=location.hash.slice(1)||'tasks';
+ if(!sections.includes(next))return;
+ if(next==='pilots'){UI.pilotPage='list';UI.pilotScene=null;UI.previewProject=null}
+ UI.view=next;
+ render();
+ window.scrollTo(0,0);
+});
 
 const lvlOf=p=>{let i=0;LEVELS.forEach((l,k)=>{if(p>=l.min)i=k});return i};
 const fmt=n=>n.toLocaleString('ru-RU');
@@ -943,6 +952,12 @@ function render(){
   $('#head').innerHTML=headHTML();
   closePop();
   ({pilots:vPilots,tasks:vTasks,ini:vIni,req:vReq,rep:vRep,cab:vCab})[UI.view]();
+  if(sections.includes(navv)&&navv!==(location.hash.slice(1)||'tasks')){
+    const url=new URL(location.href);
+    url.searchParams.delete('scene');
+    url.hash=navv;
+    history.replaceState(history.state,'',url);
+  }
   vDemo();
 }
 
