@@ -36,7 +36,7 @@ p{margin:0}
 
 .app{display:flex;min-height:100%}
 /* global sidebar — как в продукте: узкая иконочная рейка на фоне страницы */
-.side{flex:0 0 60px;width:60px;display:flex;flex-direction:column;align-items:center;padding:14px 0 12px;gap:10px;position:sticky;top:0;height:100vh}
+.side{flex:0 0 60px;width:60px;display:flex;flex-direction:column;align-items:center;padding:14px 0 12px;gap:10px;position:sticky;z-index:20;top:0;height:100vh}
 .logo{width:36px;height:36px;border-radius:50%;background:var(--surface);display:flex;align-items:center;justify-content:center}
 .gsep{width:20px;height:1px;background:var(--line)}
 .nav{width:36px;height:36px;border-radius:50%;border:0;background:var(--surface);display:flex;align-items:center;justify-content:center;position:relative;color:var(--ink);padding:0;transition:box-shadow var(--fast),color var(--fast)}
@@ -790,7 +790,7 @@ const lvlOf=p=>{let i=0;LEVELS.forEach((l,k)=>{if(p>=l.min)i=k});return i};
 const fmt=n=>n.toLocaleString('ru-RU');
 const plural=(n,a,b,c)=>{n=Math.abs(n)%100;const n1=n%10;if(n>10&&n<20)return c;if(n1>1&&n1<5)return b;if(n1==1)return a;return c};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const pilotArt=name=>'img/pilot-'+name+(reduce?'':'-motion')+'.webp?v=live2';
+const pilotArt=name=>'img/pilot-'+name+(reduce?'':'-motion')+'.webp?v=magnific';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ============ ДВИЖОК БАЛЛОВ ============ */
