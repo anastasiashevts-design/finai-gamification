@@ -42,7 +42,7 @@ for(const [count,current] of [[7,4],[2,0],[2,1]]){
 }
 for(let current=0;current<5;current++){
  const items=['Черновик','Отправлен в реестр','Отправлен в SberDocs','Подведение итогов','Завершён']
-  .map(title=>({title,height:'52px'}))
+  .map(title=>({title,height:'52px',completedItemView:'positive'}))
  templates['life'+current]=render(h(component('Steps').Steps,{
   items,current,size:'m',orientation:'vertical',hasLine:true,hasContent:'none',
   itemView:current===4?'positive':'warning'

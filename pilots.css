@@ -357,3 +357,38 @@
  .pnav .crumb16:has(button:nth-of-type(2)){flex-wrap:wrap;row-gap:4px}
  .pnav .crumb16 button:nth-of-type(2){max-width:calc(100% - 112px)}
 }
+
+/* Pilot card sections */
+.overview .stageList .pstep[aria-current]{background:var(--chip);font-weight:600}
+.pilotSection{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;overflow-wrap:anywhere}
+.pilotSection .sheet{padding:16px}
+.pilotSection :is(.sheet,.fields)>:first-child,.pilotSection .sheet h3,.pilotSection h2{margin-top:0}
+.pilotSection .sheet h3{margin-bottom:16px}
+.pilotSection .fields{gap:16px}
+.pilotSection .offerTabs,.pilotSection .fileHeading:not(:first-child){margin-top:16px}
+.pilotSection .expandFact>div:not(.expanded){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pilotSection button:is([data-expand],[data-condition],.fileHeading button){border:0;background:none;color:var(--text-accent);padding:4px 0;font-size:14px}
+.pilotSection .tblwrap{overflow:auto;max-width:100%}
+.pilotSection .tblwrap td{white-space:normal;min-width:120px}
+.pilotSection .tblwrap :is(td,th):first-child{min-width:38px}
+.pilotSection .tblwrap td:nth-child(2){min-width:235px}
+.readAnswer{padding:16px 0;border-bottom:1px solid var(--line)}
+.readAnswer:last-child{border:0}
+.readAnswer>div{margin:12px 0 0 20px}
+.readAnswer>.badge-pilled{float:right}
+.pilotSection summary{padding:12px 0}
+.pilotSection details details{border-top:1px solid var(--line)}
+.contact,.pilotFile,.fileHeading{display:flex;align-items:center;gap:12px;padding:8px 0}
+.contact b{padding:10px;border-radius:50%;background:var(--chip)}
+.fileHeading{justify-content:space-between;flex-wrap:wrap}
+.pilotSection .fileHeading h2{margin:0}
+.pilotSection .pilotAB{padding:24px;background:radial-gradient(ellipse 20% 60% at 106% 100%,#62ecff 60%,transparent 61%),linear-gradient(95deg,#5cff8d88,#cdd8ff88,transparent 80%) top/100% 8px no-repeat,white}
+.pilotAB p{max-width:64ch}
+.pilotConditions{border:0;border-radius:20px;padding:24px;margin:auto;width:min(560px,92vw);color:var(--ink);overflow-wrap:anywhere}
+.pilotConditions::backdrop{background:#28343866}
+.pilotConditions>div{max-height:60vh;overflow:auto}
+.pilotConditions h3,.pilotConditions form{margin-top:20px}
+.pilotConditions small{display:block;color:var(--ink3);margin:12px 0 4px}
+.pilotConditions form{text-align:right}
+@media(min-width:1101px){.overview>aside{position:sticky;top:16px}}
+@media(max-width:1100px){.overview:has(.pilotSection) aside:first-child{grid-row:1;height:auto}.overview:has(.pilotSection) form{grid-row:2}}
