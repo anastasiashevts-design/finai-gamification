@@ -2,9 +2,8 @@ function pilotSection({section,a,info,tabs,tab,table,editing}){
  const {texts,groups,kpis,monitor}=pilotExamples;
  const box=(html,style='')=>`<section class="card sheet ${style}">${html}</section>`;
  const pair=(title,value)=>`<div class="fact"><small>${title}</small>${value}</div>`;
- const badge=(label,view='accent')=>daisUI[view].replace('TEXT',label);
+ const badge=(label,view='accent')=>daisUI[view+'s'].replace('TEXT',()=>esc(label));
  const money='3 456 000 млн руб.';
- const row=values=>'<tr>'+values.map(v=>`<td>${v}</td>`).join('')+'</tr>';
  const field=(key,label,value)=>info(key+tab,label,value);
  const long=(key,label,value)=>{
    if(editing)return info(key,label,value,'long');
@@ -22,8 +21,8 @@ function pilotSection({section,a,info,tabs,tab,table,editing}){
  if(section===2){
   const m=monitor[tab===1?1:0];
   return wrap((editing?'':tabs)+box(`<div class="fields">${['Плановая дата подведения итогов','Дата промежуточного мониторинга','Дата постмониторинга','Сценарий оценки пилота'].map((s,i)=>field('kpi'+i+'_',s,i===3?['Сценарий CLTV','Транзакционный сценарий','Открытый сценарий','Сценарий CLTV'][tab]:'01.01.2025')).join('')}</div>`)+
-  box('<h3>КПЭ пилота</h3>'+table(['№','Показатель','Ед. измерения','Тип расчёта','AS IS','Изменение, %','TO BE','Комментарий к расчёту'],kpis.map((s,i)=>row([i+1,s,[0,3].includes(i)?'%':'руб.',i===0?'Обязательный КПЭ':i<4?'АБ-Платформа':'Свой расчёт',[null,null,700,1000,1200,340,1400][i]??'—',[null,null,23,45,37,21,27][i]??'—',i?'1 787 000,00':'—',i?'Длинный комментарий':'—'])))+
-  '<h3>Метрики мониторинга</h3>'+table(['№','Показатель','Тип расчёта'],m.map((s,i)=>row([i+1,s,i<m.length-3?'АБ-Платформа':'Свой расчёт'])))));
+  box('<h3>КПЭ пилота</h3>'+table(['№','Показатель','Ед. измерения','Тип расчёта','AS IS','Изменение, %','TO BE','Комментарий к расчёту'],kpis.map((s,i)=>[i+1,s,[0,3].includes(i)?'%':'руб.',i===0?'Обязательный КПЭ':i<4?'АБ-Платформа':'Свой расчёт',[null,null,700,1000,1200,340,1400][i]??'—',[null,null,23,45,37,21,27][i]??'—',i?'1 787 000,00':'—',i?'Длинный комментарий':'—']))+
+  '<h3>Метрики мониторинга</h3>'+table(['№','Показатель','Тип расчёта'],m.map((s,i)=>[i+1,s,i<m.length-3?'АБ-Платформа':'Свой расчёт']))));
  }
  if(section===3)return wrap(box(`<h3>Финансово-экономическое обоснование, руб.</h3><div class="fields">${['Плановый бюджет','Плановый финансово-экономический эффект','Потенциальный недополученный доход','Дополнительные расходы на пилот или акцию'].map((s,i)=>info('budget'+i,s,money)).join('')}</div>`));
  if(section===4)return wrap(box(Array.from({length:13},(_,i)=>{

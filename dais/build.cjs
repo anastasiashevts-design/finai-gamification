@@ -49,6 +49,25 @@ for(let current=0;current<5;current++){
  }))
 }
 templates.approvalAvatar=render(h(component('Avatar').Avatar,{size:'l',shape:'circled',customText:'КК',className:'approvalAvatar','aria-hidden':true}))
+for(const view of ['default','accent','positive']){
+ for(const size of ['m','s']){
+  templates[view+size]=render(h(component('Badge').Badge,{view,size,transparent:true,pilled:true,text:'TEXT'}))
+ }
+}
+// Keep the DAIS table structure and styles for dynamic, locally stored rows.
+const widths={
+ registry:[44,340,130,130,204,148,160,174,190,210,190,210,180,190,220,190,200],
+ targets:[48,240,108,160,100,120,130,180],monitor:[48,310,185],
+ actual:[230,160,150,175,165,190],monitorActual:[230,175,165,190]
+}
+for(const [name,sizes] of Object.entries(widths)){
+ const columns=sizes.map((width,i)=>({id:'col'+i,label:'HEADER_'+i,width,enableSorting:false,enableResizing:false}))
+ const sample=Object.fromEntries(columns.map(({id},i)=>[id,'VALUE_'+i]))
+ const html=render(h(component('TableSDDS').TableSDDS,{columns,data:[{id:'sample',...sample}],className:'tblwrap',size:'s',borderVariant:'all',stickyHeader:true}))
+ const row=html.match(/<tbody[^>]*>(.*?)<\/tbody>/)?.[1]
+ if(!row||!row.includes('VALUE_0'))throw Error('Unexpected TableSDDS markup')
+ templates[name]={shell:html.replace(row,'PILOT_ROWS'),row}
+}
 const css=sheet.getStyleTags().replace(/<[^>]+>/g,'').replace(/data-styled[^\n]*\n/g,'').replaceAll('/*!sc*/','')
 const tokens=fs.readFileSync(path.join(root,'node_modules/@sddsjs/sdds_finai/css/sdds_finai_default__light.css'),'utf8')
 const used=new Set([...css.matchAll(/var\((--[\w-]+)/g)].map(m=>m[1]))

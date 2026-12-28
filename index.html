@@ -572,13 +572,9 @@ div.tcard{cursor:default}div.tcard:hover{transform:none;box-shadow:none}
 .pf input[type=file]{max-width:100%}
 .pf small{text-align:right}
 .pilots .tblwrap{border:1px solid #e0e6eb;border-radius:12px}
-.pilots table{width:100%;font-size:13px}
-.pilots th,.pilots td{padding:8px;white-space:nowrap;border-right:1px solid #e0e6eb}
-.pilots th{background:#eaf3f9;font-weight:600;color:var(--ink)}
 .pilotgrid th{white-space:normal;min-width:102px}
 .pilotgrid td input,.pilotgrid td select{border:0;background:#fff6e4;width:128px;padding:8px}
 .registry{padding:16px}
-.registry td{padding:2px 8px}
 .registry td button{padding:4px;height:30px;font-size:13px}
 .registry .toolbar{margin:10px 0}
 #psearch{flex:1;margin:0;background:var(--hover)}
@@ -1182,11 +1178,12 @@ function vPilots(editing=false){
  const steps=['Основная информация','Конструктор офферов','КПЭ','ФЭО','Чек-лист','Маршрут согласования','Формирование ЦГ/КГ'];
  const stages=['Фактическое изменение КПЭ','Решение по пилоту'];
  const title=list?'Пилоты':card?esc(name(id)):check?'Создание пилота':'Подведение итогов';
+ const badge=(label,view="default",size="s")=>daisUI[view+size].replace("TEXT",()=>esc(label));
 
  const goals=['Подготовьте пилот','Укажите фактический КПЭ','Примите решение по пилоту','Отправьте итоги в реестр'];
  const next=['подготовить пилот','указать фактический КПЭ','принять решение по пилоту','отправить итоги в реестр'];
  const path=`<details class="pilotpath"><summary class="gam">${progressRing(k/4)}<span>Путь пилота · ${k} из 4</span></summary>
- <div class="card"><div class="goalhead"><strong>Путь пилота</strong>${daisUI.accent.replace('TEXT',k+' из 4')}</div>
+ <div class="card"><div class="goalhead"><strong>Путь пилота</strong>${badge(k+' из 4','accent','m')}</div>
  <div class="goalhint">${k===4?'Все четыре этапа пройдены.':'Ближайшая цель — '+next[k]+'.'}</div>
  ${daisUI['pilotProgress'+k]}
  ${goals.map((label,i)=>`<div class="goalrow" inert>${daisUI['goal'+(i<k)].replaceAll('FIELD','pilotGoal'+i).replaceAll('LABEL',label)}</div>`).join('')}</div></details>`;
@@ -1200,7 +1197,14 @@ function vPilots(editing=false){
  const tabs=`<div class="offerTabs">${daisUI['offers'+tab]
    .replace(/OFFER(\d)/g,(_,i)=>esc(offers[i]))
    .replace(/<button /g,'<button type="button" ').replace(/data-p="offer(\d)"/g,(_,i)=>`data-p="offer${i}" aria-pressed="${Number(i)===tab}"`)}</div>`;
- const table=(cols,rows)=>`<div class="tblwrap"><table><thead><tr>${cols.map(s=>`<th>${s}</th>`).join('')}</tr></thead><tbody>${rows.join('')}${metric?('<tr aria-hidden="true">'+'<td></td>'.repeat(cols.length)+'</tr>').repeat(5):''}</tbody></table></div>`;
+ const stageBadge=(label,ok)=>`<span class="pstage" id="pstage">${badge(label,ok?'positive':'default','m')}</span>`;
+ const table=(cols,rows)=>{
+   const schema=list?'registry':metric?(cols.length===6?'actual':'monitorActual'):(cols.length===8?'targets':'monitor');
+   const {shell,row}=daisUI[schema];
+   const content=rows.map(cells=>row.replace(/VALUE_(\d+)/g,(_,i)=>cells[i])).join('');
+   const blanks=metric?row.replace(/VALUE_\d+/g,"").replace("<tr ","<tr aria-hidden=\"true\" ").repeat(5):"";
+   return shell.replace(/HEADER_(\d+)/g,(_,i)=>esc(cols[i])).replace('PILOT_ROWS',()=>content+blanks);
+ };
  const file=(key,s,example)=>`<label class="pf">${s}<span class="pfile">${esc(a[key]||example)}</span><input class="pfileinput" type="file" name="${key}" accept=".xlsx,.xls,.pdf"></label>`;
  let body='',left='',right='',actions='',top='';
  if(list){
@@ -1211,7 +1215,10 @@ function vPilots(editing=false){
  top=btn('create','Создать пилот','pri');
  body=`<div class="card registry"><div class="seg">${['Все пилоты','Мои пилоты'].map((s,j)=>`<button data-p="filter${j}" aria-pressed="${!!UI.allPilots===!j}">${s}</button>`).join('')}</div><div class="toolbar"><input type="search" id="psearch" placeholder="Поиск" aria-label="Поиск">${btn('export','Выгрузить')}</div>${table(cols,visibleIds.map((i,j)=>{
  const st=phase(i),end=st==='Завершён';
- return `<tr><td>${j+1}</td><td>${btn('open'+i,esc(name(i)),'ghost')}</td><td>Пилот</td><td>${esc(db[i]?.fields?.unit||(i%5?'Финансы':'Риски'))}</td><td><span class="badge sm ${end?'b-pos':st==='Запущен'?'b-acc':'b-def'}">${st}</span></td><td><span class="badge sm ${end?'b-def':'b-acc'}">${end?'Завершён':'В реестре'}</span></td><td>01.01.2026</td><td>31.12.2026</td><td>${esc(db[i]?.fields?.author||(i>24&&i<=28?'Иванов В. И.':'Котова М. А.'))}</td><td>Котова М. А. + 6</td><td>Пилот</td><td>Название территории + 7</td><td>Сегмент</td><td>Модель обслуживания</td><td>31.12.2026</td><td>Гипотеза пилота</td><td>56 567 000</td></tr>`
+ return [j+1,btn('open'+i,esc(name(i)),'ghost'),'Пилот',esc(db[i]?.fields?.unit||(i%5?'Финансы':'Риски')),
+   badge(st,end?'positive':st==='Запущен'?'accent':'default'),badge(end?'Завершён':'В реестре',end?'default':'accent'),
+   '01.01.2026','31.12.2026',esc(db[i]?.fields?.author||(i>24&&i<=28?'Иванов В. И.':'Котова М. А.')),
+   'Котова М. А. + 6','Пилот','Название территории + 7','Сегмент','Модель обслуживания','31.12.2026','Гипотеза пилота','56 567 000']
  }))}<div class="pages"><nav aria-label="Страницы пилотов"></nav><span id="pcount"></span><label>Показывать по <select aria-label="Пилотов на странице"><option>10</option><option>20</option><option selected>50</option></select></label></div></div>`;
  }else if(card){
  const info=(key,label,fallback,kind='text')=>{
@@ -1223,12 +1230,11 @@ function vPilots(editing=false){
     `<input ${props} maxlength="200" value="${value}">`;
    return `<label class="fact"><small>${label}</small>${control}</label>`
  };
- const sber=esc(a.sberDocs??'DEMO-26');
  const sectionLink=(label,i)=>`<button type="button" class="btn pstep" data-p="section${i}" ${section===i?'aria-current="page"':''}>${label}</button>`;
  left=`<h3>Этапы пилота</h3><div class="stageList"><details ${section===7?'':'open'}><summary>Создание пилота</summary>${steps.map(sectionLink).join('')}</details>${sectionLink('Файлы пилота',7)}${!done?btn('metric','Подведение итогов','pstep'):''}</div>
  <div class="resources"><details ${section===0?"open":""}><summary>Версии и SberDocs</summary>
- <div class="docRow">Версии<div><span class="badge sm b-acc">Версия 3</span> <span class="badge sm b-acc">+2</span></div></div>
- <div class="docRow">Номер SberDocs<div><span class="badge sm b-def">${sber}</span> ${done?'':`<button type="button" data-p="edit-doc" aria-label="Изменить номер SberDocs"><pl-icon class="pi-EditOutline" style="--size:16px" aria-hidden="true"></pl-icon></button>`}<br><span class="badge sm b-def">DEMO-25</span></div></div></details>
+ <div class="docRow">Версии<div>${badge('Версия 3','accent')} ${badge('+2','accent')}</div></div>
+ <div class="docRow">Номер SberDocs<div>${badge(a.sberDocs??'DEMO-26')} ${done?'':`<button type="button" data-p="edit-doc" aria-label="Изменить номер SberDocs"><pl-icon class="pi-EditOutline" style="--size:16px" aria-hidden="true"></pl-icon></button>`}<br>${badge('DEMO-25')}</div></div></details>
  <details ${section===0?"open":""}><summary>Платформы тестирования</summary>${['АС Сегментатор','Платформа ExpLab','АБ-Платформа'].map(t=>`<div class="platform">${t}</div>`).join('')}</details></div>`;
  const lifeStep=done?4:section>=6?3:({'Отправлен в реестр':1,'Запущен':2,'Отправлен в SberDocs':2,'Подведение итогов':3}[p.phase]??0);
  right=`<h3>Жизненный цикл пилота</h3>${daisUI['life'+lifeStep]}`;
@@ -1257,7 +1263,7 @@ function vPilots(editing=false){
  right='<b>Фактическое изменение КПЭ и метрик мониторинга</b><p>Гипотеза</p>';
  const grid=(isK)=>table(['Название критерия успешности',...(isK?['Целевое значение при запуске, %','Целевое изменение']:[]),'Фактическое значение целевой метрики','Оценка стат. значимости аплифта','Комментарий к расчёту'],[30,20,26].map((v,i)=>{
  const m=(isK?'k':'m')+tab+i;
- return `<tr><td>Название критерия</td>${isK?`<td>${v}</td><td>${[145,453,235][i]}</td>`:''}<td><input aria-label="Фактическое значение" name="${m}" value="${esc(a[m]??'1 787 000,00')}"></td><td><select aria-label="Значимость" name="${m}s">${['Выберите','Да','Нет'].map((s,j)=>`<option ${(a[m+'s']??['Выберите','Да','Нет'][i])===s?'selected':''}>${s}</option>`).join('')}</select></td><td><input aria-label="Комментарий к расчёту" name="${m}c" value="${esc(a[m+'c']??'Длинный комментарий')}"></td></tr>`
+ return ['Название критерия',...(isK?[v,[145,453,235][i]]:[]),`<input aria-label="Фактическое значение" name="${m}" value="${esc(a[m]??'1 787 000,00')}">`,`<select aria-label="Значимость" name="${m}s">${['Выберите','Да','Нет'].map((s,j)=>`<option ${(a[m+'s']??['Выберите','Да','Нет'][i])===s?'selected':''}>${s}</option>`).join('')}</select>`,`<input aria-label="Комментарий к расчёту" name="${m}c" value="${esc(a[m+'c']??'Длинный комментарий')}">`]
  }));
  body=`<h2>Фактическое изменение КПЭ</h2><div class="period">Фактические даты пилота или акции<div>${field('from','','2026-01-01','date')}<pl-icon class="pi-ArrowRight" style="--size:16px" aria-hidden="true"></pl-icon>${field('to','','2026-12-31','date')}</div></div><h3>Фактическое изменение КПЭ и метрик мониторинга</h3>${tabs}<details class="kpi" open><summary>КПЭ</summary>${grid(true)}</details><details class="kpi" open><summary>Метрики</summary>${grid(false)}</details><h3>Гипотеза</h3><div class="pilotinfo">Гипотеза при запуске<p>Персональный план первой недели сократит срок адаптации сотрудников.</p></div><p>Выберите результат тестирования гипотезы<span class="requiredMark">*</span></p>${choices('result',['Подтверждена','Опровергнута','Не удалось оценить'])}<div id="reason"></div>${area('comment','Комментарий *',true)}`;
  }else{
@@ -1280,7 +1286,7 @@ function vPilots(editing=false){
   const submit=check||metric?'Далее':UI.pilotScene==='error'?'Повторить отправку':'Отправить решение в реестр';
   actions=`${warning}<div class="pfooter">${secondary}${actionButton(submit,'id="pSend"','accent',true)}</div>`;
  }
- $('#head').innerHTML=`<div class="pnav hrow"><div class="pcrumb">${crumb}</div><span id="pstage" class="hbadge hb-def pstage ${k===4?'ok':''}">${stage}</span>${path}<div class="pactions"><button id="useful" class="plink">${ICO.bulb} Полезно знать</button>${tools}</div></div>`;
+ $('#head').innerHTML=`<div class="pnav hrow"><div class="pcrumb">${crumb}</div>${stageBadge(stage,k===4)}${path}<div class="pactions"><button id="useful" class="plink">${ICO.bulb} Полезно знать</button>${tools}</div></div>`;
  $('#view').innerHTML=`<div class="pilots">${list?body:`<div class="pilotgrid ${check?"creation":card?"overview":"results"}"><aside class="card sheet">${left}</aside><form id="pilotform" class="${card?'':'card sheet'}">${body}${actions}</form><aside class="sheet">${right}</aside></div>`}</div>`;
  const go=s=>{if(s==='list'){UI.previewProject=null;UI.pilotScene=null;UI.afterPilot=!!p.sent}if(s!=='decision'&&UI.pilotScene==='error')UI.pilotScene=null;UI.pilotPage=s;save();render();window.scrollTo(0,0)};
 
@@ -1375,7 +1381,7 @@ function vPilots(editing=false){
        button.onclick=()=>showPage(i);
        return button;
      }));
-     $('.registry .tblwrap').scrollTop=0;
+     $('.registry .table-scrollable-container').scrollTop=0;
    }
    search.oninput=size.onchange=()=>showPage();
    showPage();return
@@ -1383,7 +1389,7 @@ function vPilots(editing=false){
  function reason(){if(!metric)return;
  const q=a.result==='Опровергнута'?'Почему гипотеза опровергнута':a.result==='Не удалось оценить'?'Почему не удалось оценить гипотезу':'';
  $('#reason').innerHTML=q?`<label class="pf">${q} *<select name="reason" required><option>Другое</option></select></label>`:''}
- function validate(){if(!check)return;const missing=form.querySelector('fieldset:not(:has(:checked))');$('#checkdone').hidden=!!missing;form.querySelector('[data-p=fill-check]').disabled=!missing;$('#pSend').disabled=!!missing;$('#pstage').classList.toggle('ok',!missing);$('#pstage').textContent=missing?'Чек-лист':'Чек-лист пройден'}
+ function validate(){if(!check)return;const missing=form.querySelector('fieldset:not(:has(:checked))');$('#checkdone').hidden=!!missing;form.querySelector('[data-p=fill-check]').disabled=!missing;$('#pSend').disabled=!!missing;$('#pstage').outerHTML=stageBadge(missing?'Чек-лист':'Чек-лист пройден',!missing)}
  reason();validate();
  form.oninput=e=>{const t=e.target;
  if(t.name.startsWith('q')){

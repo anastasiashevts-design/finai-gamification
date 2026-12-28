@@ -95,3 +95,7 @@ body .d-action,body .btn:not(.pstep):not(.chip){
  min-height:32px!important;
  padding-block:0;
 }
+.pilots .tblwrap{display:flex;width:100%;min-width:0}
+.pilots .table-scrollable-container{width:100%;min-height:0;overflow:auto}
+.pilots .table__table-element{min-width:100%}
+.pilots .table__body-row-element[hidden]{display:none}
