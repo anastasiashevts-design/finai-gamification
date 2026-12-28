@@ -12,7 +12,7 @@ function pilotSection({section,a,info,tabs,tab,table,editing}){
  const more=i=>`<button type="button" data-condition="${i}">Подробнее</button>`;
  const wrap=html=>`<div class="pilotSection projectInfo">${html}</div>`;
  if(section===1)return wrap(
-  box(`<h3>Формирование целевой аудитории</h3><div class="fields">${info('segments','Клиентские сегменты','PreBilling')}${info('model','Модель обслуживания','Единая модель планирования финансового результата')}</div>
+  box(`<h3>Формирование целевой аудитории</h3>${editing?`<div class="pilotBanner segmentBanner"><h3>Перейдите в АС «Сегментатор»<br>и нажмите «Сформировать тест»</h3><p>Будет сформирована ЦА. После этого вернитесь к заполнению карточки пилота. Для работы с АС «Сегментатор» нужно запросить доступ в Друге.</p>${actionButton('Перейти','data-external="АС Сегментатор"','secondary')} ${actionButton('Оформить заявку в Друге','data-external="Друг"','secondary')}</div>`:''}<div class="fields">${info('segments','Клиентские сегменты','PreBilling')}${info('model','Модель обслуживания','Единая модель планирования финансового результата')}</div>
   ${long('description','Описание ЦА',texts[0])}${long('territories','Территории',texts[1])}`)+
   (editing?'':tabs)+box(field('channel','Канал пилота','Мобильная сеть')+field('region','Целевая территория оффера',texts[2]))+
   box(long('hypothesis'+tab,'Гипотеза',texts[3])+`<div class="fields">${long('asis'+tab,'As Is',texts[4])}${long('tobe'+tab,'To Be',texts[5])}</div>`)+
@@ -20,7 +20,10 @@ function pilotSection({section,a,info,tabs,tab,table,editing}){
   ${box('<h3>Поощрение</h3>'+field('reward','Срок начисления поощрения','23.11.2026 — 30.11.2026')+pair('Условие поощрения',more(1)))}</div>`);
  if(section===2){
   const m=monitor[tab===1?1:0];
-  return wrap((editing?'':tabs)+box(`<div class="fields">${['Плановая дата подведения итогов','Дата промежуточного мониторинга','Дата постмониторинга','Сценарий оценки пилота'].map((s,i)=>field('kpi'+i+'_',s,i===3?['Сценарий CLTV','Транзакционный сценарий','Открытый сценарий','Сценарий CLTV'][tab]:'01.01.2025')).join('')}</div>`)+
+  const scenario=['Сценарий CLTV','Транзакционный сценарий','Открытый сценарий','Сценарий CLTV'][tab];
+  return wrap((editing?'':tabs)+`<div class="fields kpiSummary">`+
+  box(['Плановая дата подведения итогов','Дата промежуточного мониторинга','Дата постмониторинга'].map((s,i)=>field('kpi'+i+'_',s,'01.01.2025')).join(''))+
+  box(field('kpi3_','Сценарий оценки пилота',scenario),'scenarioArt')+'</div>'+
   box('<h3>КПЭ пилота</h3>'+table(['№','Показатель','Ед. измерения','Тип расчёта','AS IS','Изменение, %','TO BE','Комментарий к расчёту'],kpis.map((s,i)=>[i+1,s,[0,3].includes(i)?'%':'руб.',i===0?'Обязательный КПЭ':i<4?'АБ-Платформа':'Свой расчёт',[null,null,700,1000,1200,340,1400][i]??'—',[null,null,23,45,37,21,27][i]??'—',i?'1 787 000,00':'—',i?'Длинный комментарий':'—']))+
   '<h3>Метрики мониторинга</h3>'+table(['№','Показатель','Тип расчёта'],m.map((s,i)=>[i+1,s,i<m.length-3?'АБ-Платформа':'Свой расчёт']))));
  }
@@ -36,7 +39,7 @@ function pilotSection({section,a,info,tabs,tab,table,editing}){
  }
  if(section===6){
   const comm=a.communication!=='Нет';
-  return wrap(box(`<h2>Перейдите на АБ-платформу<br>и нажмите «Сформировать тест»</h2><p>${esc(groups[comm?0:1])}</p>${actionButton('Перейти','data-external="АБ-Платформа"','secondary')} ${comm?actionButton('Оформить заявку в Друге','data-external="Друг"','secondary'):''}`,'pilotAB'))
+  return wrap(box(`<h2>Перейдите на АБ-платформу<br>и нажмите «Сформировать тест»</h2><p>${esc(groups[comm?0:1])}</p>${actionButton('Перейти','data-external="АБ-Платформа"','secondary')} ${comm?actionButton('Оформить заявку в Друге','data-external="Друг"','secondary'):''}`,'pilotBanner pilotAB'))
  }
  if(section===7){
   const files=list=>list.map(s=>`<div class="pilotFile"><pl-icon class="pi-DocumentOutline" aria-hidden="true"></pl-icon>${esc(s)}</div>`).join('');

@@ -268,9 +268,9 @@
 .projectInfo .fact small{display:block;margin:0 0 6px}
 .projectInfo .fact>div{line-height:22px}
 .projectInfo>.card:first-child .fact:nth-child(2)>div:not([data-root]){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.projectInfo .team{position:relative}
-.projectInfo .team:has(img){padding-right:36%}
-.cardFinni{width:38%;max-width:196px;position:absolute;right:0;bottom:10px;pointer-events:none}
+.projectInfo .team{position:relative;overflow:hidden;min-height:194px}
+.overview .fields .team:has(.pilotFolder){padding-right:40%}
+.pilotFolder{position:absolute;width:47%;max-width:252px;right:0;bottom:0;pointer-events:none}
 .projectInfo .fact >:is(input,textarea,select){display:block;width:100%;min-width:0;border:1px solid #c7d9e6;border-radius:8px;padding:10px 12px;background:white;resize:vertical}
 .projectInfo .fact >select:focus{outline:2px solid var(--surface-accent);outline-offset:1px}
 .overview aside[inert]{opacity:.65}
@@ -291,7 +291,7 @@
 @media(max-width:760px){
  .overview .fields .full{gap:16px}
  .overview .projectInfo>.card:first-child .fact:nth-child(2)>div:not([data-root]){white-space:normal}
- .overview .projectInfo .team:has(img){padding-right:38%}
+
 }
 .showPilots:has(.editing) .head{position:sticky;top:0;z-index:9;background:var(--bg)}
 .projectInfo .fact >:is(input,textarea,select){scroll-margin-top:120px}
@@ -356,8 +356,22 @@
 .contact .approvalAvatar{flex:none}
 .fileHeading{justify-content:space-between;flex-wrap:wrap}
 .pilotSection .fileHeading h2{margin:0}
-.pilotSection .pilotAB{padding:24px;background:radial-gradient(ellipse 20% 60% at 106% 100%,#62ecff 60%,transparent 61%),linear-gradient(95deg,#5cff8d88,#cdd8ff88,transparent 80%) top/100% 8px no-repeat,white}
-.pilotAB p{max-width:64ch}
+.pilotSection,.results #pilotform{container-type:inline-size}
+#pilotform .pilotSection .pilotBanner{padding:20px 42% 20px 24px;background:white url(img/pilot-settings.png) right center/100% auto no-repeat;min-height:196px}
+#pilotform .pilotSection .segmentBanner{background-image:url(img/pilot-rocket.png);padding-right:31%;min-height:164px;margin-bottom:16px;border-radius:12px}
+.pilotBanner .d-action{margin:4px 4px 0 0}
+.pilotSection .scenarioArt{min-height:192px;background:white url(img/pilot-target.png) right bottom/100% auto no-repeat}
+.scenarioArt .fact{max-width:60%}
+.results .period{position:relative;min-height:160px;padding:20px 32% 20px 0;display:flex;flex-direction:column;justify-content:center;border-radius:12px;overflow:hidden}
+.period>img{position:absolute;bottom:0;right:0;width:30%;max-width:317px}
+@container(max-width:780px){
+ #pilotform .pilotSection .pilotBanner{padding:16px 16px 23%;background-position:right bottom}
+ .pilotSection .kpiSummary{grid-template-columns:minmax(0,1fr)}
+ .pilotSection .scenarioArt{background-size:min(100%,536px) auto}
+ .results .period{padding-right:0;padding-bottom:100px}
+ .period>img{width:164px}
+}
+
 .pilotConditions{border:0;border-radius:20px;padding:24px;margin:auto;width:min(560px,92vw);color:var(--ink);overflow-wrap:anywhere}
 .pilotConditions::backdrop{background:#28343866}
 .pilotConditions>div{max-height:60vh;overflow:auto}
@@ -365,7 +379,7 @@
 .pilotConditions small{display:block;color:var(--ink3);margin:12px 0 4px}
 .pilotConditions form{text-align:right}
 @media(min-width:1101px){.overview>aside{position:sticky;top:16px}}
-@media(max-width:1100px){.overview:has(.pilotSection) aside:first-child{grid-row:1;height:auto}.overview:has(.pilotSection) form{grid-row:2}}
+@media(max-width:1100px){.overview:has(.pilotSection) aside:first-child{grid-row:1;height:auto}.overview:has(.pilotSection) form{grid-row:2}.overview:has(.pilotSection) aside:last-child{grid-row:3}}
 /* Реестр, Pixso 4:1005872 */
 .registry .visuallyHidden{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 .registry.card .registryTools{align-items:center;height:34px;gap:4px;padding:1px 6px 1px 4px;background:var(--surface)}

@@ -577,7 +577,7 @@ button.gam>div:first-child,button.gam svg{width:16px;height:16px;flex:0 0 16px;d
 .registry th{position:sticky;top:0;z-index:1}
 @media(max-width:1100px){.pilotgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:650px){.pilotgrid .fields{grid-template-columns:minmax(0,1fr)}.pilotgrid fieldset{min-inline-size:0}.pilotgrid legend{max-width:100%}.pilotpath{align-self:flex-end}.head:has(+ .content .pilots) h1{overflow-wrap:anywhere}}
-</style><link rel="stylesheet" href="pilots.css?v=b691377dbbfd">
+</style><link rel="stylesheet" href="pilots.css?v=033d6f4728fa">
 <style>
 /* SDDS FinAI. Compact navigation uses Text, page headings use Display. */
 .pcrumb h1:not(:only-child){font-family:var(--f);letter-spacing:-.02em}
@@ -595,7 +595,7 @@ button.gam>div:first-child,button.gam svg{width:16px;height:16px;flex:0 0 16px;d
 <link rel="stylesheet" href="dais/finai.css?v=f870e16c13f4">
 <script src="dais/ui.js?v=1f431756233f"></script>
 <script src="pilot-examples.js?v=e1d23deca971"></script>
-<script src="pilot-sections.js?v=acd26103f485"></script>
+<script src="pilot-sections.js?v=8f45b994cc29"></script>
 </head>
 <body>
 
@@ -1273,7 +1273,7 @@ function vPilots(editing=false){
  ${editing?`<div class="full card sheet fields">${info('title','Название пилота',name(id))}${info('sberDocs','Номер SberDocs','DEMO-26')}</div>`:''}
  <div class="card sheet">${info('period','Период','23.07.2025 — 28.07.2025')}${info('method','Метод оценки эффективности','Мэтчинг клиентов (подбор контрольной группы по заданным параметрам)','long')}${info('object','Объект рандомизации','КМ ЮЛ')}</div>
  <div class="card sheet team">${info('author','Автор документа',id>24&&id<=28?'Иванов В. И.':'Котова М. А.')}${info('unit','Блок инициатора','Розничный бизнес')}${info('lead','Руководитель пилота','Котова М. А.')}
- ${editing?'':`<img class="cardFinni" src="${pilotArt(done?'launch':p.phase?'check':'start')}" alt="Финни">`}</div>
+ <img class="pilotFolder" src="img/pilot-folder.png" alt=""></div>
  <div class="full card sheet">${info('subject','Что тестируется','Бонусы, призы и другие вознаграждения клиента (без ПЛ Спасибо), запуск нового продукта, изменение механики продаж существующего продукта (базовая потребность, спутник, КДВ и т. д.), изменение неценовых условий существующего продукта, изменение ценовых условий существующего продукта (тарифы и ставки)','long')}</div>
  <div class="full card sheet fields">${info('communication','Коммуникация через SberCampaigning','Да','option')}${info('groups','Как формируется список ЦГ/КГ?','Список ЦГ/КГ формируется до запуска инициативы','long')}</div>${p.sent?`<div class="full card sheet"><h3>Подведение итогов</h3>${pair('Гипотеза',esc(a.result))}${pair('Решение по пилоту',esc(offers.map((s,i)=>a['decision'+i]).filter(Boolean).join(', ')))}</div>`:''}</div>`;
  if(section)body=pilotSection({section,a,info,tabs,tab,table,editing});
@@ -1296,7 +1296,7 @@ function vPilots(editing=false){
  const m=(isK?'k':'m')+tab+i;
  return ['Название критерия',...(isK?[v,[145,453,235][i]]:[]),`<input aria-label="Фактическое значение" name="${m}" value="${esc(a[m]??'1 787 000,00')}">`,`<select aria-label="Значимость" name="${m}s">${['Выберите','Да','Нет'].map((s,j)=>`<option ${(a[m+'s']??['Выберите','Да','Нет'][i])===s?'selected':''}>${s}</option>`).join('')}</select>`,`<input aria-label="Комментарий к расчёту" name="${m}c" value="${esc(a[m+'c']??'Длинный комментарий')}">`]
  }));
- body=`<h2>Фактическое изменение КПЭ</h2><div class="period">Фактические даты пилота или акции<div>${field('from','','2026-01-01','date')}<pl-icon class="pi-ArrowRight" style="--size:16px" aria-hidden="true"></pl-icon>${field('to','','2026-12-31','date')}</div></div><h3>Фактическое изменение КПЭ и метрик мониторинга</h3>${tabs}<details class="kpi" open><summary>КПЭ</summary>${grid(true)}</details><details class="kpi" open><summary>Метрики</summary>${grid(false)}</details><h3>Гипотеза</h3><div class="pilotinfo">Гипотеза при запуске<p>Персональный план первой недели сократит срок адаптации сотрудников.</p></div><p>Выберите результат тестирования гипотезы<span class="requiredMark">*</span></p>${choices('result',['Подтверждена','Опровергнута','Не удалось оценить'])}<div id="reason"></div>${area('comment','Комментарий *',true)}`;
+ body=`<h2>Фактическое изменение КПЭ</h2><div class="period"><img src="img/pilot-screen.png" alt="">Фактические даты пилота или акции<div>${field('from','','2026-01-01','date')}<pl-icon class="pi-ArrowRight" style="--size:16px" aria-hidden="true"></pl-icon>${field('to','','2026-12-31','date')}</div></div><h3>Фактическое изменение КПЭ и метрик мониторинга</h3>${tabs}<details class="kpi" open><summary>КПЭ</summary>${grid(true)}</details><details class="kpi" open><summary>Метрики</summary>${grid(false)}</details><h3>Гипотеза</h3><div class="pilotinfo">Гипотеза при запуске<p>Персональный план первой недели сократит срок адаптации сотрудников.</p></div><p>Выберите результат тестирования гипотезы<span class="requiredMark">*</span></p>${choices('result',['Подтверждена','Опровергнута','Не удалось оценить'])}<div id="reason"></div>${area('comment','Комментарий *',true)}`;
  }else{
  right='';
  body=`<h2>Решение по пилоту</h2><h3>Финансовый эффект</h3><div class="fields">${['Плановый бюджет, руб.','Фактический потраченный бюджет, руб.','Плановый дополнительный расход на пилот или акцию','Фактический дополнительный расход на пилот или акцию','Ожидаемый финансовый эффект при запуске, руб.','Фактический финансовый эффект, руб.','Расходы на 1 клиента в пилоте, руб.'].map((s,i)=>field('budget'+i,s,[0,1,4,5].includes(i)?'1 345 678,00':'')).join('')}</div>${area('calc','Комментарий: как рассчитан фактический финансовый эффект')}${file('doc','Добавьте документ с расчётом фактического финансового эффекта','Документ.xlsx')}<h3>Решение по пилоту</h3>${tabs}<p>Выберите решение<span class="requiredMark">*</span></p>${choices('decision'+tab,['Рекомендуется к тиражу','Отказ от тиража','Продление'])}${area('next'+tab,'Что в следующий раз делаем по-другому')}<h3>Пост-мониторинг</h3>${field('post','Фактическая дата пост-мониторинга','2026-12-31','date')}<h3>Служебная записка</h3>${file('memo','Скачайте, заполните и загрузите сгенерированный документ','Служебная записка.xlsx')}`;
