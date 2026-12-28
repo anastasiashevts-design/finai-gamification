@@ -96,8 +96,9 @@
 .registry .seg button{font-size:12px;border-radius:0;color:var(--text-secondary)}
 .registry .seg button[aria-pressed=true]{box-shadow:inset 0 -2px var(--ink);color:var(--ink)}
 .pilots .registryTools{width:100%;flex:none;gap:6px;padding:4px 10px;border-inline:1px solid var(--rule);border-radius:0;color:var(--text-secondary)}
-.registryTools #psearch{flex:1;min-width:0;height:24px;border:none;padding:0 4px;background:transparent;font-size:12px}
-.registryTools:focus-within{box-shadow:inset 0 0 0 1px var(--outline-accent)}
+.registryTools .registrySearch{min-width:0;flex:1;height:32px;color:var(--text-secondary)}
+.registryTools .registrySearch .input-wrapper{height:100%;max-height:32px;box-shadow:none;padding-inline:8px}
+.registryTools #psearch{color:var(--text-primary);caret-color:var(--text-accent)}
 .showPilots .registry .tblwrap{flex:1;min-height:0;max-height:none;border-radius:0;overflow:auto}
 .pilots .tblwrap,.questions{scrollbar-width:thin;scrollbar-color:#cfdee7 transparent}
 .registry td{white-space:nowrap}
@@ -367,7 +368,7 @@
 @media(max-width:1100px){.overview:has(.pilotSection) aside:first-child{grid-row:1;height:auto}.overview:has(.pilotSection) form{grid-row:2}}
 /* Реестр, Pixso 4:1005872 */
 .registry .visuallyHidden{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-.registry.card .registryTools{align-items:center;height:34px;gap:4px;padding:1px 6px 1px 12px;background:var(--surface)}
+.registry.card .registryTools{align-items:center;height:34px;gap:4px;padding:1px 6px 1px 4px;background:var(--surface)}
 .registryTools i{border-left:1px solid var(--rule);height:20px;margin:0 4px}
 .registry .icon-root-container svg{display:block}
 .registry .d-action.clear{width:32px;min-width:32px;padding:0;color:var(--ink)}

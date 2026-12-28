@@ -38,6 +38,11 @@ const icons=req('@salutejs/plasma-icons')
 for(const icon of ['Drag','SettingsOutline','FullscreenOn','FullscreenOff','RowHeightFill']){
  templates[icon]=render(h(icons['Icon'+icon],{size:'xs',color:'currentColor'}))
 }
+templates.registrySearch=render(h(finai.TextField,{
+ id:'psearch',className:'registrySearch',size:'xs',appearance:'clear',type:'search',
+ defaultValue:'SEARCH_VALUE',placeholder:'Поиск','aria-label':'Поиск',autoComplete:'off',
+ contentLeft:h(icons.IconSearch,{size:'xs',color:'currentColor'})
+})).replace('value="SEARCH_VALUE"','value=""').replace(/ aria-(labelledby|describedby)="[^"]*"/g,'')
 templates.registryTools=render(h(component('Toolbar').Toolbar,{
  orientation:'horizontal',hasShadow:false,size:'s',className:'registryTools',role:'group','aria-label':'Инструменты таблицы'
 },'TOOLS'))

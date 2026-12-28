@@ -577,7 +577,7 @@ button.gam>div:first-child,button.gam svg{width:16px;height:16px;flex:0 0 16px;d
 .registry th{position:sticky;top:0;z-index:1}
 @media(max-width:1100px){.pilotgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:650px){.pilotgrid .fields{grid-template-columns:minmax(0,1fr)}.pilotgrid fieldset{min-inline-size:0}.pilotgrid legend{max-width:100%}.pilotpath{align-self:flex-end}.head:has(+ .content .pilots) h1{overflow-wrap:anywhere}}
-</style><link rel="stylesheet" href="pilots.css?v=d74a32f6f208">
+</style><link rel="stylesheet" href="pilots.css?v=b691377dbbfd">
 <style>
 /* SDDS FinAI. Compact navigation uses Text, page headings use Display. */
 .pcrumb h1:not(:only-child){font-family:var(--f);letter-spacing:-.02em}
@@ -591,9 +591,9 @@ button.gam>div:first-child,button.gam svg{width:16px;height:16px;flex:0 0 16px;d
 <style>
 .hrow .crumb16 h1.cur{font:inherit;font-weight:500;letter-spacing:inherit;text-wrap:nowrap}
 </style>
-<link rel="stylesheet" href="dais/ui.css?v=dd14aa197921">
+<link rel="stylesheet" href="dais/ui.css?v=376d2f786de0">
 <link rel="stylesheet" href="dais/finai.css?v=f870e16c13f4">
-<script src="dais/ui.js?v=0d91aa2e26fe"></script>
+<script src="dais/ui.js?v=1f431756233f"></script>
 <script src="pilot-examples.js?v=e1d23deca971"></script>
 <script src="pilot-sections.js?v=acd26103f485"></script>
 </head>
@@ -1244,7 +1244,7 @@ function vPilots(editing=false){
  const cols=['№','Название','Тип пилота','Блок','Этап','Подстатус','Начало пилота','Окончание пилота','Автор пилота','Руководитель пилота','Тема тестирования','Территории','Клиентские сегменты','Модель обслуживания','Плановая дата подведения итогов','Гипотеза','Плановый бюджет, млн руб.'];
  top=btn('create','Создать пилот','pri');
  const tool=(id,title,icon)=>actionButton(daisUI[icon],`id="${id}" aria-label="${title}" title="${title}" aria-pressed="false"`,'clear');
- body=`<div class="card registry"><div class="seg">${['Все пилоты','Мои пилоты'].map((s,j)=>`<button data-p="filter${j}" aria-pressed="${!!UI.allPilots===!j}">${s}</button>`).join('')}</div>${daisUI.registryTools.replace('TOOLS',()=>`${ICO.search}<input type="search" id="psearch" placeholder="Поиск" aria-label="Поиск">${btn('export','<pl-icon class="pi-Download" style="--size:16px" aria-hidden="true"></pl-icon> Выгрузить')}<i></i>${tool('density','Высота строк','RowHeightFill')}${tool('expandGrid','Во весь экран','FullscreenOn')}`)}<div class="gridBody">${table(cols,visibleIds.map((i,j)=>{
+ body=`<div class="card registry"><div class="seg">${['Все пилоты','Мои пилоты'].map((s,j)=>`<button data-p="filter${j}" aria-pressed="${!!UI.allPilots===!j}">${s}</button>`).join('')}</div>${daisUI.registryTools.replace('TOOLS',()=>`${daisUI.registrySearch}${btn('export','<pl-icon class="pi-Download" style="--size:16px" aria-hidden="true"></pl-icon> Выгрузить')}<i></i>${tool('density','Высота строк','RowHeightFill')}${tool('expandGrid','Во весь экран','FullscreenOn')}`)}<div class="gridBody">${table(cols,visibleIds.map((i,j)=>{
  const st=phase(i),end=st==='Завершён';
  return [j+1,`<button type="button" class="btn ghost" data-p="open${i}">${esc(name(i))}</button>`,'Пилот',esc(db[i]?.fields?.unit||(i%5?'Финансы':'Риски')),
    badge(st,end?'positive':st==='Запущен'?'accent':'default'),badge(end?'Завершён':'В реестре',end?'default':'accent'),
