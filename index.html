@@ -577,7 +577,7 @@ button.gam>div:first-child,button.gam svg{width:16px;height:16px;flex:0 0 16px;d
 .registry th{position:sticky;top:0;z-index:1}
 @media(max-width:1100px){.pilotgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:650px){.pilotgrid .fields{grid-template-columns:minmax(0,1fr)}.pilotgrid fieldset{min-inline-size:0}.pilotgrid legend{max-width:100%}.pilotpath{align-self:flex-end}.head:has(+ .content .pilots) h1{overflow-wrap:anywhere}}
-</style><link rel="stylesheet" href="pilots.css?v=90c43391dd17">
+</style><link rel="stylesheet" href="pilots.css?v=19eb4dc2cfc1">
 <style>
 /* SDDS FinAI. Compact navigation uses Text, page headings use Display. */
 .pcrumb h1:not(:only-child){font-family:var(--f);letter-spacing:-.02em}
@@ -591,9 +591,9 @@ button.gam>div:first-child,button.gam svg{width:16px;height:16px;flex:0 0 16px;d
 <style>
 .hrow .crumb16 h1.cur{font:inherit;font-weight:500;letter-spacing:inherit;text-wrap:nowrap}
 </style>
-<link rel="stylesheet" href="dais/ui.css?v=376d2f786de0">
-<link rel="stylesheet" href="dais/finai.css?v=cdddc6428763">
-<script src="dais/ui.js?v=1f431756233f"></script>
+<link rel="stylesheet" href="dais/ui.css?v=b4c2c27735d8">
+<link rel="stylesheet" href="dais/finai.css?v=970d8e8a7b0d">
+<script src="dais/ui.js?v=0c6128c3f1c5"></script>
 <script src="pilot-examples.js?v=e1d23deca971"></script>
 <script src="pilot-sections.js?v=8f45b994cc29"></script>
 </head>
@@ -1213,7 +1213,7 @@ function vPilots(editing=false){
  const badge=(label,view="default",size="s")=>daisUI[view+size].replace("TEXT",()=>esc(label));
 
  const path=`<button type="button" id="pilotPath" class="gam pilotpath" data-popbtn data-count="${k}" aria-expanded="false" aria-controls="pop">${progressRing(k/4)}<span>Путь пилота · ${k} из 4</span></button>`;
- const field=(key,s,val='',type='text')=>`<label class="pf">${s}${pilotInput('TextField',key,a[key]??val,`type="${type}" aria-label="${s||(key==='from'?'Начало':'Окончание')}"`,type==='date'?'':'Введите значение')}</label>`;
+ const field=(key,s,val='',type='text')=>`<label class="pf">${s}${pilotInput('TextField',key,a[key]??val,`type="${type}" aria-label="${s}"`,type==='date'?'':'Введите значение')}</label>`;
  const area=(key,s,required=false)=>`<label class="pf">${s.replace(/ \*$/,'<span class="requiredMark">*</span>')}${pilotInput('TextArea',key,a[key]||'','maxlength="500" '+(required?'required':''),'Введите комментарий')}<small>${(a[key]||'').length}/500</small></label>`;
  const choices=(key,opts)=>`<div class="answers">${opts.map((label,i)=>{
    const slots={FIELD:'choice-'+key+'-'+i,NAME:key,LABEL:esc(label),VALUE:esc(label)};
@@ -1296,10 +1296,17 @@ function vPilots(editing=false){
  const m=(isK?'k':'m')+tab+i;
  return ['Название критерия',...(isK?[v,[145,453,235][i]]:[]),`<input aria-label="Фактическое значение" name="${m}" value="${esc(a[m]??'1 787 000,00')}">`,`<select aria-label="Значимость" name="${m}s">${['Выберите','Да','Нет'].map((s,j)=>`<option ${(a[m+'s']??['Выберите','Да','Нет'][i])===s?'selected':''}>${s}</option>`).join('')}</select>`,`<input aria-label="Комментарий к расчёту" name="${m}c" value="${esc(a[m+'c']??'Длинный комментарий')}">`]
  }));
- body=`<h2>Фактическое изменение КПЭ</h2><div class="period"><img src="img/pilot-screen.png" alt="">Фактические даты пилота или акции<div>${field('from','','2026-01-01','date')}<pl-icon class="pi-ArrowRight" style="--size:16px" aria-hidden="true"></pl-icon>${field('to','','2026-12-31','date')}</div></div><h3>Фактическое изменение КПЭ и метрик мониторинга</h3>${tabs}<details class="kpi" open><summary>КПЭ</summary>${grid(true)}</details><details class="kpi" open><summary>Метрики</summary>${grid(false)}</details><h3>Гипотеза</h3><div class="pilotinfo">Гипотеза при запуске<p>Персональный план первой недели сократит срок адаптации сотрудников.</p></div><p>Выберите результат тестирования гипотезы<span class="requiredMark">*</span></p>${choices('result',['Подтверждена','Опровергнута','Не удалось оценить'])}<div id="reason"></div>${area('comment','Комментарий *',true)}`;
+ body=`<h2>Фактическое изменение КПЭ</h2>
+ <div class="period">${daisUI.pilotDates.replace('DATE_from',esc(a.from??'2026-01-01')).replace('DATE_to',esc(a.to??'2026-12-31'))}</div>
+ <section><h3>Фактическое изменение КПЭ и метрик мониторинга</h3>${tabs}<details class="kpi" open><summary>КПЭ</summary>${grid(true)}</details><details class="kpi" open><summary>Метрики</summary>${grid(false)}</details></section>
+ <section><h3>Гипотеза</h3><div class="pilotinfo">Гипотеза при запуске<p>Персональный план первой недели сократит срок адаптации сотрудников.</p></div><div class="resultChoice"><p>Выберите результат тестирования гипотезы<span class="requiredMark">*</span></p>${choices('result',['Подтверждена','Опровергнута','Не удалось оценить'])}</div><div id="reason"></div>${area('comment','Комментарий *',true)}</section>`;
  }else{
  right='';
- body=`<h2>Решение по пилоту</h2><h3>Финансовый эффект</h3><div class="fields">${['Плановый бюджет, руб.','Фактический потраченный бюджет, руб.','Плановый дополнительный расход на пилот или акцию','Фактический дополнительный расход на пилот или акцию','Ожидаемый финансовый эффект при запуске, руб.','Фактический финансовый эффект, руб.','Расходы на 1 клиента в пилоте, руб.'].map((s,i)=>field('budget'+i,s,[0,1,4,5].includes(i)?'1 345 678,00':'')).join('')}</div>${area('calc','Комментарий: как рассчитан фактический финансовый эффект')}${file('doc','Добавьте документ с расчётом фактического финансового эффекта','Документ.xlsx')}<h3>Решение по пилоту</h3>${tabs}<p>Выберите решение<span class="requiredMark">*</span></p>${choices('decision'+tab,['Рекомендуется к тиражу','Отказ от тиража','Продление'])}${area('next'+tab,'Что в следующий раз делаем по-другому')}<h3>Пост-мониторинг</h3>${field('post','Фактическая дата пост-мониторинга','2026-12-31','date')}<h3>Служебная записка</h3>${file('memo','Скачайте, заполните и загрузите сгенерированный документ','Служебная записка.xlsx')}`;
+ body=`<h2>Решение по пилоту</h2>
+ <section><h3>Финансовый эффект</h3><div class="fields">${['Плановый бюджет, руб.','Фактический потраченный бюджет, руб.','Плановый дополнительный расход на пилот или акцию','Фактический дополнительный расход на пилот или акцию','Ожидаемый финансовый эффект при запуске, руб.','Фактический финансовый эффект, руб.','Расходы на 1 клиента в пилоте, руб.'].map((s,i)=>field('budget'+i,s,[0,1,4,5].includes(i)?'1 345 678,00':'')).join('')}${area('calc','Комментарий: как рассчитан фактический финансовый эффект')}</div>${file('doc','Добавьте документ с расчётом фактического финансового эффекта','Документ.xlsx')}</section>
+ <section><h3>Решение по пилоту</h3>${tabs}<div class="resultChoice"><p>Выберите решение<span class="requiredMark">*</span></p>${choices('decision'+tab,['Рекомендуется к тиражу','Отказ от тиража','Продление'])}</div>${area('next'+tab,'Что в следующий раз делаем по-другому')}</section>
+ <section><h3>Пост-мониторинг</h3>${field('post','Фактическая дата пост-мониторинга','2026-12-31','date')}</section>
+ <section><h3>Служебная записка</h3>${file('memo','Скачайте, заполните и загрузите сгенерированный документ','Служебная записка.xlsx')}</section>`;
  }
  }
  const empty=list&&['first','rest'].includes(UI.pilotScene);
@@ -1472,7 +1479,14 @@ function vPilots(editing=false){
  $('#reason').innerHTML=q?`<label class="pf">${q} *<select name="reason" required><option>Другое</option></select></label>`:''}
  function validate(){if(!check)return;const missing=form.querySelector('fieldset:not(:has(:checked))');$('#checkdone').hidden=!!missing;form.querySelector('[data-p=fill-check]').disabled=!missing;$('#pSend').disabled=!!missing;$('#pstage').outerHTML=stageBadge(missing?'Чек-лист':'Чек-лист пройден',!missing)}
  reason();validate();
+ function syncDates(){
+   const {from,to}=form.elements;
+   from.max=to.value;
+   to.min=from.value;
+ }
+ if(metric)syncDates();
  form.oninput=e=>{const t=e.target;
+ if(metric&&(t.name==='from'||t.name==='to'))syncDates();
  if(t.name.startsWith('q')){
  const inputs=[...t.closest('fieldset').querySelectorAll('input')];
  if(t.checked)inputs.forEach(x=>{if(x!==t&&(x===inputs[2]||t===inputs[2]))x.checked=false});

@@ -28,6 +28,15 @@ for(let selected=0;selected<4;selected++){
   h(SegmentGroup,{selectionMode:'single',hasBackground:true,size:'s'},[0,1,2,3].map(i=>
    h(SegmentItem,{key:i,value:String(i),label:'OFFER'+i,size:'s',view:'secondary','data-p':'offer'+i})))))
 }
+// Keep native calendar controls in the statically rendered DAIS range.
+const rangeNames=['from','to']
+templates.pilotDates=render(h(component('DatePicker').DatePickerRange,{
+ size:'s',label:'Фактические даты пилота или акции'
+})).replace(/<input type="hidden"[^>]*>/g,'').replace(/<input [^>]+>/g,input=>{
+ const name=rangeNames.shift()
+ return input.replace(/ aria-(labelledby|describedby)="[^"]*"/g,'')
+  .replace('value=""',`type="date" name="${name}" aria-label="${name==='from'?'Начало':'Окончание'} пилота или акции" value="DATE_${name}"`)
+})
 const finai=req('@salutejs/sdds-finai')
 for(const value of [0,17,25,33,50,67,75,80,83,100]){
  const {Progress,ProgressBarCircular}=component('Progress')

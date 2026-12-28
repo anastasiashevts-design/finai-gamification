@@ -43,7 +43,6 @@
 .results .pf >:is(input,select,textarea):focus,.application .f :is(input,select,textarea):focus{
  border-color:var(--surface-accent);outline:1px solid var(--surface-accent)
 }
-.results .period .pf >input{background:none}
 .results .pf:has([name=post]) input{width:100%}
 @media(max-width:760px){
  .pnav .d-action.pri,.pilotwin .d-action{min-width:0}
@@ -120,9 +119,7 @@
  .overview aside:last-child h3{margin:0 0 16px}
  .creation .questions{min-height:0}
  .creation form>.pfooter{flex:none}
- .results form{display:flex;flex-direction:column}
  .results form>*{flex-shrink:0}
- .results form>.pfooter{margin-top:auto}
 }
 body .d-action,body .btn:not(.pstep):not(.chip){
  --plasma_computed-btn-br:999px!important;
