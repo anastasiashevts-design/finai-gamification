@@ -1261,8 +1261,8 @@ function vPilots(editing=false){
     pilotInput('TextField',key,a[key]??fallback,'required maxlength="200"');
    return `<label class="fact"><small>${label}</small>${control}</label>`
  };
- const sectionLink=(label,i)=>`<button type="button" class="btn pstep" data-p="section${i}" ${section===i?'aria-current="page"':''}>${label}</button>`;
- left=`<h3>Этапы пилота</h3><div class="stageList"><details ${section===7?'':'open'}><summary>Создание пилота</summary>${steps.map(sectionLink).join('')}</details>${sectionLink('Файлы пилота',7)}${!done?btn('metric','Подведение итогов','pstep'):''}</div>
+ const stageLink=(label,action)=>`<button type="button" class="btn pstep" data-p="${action}" ${action==="section"+section?'aria-current="page"':''}>${label}</button>`;
+ left=`<h3>Этапы пилота</h3><div class="stageList"><details ${section===7?'':'open'}><summary>Создание пилота</summary>${steps.map((label,i)=>stageLink(label,'section'+i)).join('')}</details>${stageLink('Файлы пилота','section7')}${!done?stageLink('Подведение итогов','metric'):''}</div>
  <div class="resources"><details ${section===0?"open":""}><summary>Версии и SberDocs</summary>
  <div class="docRow">Версии<div>${badge('Версия 3','accent')} ${badge('+2','accent')}</div></div>
  <div class="docRow">Номер SberDocs<div>${badge(a.sberDocs??'DEMO-26')} ${done?'':`<button type="button" data-p="edit-doc" aria-label="Изменить номер SberDocs"><pl-icon class="pi-EditOutline" style="--size:16px" aria-hidden="true"></pl-icon></button>`}<br>${badge('DEMO-25')}</div></div></details>
