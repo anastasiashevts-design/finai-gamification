@@ -31,7 +31,7 @@ function pilotSection({section,a,info,tabs,tab,table,editing}){
   return `<div class="readAnswer">${badge('Название блока','default')}${i+1}. Расходы в рамках пилотного проекта учтены в бюджете Банка?<div>${answers.map(v=>esc(v)+(v==='Да'&&[0,3,6,8].includes(i)?' '+badge('Fast track'):'')).join(' · ')||'—'}</div></div>`
  }).join('')));
  if(section===5){
-  const contact=`<div class="contact"><b>КК</b><span>Константинопольский Константин Константинович<small>Блок с контактными данными</small></span></div>`;
+  const contact=`<div class="contact">${daisUI.approvalAvatar}<span>Константинопольский Константин Константинович<small>Блок с контактными данными</small></span></div>`;
   const division=`<details open><summary>Дивизион «Лояльность»　${badge('Fast track')}</summary><div class="fields"><div><h4>Согласующие лица</h4>${contact}</div><div><h4>Контактные лица</h4>${contact}${contact}</div></div></details>`;
   return wrap(['Финансы','В2С','Сервисы'].map((s,i)=>box(`<details ${i?'':'open'}><summary>${s}</summary>${division}${i?'':division}</details>`)).join(''))
  }

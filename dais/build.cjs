@@ -48,6 +48,7 @@ for(let current=0;current<5;current++){
   itemView:current===4?'positive':'warning'
  }))
 }
+templates.approvalAvatar=render(h(component('Avatar').Avatar,{size:'l',shape:'circled',customText:'КК',className:'approvalAvatar','aria-hidden':true}))
 const css=sheet.getStyleTags().replace(/<[^>]+>/g,'').replace(/data-styled[^\n]*\n/g,'').replaceAll('/*!sc*/','')
 const tokens=fs.readFileSync(path.join(root,'node_modules/@sddsjs/sdds_finai/css/sdds_finai_default__light.css'),'utf8')
 const used=new Set([...css.matchAll(/var\((--[\w-]+)/g)].map(m=>m[1]))

@@ -376,7 +376,7 @@
 .pilotSection summary{padding:12px 0}
 .pilotSection details details{border-top:1px solid var(--line)}
 .contact,.pilotFile,.fileHeading{display:flex;align-items:center;gap:12px;padding:8px 0}
-.contact b{padding:10px;border-radius:50%;background:var(--chip)}
+.contact .approvalAvatar{flex:none}
 .fileHeading{justify-content:space-between;flex-wrap:wrap}
 .pilotSection .fileHeading h2{margin:0}
 .pilotSection .pilotAB{padding:24px;background:radial-gradient(ellipse 20% 60% at 106% 100%,#62ecff 60%,transparent 61%),linear-gradient(95deg,#5cff8d88,#cdd8ff88,transparent 80%) top/100% 8px no-repeat,white}
