@@ -1,5 +1,5 @@
 /* SDDS FinAI 0.2.5 · default light */
-.showPilots{margin:0;
+.showPilots{
   --background-primary: #F2F5F8;
   --surface-accent: #199AF0;
   --surface-positive: #1A9E32;
@@ -11,8 +11,7 @@
   --text-secondary: #485056B0;
   --accent:var(--surface-accent);--ink:var(--text-primary);--bg:var(--background-primary);background:var(--bg)
 }
-.showPilots .head{padding:14px 8px 0 8px}
-.showPilots .content{padding:17px 8px 24px 8px}
+
 .pactions,.pfooter{display:flex;align-items:center;gap:10px}
 .pnav{padding:0;min-height:40px;flex-wrap:wrap}
 .pactions{margin-left:auto}
@@ -23,9 +22,7 @@
 .pnav .btn{height:32px;font-size:12px;padding:0 20px}
 .pnav .pilotpath{margin:0;z-index:6}
 
-
 .pilotgrid{gap:clamp(12px,1.2vw,24px);grid-template-columns:minmax(204px,1fr) minmax(0,2.85fr) minmax(194px,1.08fr)}
-.pilotgrid aside:first-child{min-height:calc(100vh - 164px);padding:18px}
 .pilotgrid aside:first-child>p{padding:9px 12px;margin:8px 0}
 .pilotgrid aside:first-child h3{margin-top:2px}
 .pilotgrid aside:last-child{padding:12px}
@@ -61,10 +58,10 @@
 .toast.pilotnotice .act{border-radius:22px}
 .pdemo select{border:1px solid #52606a;background:#283438;color:white;border-radius:9px;padding:6px 12px;font:inherit;font-size:12px;max-width:56vw}
 .showPilots .pdemo{max-width:calc(100vw - 96px)}
-.showPilots .registry .tblwrap{max-height:calc(100dvh - 290px);min-height:236px}
+
 @keyframes pdone{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media(max-width:1100px){.pilotgrid{grid-template-columns:minmax(0,1fr)}.pilotgrid aside:first-child{min-height:auto}.pilotgrid form{grid-row:1}.pcrumb{max-width:100%}.pnav{gap:8px}}
-@media(max-width:760px){.showPilots .head,.showPilots .content{padding-left:12px;padding-right:12px}.pcrumb{width:100%}.pactions{margin-left:0}.pilotgrid form.card{padding:20px 16px}.pfooter{gap:8px}.pfooter .btn{font-size:13px;padding:8px 14px}.showPilots .pdemo{left:10px;max-width:calc(100vw - 20px)}.pilotempty{padding:26px 4px}.pilotwin img{max-height:32vh}.pilotwin .btn{width:100%}.pilotgrid form h2{font-size:19px}.showPilots .demofab{left:12px}}
+@media(max-width:760px){.pcrumb{width:100%}.pactions{margin-left:0}.pilotgrid form.card{padding:20px 16px}.pfooter{gap:8px}.pfooter .btn{font-size:13px;padding:8px 14px}.showPilots .pdemo{left:10px;max-width:calc(100vw - 20px)}.pilotempty{padding:26px 4px}.pilotwin img{max-height:32vh}.pilotwin .btn{width:100%}.pilotgrid form h2{font-size:19px}.showPilots .demofab{left:12px}}
 @media(prefers-reduced-motion:reduce){.pilotempty img,.pilotwin img,.toast.pilotnotice .ill{animation:none}.pilotwin,#checkdone:not([hidden]),.toast.pilotnotice,.pnav .psent{animation:fade .15s ease}}
 .pdemo select{width:auto;max-width:min(54vw,220px);min-width:0}
 .showPilots .pdemo{flex-wrap:nowrap;bottom:10px}
@@ -84,14 +81,14 @@
 .showPilots:has(.pilotwin) .pactions [data-p=list]{display:none}
 
 /* FinAI 2.0 */
-.showPilots .content{padding-bottom:24px}
-.showPilots .pilots{--rule:#d5e2eb;--panel:max(510px,calc(100dvh - 124px));color:var(--ink)}
+
+.showPilots .pilots{--rule:#d5e2eb;color:var(--ink)}
 .pilots .card{background:var(--surface-solid-card);border:none;border-radius:16px;box-shadow:0 2px 6px #2834380b}
 .showPilots .pnav .btn{min-width:96px;background:var(--surface-solid-secondary)}
 .showPilots .pnav .pri{background:var(--surface-accent)}
 .showPilots .pnav .psent{background:var(--surface-positive)}
 
-.pilots .registry{height:var(--panel);padding:12px;display:flex;flex-direction:column}
+.pilots .registry{padding:12px;display:flex;flex-direction:column}
 .registry .seg{background:none;border-radius:0;padding:0;border:1px solid var(--rule);border-radius:8px 8px 0 0;flex:none}
 .registry .seg button{font-size:12px;border-radius:0;color:var(--text-secondary)}
 .registry .seg button[aria-pressed=true]{box-shadow:inset 0 -2px var(--ink);color:var(--ink)}
@@ -114,7 +111,7 @@
 .pages button:is(:hover,[aria-current]){background:var(--surface-transparent-secondary)}
 .pages label{margin-left:auto}
 .pages select{width:auto}
-.pilotgrid aside:first-child{min-height:var(--panel);padding:16px;display:flex;flex-direction:column}
+.pilotgrid aside:first-child{padding:16px;display:flex;flex-direction:column}
 .pilotgrid:not(.overview) aside:first-child>p{margin:0;display:flex;align-items:center;gap:12px;min-height:58px;position:relative;background:none;padding:8px 0;font-size:clamp(13px,.94vw,18px)}
 .pilotgrid aside:first-child>p span{position:relative;display:grid;place-items:center;flex:none;width:24px;height:24px;margin:0 6px;font-size:12px;color:white;background:var(--ink);border-radius:100%;z-index:1}
 .pilotgrid aside:first-child>p.current span{background:white;border:2px solid var(--ink);color:var(--ink);width:36px;height:36px;margin:0}
@@ -189,10 +186,10 @@
  .pilotgrid{grid-template-columns:19.4% minmax(0,1fr) 16.2%}
  .overview{grid-template-columns:19.4% minmax(0,1fr) 19.4%}
  .creation{grid-template-columns:19.4% minmax(0,1fr) 23.3%}
- .creation form.card{height:var(--panel);display:flex;flex-direction:column;padding-bottom:16px}
+ .creation form.card{display:flex;flex-direction:column;padding-bottom:16px}
  .creation .questions{overflow:auto;padding-right:14px}
  .creation .pfooter{margin-top:auto;padding-top:12px}
- .results aside{position:sticky;top:72px}
+
 }
 @media(max-width:1100px){
  .pilotgrid aside:first-child{min-height:0}
@@ -209,7 +206,7 @@
  .creation legend{font-size:14px}
  .creation legend .badge{display:block;float:none;width:fit-content;margin-top:6px}
  .pilotgrid form.card h2{font-size:19px}
- .pilots .registry{height:max(420px,calc(100dvh - 220px))}
+
 }
 .pnav #useful{display:inline-flex;gap:6px;align-items:center}
 .results aside:empty{display:none}
@@ -221,18 +218,18 @@
 
 @media(min-width:1101px){
  .creation{grid-template-columns:19.4% minmax(0,1fr) 23.3%}
- .pilotgrid{gap:min(1.293%,24px)}
+ .pilotgrid{gap:var(--layout-gap)}
  .pilotgrid form.card{padding-inline:min(5.17vw,100px)}
- .overview aside:first-child{min-height:calc(var(--panel) - 30px)}
+
  .overview .fields>.card{padding:16px}
  .creation .pilotinfo{min-height:92px}
  .results .pf:has(input[type=date]){margin-block:0}
 }
 @media(min-width:1101px){
- .creation form.card{margin-right:min(.86vw,16px)}
+
  .creation .questions{padding-right:0}
  .creation fieldset{margin-right:1vw}
- .registry.card{height:calc(var(--panel) - 7px)}
+
  .creation .pilotinfo{padding:16px 20px}
 }
 @media(min-width:1101px) and (max-width:1500px){
@@ -240,7 +237,7 @@
 }
 
 /* Карточка пилота */
-.overview aside:first-child{height:max(620px,calc(var(--panel) - 30px));min-height:0;display:flex;gap:16px}
+.overview aside:first-child{min-height:0;display:flex;gap:16px}
 .overview aside h3{margin:0;flex:none}
 .overview aside:last-child{padding:0}
 .overview aside:last-child h3{margin-bottom:12px}
@@ -310,8 +307,6 @@
 .pnav .crumb16 button:first-child,.pnav .crumb16 .sep{flex:none}
 .pnav .crumb16 button:not(:first-child){min-width:36px;flex-shrink:10}
 .pnav .crumb16 button:hover{text-decoration:underline}
-
-
 
 @media(min-width:1101px){
  .pnav.hrow{flex-wrap:nowrap}
@@ -411,7 +406,7 @@
 .pilotConditions h3,.pilotConditions form{margin-top:20px}
 .pilotConditions small{display:block;color:var(--ink3);margin:12px 0 4px}
 .pilotConditions form{text-align:right}
-@media(min-width:1101px){.overview>aside{position:sticky;top:16px}}
+
 @media(max-width:1100px){.overview:has(.pilotSection) aside:first-child{grid-row:1;height:auto}.overview:has(.pilotSection) form{grid-row:2}.overview:has(.pilotSection) aside:last-child{grid-row:3}}
 /* Реестр, Pixso 4:1005872 */
 .registry .visuallyHidden{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}

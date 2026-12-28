@@ -69,20 +69,60 @@
  .answer{flex-basis:130px}
 }
 
-/* FinAI 2.0 application frame */
-.main > .head{gap:0}
-.main > .head::after{content:"";height:1px;background:var(--line);margin-top:12px}
+/* FinAI 2.0 application frame. The header takes its actual wrapped height. */
+.app{--layout-gap:16px;--rail:60px;--inset:16px;--left:8px;--bottom:max(var(--inset),env(safe-area-inset-bottom))}
+.app .main>.head{gap:0;padding:12px var(--inset) 0 var(--left);flex:none}
+.main>.head::after{content:"";height:1px;background:var(--line);margin-top:12px}
 .main .head .hrow{min-height:32px}
+.main>.head .demofab{position:static;flex:none;height:32px}
+@media(min-width:761px){html{scrollbar-gutter:stable}}
+.app .main>.content{padding:var(--layout-gap) var(--inset) var(--bottom) var(--left);min-width:0}
 @media(min-width:761px){
- .app .main > .head{padding:10px 8px 0}
- .app .main > .content{padding-inline:8px;padding-top:17px}
- .head .crumbs{margin-bottom:4px}
+ .app{padding-left:var(--rail)}
+ .app>.side{position:fixed;inset:0 auto 0 0;width:var(--rail);height:100dvh;padding-block:12px var(--bottom)}
+ .side>*{flex-shrink:0}
 }
+@media(min-width:761px) and (max-height:620px){
+ .app>.side{gap:4px;padding-block:8px}
+}
+@media(min-width:761px) and (max-height:510px){
+ .side .nav.deco{display:none}
+}
+@media(max-width:760px){
+ .app{--inset:12px;--left:12px;--layout-gap:12px}
+ .app>.side{padding-inline:var(--inset);overflow-x:auto}
+}
+.app:has(.registry,.content>.tblwrap){height:100dvh}
+.app:has(.registry,.content>.tblwrap)>.main{min-height:0}
+.content:has(>.tblwrap,>.pilots>.registry){display:flex;flex-direction:column;min-height:0}
+.content>.tblwrap,.content>.pilots:has(>.registry){flex:1;min-height:0}
+.pilots>.registry:not(.expanded){height:100%;overflow:auto}
+.registry:has(.pilotempty) .pilotempty{min-height:0;flex:1}
+.content>.tblwrap{overflow:auto}
+.content>.tblwrap th{position:sticky;top:0;background:var(--surface);z-index:1}
 @media(min-width:1101px){
+ .main:has(.pilotgrid,.rep){height:100dvh}
+ .content:has(.pilotgrid,.rep){min-height:0}
+ .content>.pilots,.pilotgrid,.rep{height:100%;min-height:0}
+ .pilotgrid,.rep{grid-template-rows:minmax(0,1fr);align-items:stretch}
+ .rep{grid-template-columns:clamp(240px,19.4%,360px) minmax(0,1fr);gap:var(--layout-gap)}
+ .rep .rtab{display:flex;flex-direction:column}
+ .rtab>.rtbl{max-height:none;flex:1;min-height:0}
+ .rtab>.rtool,.rtab>.rflt{flex:none}
+ .rep .rcat,.pilotgrid>aside,.pilotgrid>form{min-height:0;min-width:0;overflow:auto;scrollbar-width:thin}
+ .pilotgrid>aside:first-child{padding:16px}
+ .pilotgrid>aside>.vertical-orientation{height:auto;justify-content:flex-start}
+ .creation .psupport{margin-top:auto}
+ .pilotgrid>form{scroll-padding-block:12px}
+ .pilotgrid>aside:first-child>*{flex-shrink:0}
+ .overview>aside:first-child>.stageList{flex:1 1 auto;min-height:min(160px,30dvh)}
  .overview aside:last-child{padding:0}
  .overview aside:last-child h3{margin:0 0 16px}
- .results aside{top:72px}
- .pilotgrid .sheet:first-child{padding:16px}
+ .creation .questions{min-height:0}
+ .creation form>.pfooter{flex:none}
+ .results form{display:flex;flex-direction:column}
+ .results form>*{flex-shrink:0}
+ .results form>.pfooter{margin-top:auto}
 }
 body .d-action,body .btn:not(.pstep):not(.chip){
  --plasma_computed-btn-br:999px!important;

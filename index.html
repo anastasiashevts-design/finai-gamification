@@ -25,7 +25,7 @@
   color-scheme:light;
 }
 *{box-sizing:border-box}
-html,body{height:100%}
+html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font-family:var(--f);font-size:14px;line-height:1.285714;letter-spacing:-.02em}
 button,input,select,textarea{font-family:var(--f);letter-spacing:-.02em;font-size:inherit;color:inherit}
 button{cursor:pointer}
@@ -73,7 +73,7 @@ button.badge:hover{filter:brightness(.97)}
 @keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.14)}100%{transform:scale(1)}}
 .float{position:absolute;right:4px;top:-4px;font-weight:700;color:var(--ok);pointer-events:none;animation:floatup 1100ms var(--e-std) forwards;font-size:13px}
 @keyframes floatup{from{opacity:0;transform:translateY(6px)}20%{opacity:1}to{opacity:0;transform:translateY(-26px)}}
-.content{padding:12px 24px 120px 8px;flex:1}
+.content{flex:1}
 
 /* segments */
 .seg{display:inline-flex;background:var(--chip);border-radius:10px;padding:3px;gap:2px}
@@ -577,7 +577,7 @@ button.gam>div:first-child,button.gam svg{width:16px;height:16px;flex:0 0 16px;d
 .registry th{position:sticky;top:0;z-index:1}
 @media(max-width:1100px){.pilotgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:650px){.pilotgrid .fields{grid-template-columns:minmax(0,1fr)}.pilotgrid fieldset{min-inline-size:0}.pilotgrid legend{max-width:100%}.pilotpath{align-self:flex-end}.head:has(+ .content .pilots) h1{overflow-wrap:anywhere}}
-</style><link rel="stylesheet" href="pilots.css?v=b60bcade18c5">
+</style><link rel="stylesheet" href="pilots.css?v=90c43391dd17">
 <style>
 /* SDDS FinAI. Compact navigation uses Text, page headings use Display. */
 .pcrumb h1:not(:only-child){font-family:var(--f);letter-spacing:-.02em}
@@ -592,7 +592,7 @@ button.gam>div:first-child,button.gam svg{width:16px;height:16px;flex:0 0 16px;d
 .hrow .crumb16 h1.cur{font:inherit;font-weight:500;letter-spacing:inherit;text-wrap:nowrap}
 </style>
 <link rel="stylesheet" href="dais/ui.css?v=376d2f786de0">
-<link rel="stylesheet" href="dais/finai.css?v=f870e16c13f4">
+<link rel="stylesheet" href="dais/finai.css?v=cdddc6428763">
 <script src="dais/ui.js?v=1f431756233f"></script>
 <script src="pilot-examples.js?v=e1d23deca971"></script>
 <script src="pilot-sections.js?v=8f45b994cc29"></script>
@@ -926,9 +926,9 @@ function headHTML(){
     <span class="hbadge hb-pos">${ICO.check}Согласовано</span>
     <button class="gam ${n===GOALS.length?'full':''}" id="gambtn" aria-expanded="false" aria-controls="pop" data-popbtn title="Путь аналитика: освоено возможностей отчёта" aria-label="Путь аналитика: ${n} из ${GOALS.length}">${progressRing(gp)}<span>Путь аналитика · ${n} из ${GOALS.length}</span></button>
     <button class="hbadge hb-def" id="ptsb" data-go="cab" style="margin-left:auto">${fmt(S.points)} баллов</button></div>`}
-  const c=UI.view==='pilots'?['Пилоты']:UI.view==='req'?['Заявки']:['Профиль','Достижения'];
-  const title=UI.view==='pilots'?'Пилоты':UI.view==='req'?'Заявки':'Кабинет достижений';
-  return `<div class="crumbs"><span>Главная</span>${c.map(x=>'<span>'+x+'</span>').join('')}</div><div class="hrow"><h1>${title}</h1>${info}
+  const title=UI.view==='cab'?breadcrumb([['Главная'],['Профиль']],'Кабинет достижений'):
+    `<h1>${UI.view==='req'?'Заявки':'Пилоты'}</h1>`;
+  return `<div class="hrow">${title}${info}
    <div class="badges">${UI.view==='cab'?`<span class="hbadge hb-acc">${ICO.star}${L.name}</span>`:''}<button class="hbadge hb-def" id="ptsb" data-go="cab">${fmt(S.points)} баллов</button></div></div>`;
 }
 function render(){
@@ -1385,12 +1385,13 @@ function vPilots(editing=false){
  }
  if(key==='export'){const link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['\ufeff'+Array.from(document.querySelectorAll('.registry tr:not([hidden])'),r=>Array.from(r.cells,c=>'"'+c.innerText.replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(';')).join('\n')],{type:'text/csv'}));link.download='pilots.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),500);return}
  if(key.startsWith('offer')){
-   const scroll=window.scrollY;
+   const scroll=window.scrollY,formTop=form.scrollTop;
    UI.offer=+key.slice(5);
    vPilots();
    const active=$('.offerTabs .selected-segment-item');
    active.focus({preventScroll:true});
    active.scrollIntoView({block:'nearest',inline:'nearest'});
+   $('#pilotform').scrollTop=formTop;
    window.scrollTo(0,scroll);
    return
  }
@@ -1657,10 +1658,16 @@ function confetti(k=1,duration=2200){
 }
 
 /* ============ ДЕМО-ПАНЕЛЬ ============ */
-let demoOpen=innerWidth>760;
+const demoHost=$('#demoroot');
+let demoOpen=innerWidth>760&&new URLSearchParams(location.search).has('demo');
 function vDemo(){
+  const host=demoHost;
+  const row=$('#head .hrow');
+  // Keep the closed demo control out of the table viewport.
+  const parent=UI.view!=='pilots'&&row?row:document.body;
+  if(host.parentNode!==parent)parent.append(host);
   if(UI.view==='pilots')return pilotDemo();
-  $('#demoroot').innerHTML=demoOpen?`<div class="demo" role="region" aria-label="Демо-сценарии"><b>Демо</b>
+  host.innerHTML=demoOpen?`<div class="demo" role="region" aria-label="Демо-сценарии"><b>Демо</b>
     <button data-demo="first">Первое согласование</button><button data-demo="ms">Веха 10</button><button data-demo="lvl">Почти «Практик»</button><button data-demo="done">Одна задача до конца</button><button data-demo="rep5">Отчёты 5 из 6</button><button data-demo="thr">Пауза тостов 30 с: ${UI.throttle?'вкл':'выкл'}</button><button data-demo="reset">Сброс</button><button class="x" data-demo="hide" aria-label="Скрыть"><pl-icon class="pi-Close" style="--size:16px" aria-hidden="true"></pl-icon></button></div>`:
     `<button class="demofab" data-demo="show">Демо</button>`;
 }
