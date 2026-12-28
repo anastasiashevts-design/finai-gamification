@@ -47,7 +47,6 @@
 .pilotempty,#checkdone{text-align:center;padding:48px 12px}
 .pilotempty{min-height:calc(100vh - 256px);display:grid;place-content:center;justify-items:center}
 .pilotempty img,#checkdone img,.pilotwin img{display:block;width:min(100%,360px);margin:0 auto 22px;object-fit:contain;aspect-ratio:4/3}
-.pilotempty img{animation:pfloat 3s ease-in-out infinite}
 .pilotempty h2{font-size:clamp(21px,2vw,28px)}
 .pilotempty p,#checkdone p,.pilotwin p{font-size:16px;color:#617282;line-height:1.5;margin:12px 0 28px}
 #checkdone img{width:min(284px,100%)}
@@ -55,21 +54,19 @@
 #checkdone:not([hidden]){animation:pdone .4s ease-out}
 .pilotveil{background:#e9f6ffd9}
 .pilotwin{position:relative;text-align:center;width:min(580px,100%);max-height:94dvh;overflow:auto;background:linear-gradient(#cbffe0,white 46%);padding:8px 24px 32px;border-radius:22px;animation:pdone .4s ease-out}
-.pilotwin img{width:min(304px,100%);margin-bottom:10px;animation:pwave 2s ease-in-out}
+.pilotwin img{width:min(304px,100%);margin-bottom:10px}
 .pilotwin h2{font-size:clamp(21px,2vw,26px)}
 .pilotwin>div{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 .pilotwin .btn{height:32px;padding:0 28px}
 .pcross{position:absolute;right:18px;top:14px;background:none;border:0;color:#283438;font-size:26px;z-index:1}
 .toast.pilotnotice{border-radius:20px;padding:20px;animation:pdone .4s ease-out}
-.toast.pilotnotice .ill{width:112px;height:84px;animation:pwave 2s ease-in-out}
+.toast.pilotnotice .ill{width:112px;height:84px}
 .toast.pilotnotice .act{border-radius:22px}
 .pdemo select{border:1px solid #52606a;background:#283438;color:white;border-radius:9px;padding:6px 12px;font:inherit;font-size:12px;max-width:56vw}
 .showPilots .pdemo{max-width:calc(100vw - 96px)}
 .showPilots .registry .tblwrap{max-height:calc(100dvh - 290px);min-height:236px}
 .showPilots .registry td{font-size:13px}
-@keyframes pfloat{0%,100%{transform:translateY(4px)}50%{transform:translateY(-4px)}}
 @keyframes pdone{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@keyframes pwave{0%,100%{transform:none}35%{transform:translateY(-5px) rotate(-3deg)}70%{transform:rotate(2deg)}}
 @media(max-width:1100px){.pilotgrid{grid-template-columns:minmax(0,1fr)}.pilotgrid aside:first-child{min-height:auto}.pilotgrid form{grid-row:1}.pcrumb{max-width:100%}.pnav{gap:8px}}
 @media(max-width:760px){.showPilots .head,.showPilots .content{padding-left:12px;padding-right:12px}.pcrumb{width:100%}.pnav .pilotpath .card{position:fixed;left:12px;right:12px;top:146px;width:auto}.pactions{margin-left:0}.pilotgrid form.card{padding:20px 16px}.pfooter{gap:8px}.pfooter .btn{font-size:13px;padding:8px 14px}.showPilots .pdemo{left:10px;max-width:calc(100vw - 20px)}.pilotempty{padding:26px 4px}.pilotwin img{max-height:32vh}.pilotwin .btn{width:100%}.pilotgrid form h2{font-size:19px}.showPilots .demofab{left:12px}}
 @media(prefers-reduced-motion:reduce){.pilotempty img,.pilotwin img,.toast.pilotnotice .ill{animation:none}.pilotwin,#checkdone:not([hidden]),.toast.pilotnotice,.pnav .psent{animation:fade .15s ease}}
