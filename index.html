@@ -406,7 +406,8 @@ div.tcard{cursor:default}div.tcard:hover{transform:none;box-shadow:none}
 /* кольцо прогресса «Путь аналитика» */
 .gam{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 4px;border-radius:999px;border:0;background:var(--chip);font-weight:600;font-size:13px;color:var(--ink);position:relative}
 .gam:hover{box-shadow:var(--glow)}
-.gam circle.v{transition:stroke-dashoffset .7s var(--e-std)}
+button.gam{padding-left:9px}
+button.gam>div:first-child,button.gam svg{width:16px;height:16px;flex:0 0 16px;display:block}
 .pop{position:fixed;z-index:65;background:var(--surface);border-radius:14px;box-shadow:0 12px 40px rgba(19,24,27,.22);border:1px solid var(--line2);padding:12px;animation:tin var(--base) var(--e-std);max-width:calc(100vw - 32px)}
 .pop h5{font-size:14px;margin:0 0 8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .pop .glvl{font-size:11px;font-weight:700;color:var(--accent-ink);background:var(--accent-soft);border-radius:999px;padding:2px 8px}
@@ -576,7 +577,7 @@ div.tcard{cursor:default}div.tcard:hover{transform:none;box-shadow:none}
 .registry th{position:sticky;top:0;z-index:1}
 @media(max-width:1100px){.pilotgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:650px){.pilotgrid .fields{grid-template-columns:minmax(0,1fr)}.pilotgrid fieldset{min-inline-size:0}.pilotgrid legend{max-width:100%}.pilotpath{align-self:flex-end}.head:has(+ .content .pilots) h1{overflow-wrap:anywhere}}
-</style><link rel="stylesheet" href="pilots.css?v=2ec794acd31e">
+</style><link rel="stylesheet" href="pilots.css?v=d74a32f6f208">
 <style>
 /* SDDS FinAI. Compact navigation uses Text, page headings use Display. */
 .pcrumb h1:not(:only-child){font-family:var(--f);letter-spacing:-.02em}
@@ -590,9 +591,9 @@ div.tcard{cursor:default}div.tcard:hover{transform:none;box-shadow:none}
 <style>
 .hrow .crumb16 h1.cur{font:inherit;font-weight:500;letter-spacing:inherit;text-wrap:nowrap}
 </style>
-<link rel="stylesheet" href="dais/ui.css?v=b1406fb08d59">
-<link rel="stylesheet" href="dais/finai.css?v=581c1b565bed">
-<script src="dais/ui.js?v=218c5ffacaf9"></script>
+<link rel="stylesheet" href="dais/ui.css?v=dd14aa197921">
+<link rel="stylesheet" href="dais/finai.css?v=f870e16c13f4">
+<script src="dais/ui.js?v=0d91aa2e26fe"></script>
 <script src="pilot-examples.js?v=e1d23deca971"></script>
 <script src="pilot-sections.js?v=acd26103f485"></script>
 </head>
@@ -1181,7 +1182,7 @@ function pilotNotice(id,preview=false){
  button.onclick=()=>{UI.view='pilots';UI.pid=id;UI.pilotScene=null;UI.previewProject=preview?{sent:true,fields:{result:'Подтверждена',decision0:'Рекомендуется к тиражу'}}:null;UI.pilotPage='card';render();window.scrollTo(0,0)};
 }
 function pilotEmpty(rest){
- return `<div class="card registry">${daisUI['regTabs1']}<div class="pilotempty"><img src="${rest?IMG('finni_relax'):pilotArt('start')}" alt="${rest?'Финни отдыхает':'Финни готовит ракету к запуску'}"><h2>${rest?'Все итоги отправлены':'У вас пока нет пилотов'}</h2><p>${rest?'Можно выдохнуть. Сейчас нет пилотов, которые ждут решения.':'Создайте первый пилот, чтобы проверить гипотезу.'}</p>${actionButton(rest?'Все пилоты':'Создать пилот',rest?'data-p="filter0"':'data-p="create"')}</div></div>`
+ return `<div class="card registry"><div class="seg"><button data-p="filter0">Все пилоты</button><button data-p="filter1" aria-pressed="true">Мои пилоты</button></div><div class="pilotempty"><img src="${rest?IMG('finni_relax'):pilotArt('start')}" alt="${rest?'Финни отдыхает':'Финни готовит ракету к запуску'}"><h2>${rest?'Все итоги отправлены':'У вас пока нет пилотов'}</h2><p>${rest?'Можно выдохнуть. Сейчас нет пилотов, которые ждут решения.':'Создайте первый пилот, чтобы проверить гипотезу.'}</p>${actionButton(rest?'Все пилоты':'Создать пилот',rest?'data-p="filter0"':'data-p="create"')}</div></div>`
 }
 
 // DAIS markup is rendered at build time. Keep the existing native form events.
@@ -1197,7 +1198,7 @@ function answerControl(question,index,multi,label,checked){
  return `<div class="answer">${control}${index?'':daisUI.accent.replace('TEXT','Fast track')}</div>`
 }
 function pilotInput(kind,key,value,attrs='',hint=''){
- const slots={FIELD:key==='psearch'?key:'pilot-'+key,NAME:key,VALUE:esc(String(value)),HINT:esc(hint)};
+ const slots={FIELD:'pilot-'+key,NAME:key,VALUE:esc(String(value)),HINT:esc(hint)};
  return daisUI[kind].replace(/<(input|textarea) /,`<$1 ${attrs} `).replace(/FIELD|NAME|VALUE|HINT/g,k=>slots[k]);
 }
 function vPilots(editing=false){
@@ -1232,7 +1233,7 @@ function vPilots(editing=false){
    const {shell,row}=daisUI[schema];
    const content=rows.map(cells=>row.replace(/VALUE_(\d+)/g,(_,i)=>cells[i])).join('');
    const blanks=metric?row.replace(/VALUE_\d+/g,"").replace("<tr ","<tr aria-hidden=\"true\" ").repeat(5):"";
-   return shell.replace(/HEADER_(\d+)/g,(_,i)=>esc(cols[i])).replace('PILOT_ROWS',()=>content+blanks);
+   return shell.replace(/HEADER_(\d+)/g,(_,i)=>list&&i==='0'?'<span class=visuallyHidden>№</span>':(list&&i>1?daisUI.Drag:'')+esc(cols[i])).replace('PILOT_ROWS',()=>content+blanks);
  };
  const file=(key,s,example)=>`<label class="pf">${s}<span class="pfile">${esc(a[key]||example)}</span><input class="pfileinput" type="file" name="${key}" accept=".xlsx,.xls,.pdf"></label>`;
  let body='',left='',right='',actions='',top='';
@@ -1242,13 +1243,14 @@ function vPilots(editing=false){
  const visibleIds=ids.filter(i=>!db[i]?.deleted);
  const cols=['№','Название','Тип пилота','Блок','Этап','Подстатус','Начало пилота','Окончание пилота','Автор пилота','Руководитель пилота','Тема тестирования','Территории','Клиентские сегменты','Модель обслуживания','Плановая дата подведения итогов','Гипотеза','Плановый бюджет, млн руб.'];
  top=btn('create','Создать пилот','pri');
- body=`<div class="card registry">${daisUI[UI.allPilots?'regTabs0':'regTabs1']}<div class="toolbar">${pilotInput('TextField','psearch','','type="search" aria-label="Поиск"','Поиск')}${btn('export','Выгрузить')}</div>${table(cols,visibleIds.map((i,j)=>{
+ const tool=(id,title,icon)=>actionButton(daisUI[icon],`id="${id}" aria-label="${title}" title="${title}" aria-pressed="false"`,'clear');
+ body=`<div class="card registry"><div class="seg">${['Все пилоты','Мои пилоты'].map((s,j)=>`<button data-p="filter${j}" aria-pressed="${!!UI.allPilots===!j}">${s}</button>`).join('')}</div>${daisUI.registryTools.replace('TOOLS',()=>`${ICO.search}<input type="search" id="psearch" placeholder="Поиск" aria-label="Поиск">${btn('export','<pl-icon class="pi-Download" style="--size:16px" aria-hidden="true"></pl-icon> Выгрузить')}<i></i>${tool('density','Высота строк','RowHeightFill')}${tool('expandGrid','Во весь экран','FullscreenOn')}`)}<div class="gridBody">${table(cols,visibleIds.map((i,j)=>{
  const st=phase(i),end=st==='Завершён';
- return [j+1,btn('open'+i,esc(name(i)),'ghost'),'Пилот',esc(db[i]?.fields?.unit||(i%5?'Финансы':'Риски')),
+ return [j+1,`<button type="button" class="btn ghost" data-p="open${i}">${esc(name(i))}</button>`,'Пилот',esc(db[i]?.fields?.unit||(i%5?'Финансы':'Риски')),
    badge(st,end?'positive':st==='Запущен'?'accent':'default'),badge(end?'Завершён':'В реестре',end?'default':'accent'),
    '01.01.2026','31.12.2026',esc(db[i]?.fields?.author||(i>24&&i<=28?'Иванов В. И.':'Котова М. А.')),
    'Котова М. А. + 6','Пилот','Название территории + 7','Сегмент','Модель обслуживания','31.12.2026','Гипотеза пилота','56 567 000']
- }))}<div class="pages"><nav aria-label="Страницы пилотов"></nav><span id="pcount"></span><label>Показывать по <select aria-label="Пилотов на странице"><option>10</option><option>20</option><option selected>50</option></select></label></div></div>`;
+ }))}<aside>${tool('columns','Настроить столбцы','SettingsOutline')}</aside><div class="columnOptions" hidden>${cols.slice(2).map((name,i)=>daisUI.Checkbox.replaceAll('FIELD','column'+i).replaceAll('LABEL',name).replace('NAME','visibleColumn').replace('VALUE',i+2).replace('<input ','<input checked ')).join('')}</div></div><div class="pages"><nav aria-label="Страницы пилотов"></nav><label class="jump">Перейти к <input inputmode="numeric" aria-label="Перейти к странице"></label><span id="pcount" class="visuallyHidden" aria-live="polite"></span><label>Показывать по <select aria-label="Пилотов на странице"><option>10</option><option>20</option><option selected>50</option></select></label></div></div>`;
  }else if(card){
  const info=(key,label,fallback,kind='text')=>{
    const value=esc(a[key]??fallback);
@@ -1315,7 +1317,7 @@ function vPilots(editing=false){
   const submit=check||metric?'Далее':UI.pilotScene==='error'?'Повторить отправку':'Отправить решение в реестр';
   actions=`${warning}<div class="pfooter">${secondary}${actionButton(submit,'id="pSend"','accent',true)}</div>`;
  }
- $('#head').innerHTML=`<div class="pnav hrow"><div class="pcrumb">${crumb}</div>${stageBadge(stage,k===4)}${path}<div class="pactions"><button id="useful" class="plink">${ICO.bulb} Полезно знать</button>${tools}</div></div>`;
+ $('#head').innerHTML=`<div class="pnav hrow"><div class="pcrumb">${crumb}</div>${list?'':stageBadge(stage,k===4)}${path}<div class="pactions">${list?'':`<button id="useful" class="plink">${ICO.bulb} Полезно знать</button>`}${tools}</div></div>`;
  $('#view').innerHTML=`<div class="pilots">${list?body:`<div class="pilotgrid ${check?"creation":card?"overview":"results"}"><aside class="card sheet">${left}</aside><form id="pilotform" class="${card?'':'card sheet'}">${body}${actions}</form><aside class="sheet">${right}</aside></div>`}</div>`;
  const go=s=>{if(s==='list'){UI.previewProject=null;UI.pilotScene=null;UI.afterPilot=!!p.sent}if(s!=='decision'&&UI.pilotScene==='error')UI.pilotScene=null;UI.pilotPage=s;save();render();window.scrollTo(0,0)};
 
@@ -1398,19 +1400,67 @@ function vPilots(editing=false){
  if(empty)return;
  if(list){
    const rows=[...document.querySelectorAll('.registry tbody tr')], size=$('.pages select'),search=$('#psearch');
+   const registry=$('.registry'),grid=$('.registry table'),jump=$('.jump input'),panel=$('.columnOptions');
+   const expand=$('#expandGrid'),density=$('#density'),columns=$('#columns');
+   density.onclick=()=>density.setAttribute('aria-pressed',registry.classList.toggle('roomy'));
+   expand.onclick=()=>{
+     const full=registry.classList.toggle('expanded');
+     expand.setAttribute('aria-pressed',full);
+     expand.title=full?'Выйти из полноэкранного режима':'Во весь экран';
+     expand.setAttribute('aria-label',expand.title);
+     expand.querySelector('.icon-root-container').outerHTML=daisUI[full?'FullscreenOff':'FullscreenOn'];
+   };
+   columns.onclick=()=>{panel.hidden=!panel.hidden;columns.setAttribute('aria-pressed',!panel.hidden)};
+   registry.onkeydown=e=>{
+     if(e.key!=='Escape')return;
+     if(!panel.hidden){columns.click();columns.focus()}
+     else if(registry.classList.contains('expanded'))expand.click();
+   };
+   panel.onchange=e=>{for(const row of grid.rows)row.cells[e.target.value].hidden=!e.target.checked};
+   // Keep each header and its values together when dragging a column.
+   let source;
+   for(const th of [...grid.rows[0].cells].slice(2)){
+     th.draggable=true;
+     th.ondragstart=e=>{source=th;e.dataTransfer.setData('text/plain',th.innerText)};
+     th.ondragend=()=>source=null;
+     th.ondragover=e=>{if(source)e.preventDefault()};
+     th.ondrop=e=>{
+       if(!source||source===th)return;
+       e.preventDefault();
+       const a=source.cellIndex,b=th.cellIndex,controls=[...panel.querySelectorAll('input')];
+       for(const row of grid.rows)row.insertBefore(row.cells[a],row.cells[b+(a<b?1:0)]||null);
+       for(const box of controls){
+         const i=Number(box.value);
+         box.value=i===a?b:i>a&&i<=b?i-1:i<a&&i>=b?i+1:i;
+       }
+     };
+   }
    function showPage(page=0){
      const matches=rows.filter(row=>row.textContent.toLowerCase().includes(search.value.trim().toLowerCase()));
+     const total=Math.ceil(matches.length/size.value);
+     jump.placeholder=total>1?'1–'+total:'1';
+     jump.disabled=total<2;
+     jump.value='';
+     jump.onchange=()=>showPage(Math.min(total-1,Math.max(0,(parseInt(jump.value,10)||1)-1)));
+     jump.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();jump.blur()}};
      const start=page*size.value, visible=new Set(matches.slice(start,start+Number(size.value)));
      rows.forEach(row=>row.hidden=!visible.has(row));
      $('#pcount').textContent='Всего пилотов · '+matches.length;
      $('.pages nav').replaceChildren(...Array.from({length:Math.ceil(matches.length/size.value)},(_,i)=>{
-       const template=document.createElement('template');
-       template.innerHTML=daisUI[i===page?'currentPage':'otherPage'].replace('PAGE',String(i+1));
-       const button=template.content.firstElementChild;
+       const button=document.createElement('button');
+       button.textContent=i+1;
        if(i===page)button.setAttribute('aria-current','page');
        button.onclick=()=>showPage(i);
        return button;
      }));
+     if(total>1){
+       const next=document.createElement('button');
+       next.innerHTML='<pl-icon class="pi-ChevronRight" style="--size:16px"></pl-icon>';
+       next.setAttribute('aria-label','Следующая страница');
+       next.disabled=page+1===total;
+       next.onclick=()=>showPage(page+1);
+       $('.pages nav').append(next);
+     }
      $('.registry .table-scrollable-container').scrollTop=0;
    }
    search.oninput=size.onchange=()=>showPage();

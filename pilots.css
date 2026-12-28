@@ -92,9 +92,12 @@
 .showPilots .pnav .psent{background:var(--surface-positive)}
 
 .pilots .registry{height:var(--panel);padding:12px;display:flex;flex-direction:column}
-.pilots .registry .toolbar{flex-flow:row nowrap;align-items:center;padding:4px 10px;margin:0;border-inline:1px solid var(--rule);gap:4px}
-
-.registry .toolbar .btn{height:24px;min-height:24px;font-size:12px;border-radius:6px;padding:0 10px}
+.registry .seg{background:none;border-radius:0;padding:0;border:1px solid var(--rule);border-radius:8px 8px 0 0;flex:none}
+.registry .seg button{font-size:12px;border-radius:0;color:var(--text-secondary)}
+.registry .seg button[aria-pressed=true]{box-shadow:inset 0 -2px var(--ink);color:var(--ink)}
+.pilots .registryTools{width:100%;flex:none;gap:6px;padding:4px 10px;border-inline:1px solid var(--rule);border-radius:0;color:var(--text-secondary)}
+.registryTools #psearch{flex:1;min-width:0;height:24px;border:none;padding:0 4px;background:transparent;font-size:12px}
+.registryTools:focus-within{box-shadow:inset 0 0 0 1px var(--outline-accent)}
 .showPilots .registry .tblwrap{flex:1;min-height:0;max-height:none;border-radius:0;overflow:auto}
 .pilots .tblwrap,.questions{scrollbar-width:thin;scrollbar-color:#cfdee7 transparent}
 .registry td{white-space:nowrap}
@@ -106,7 +109,8 @@
 .registry td button.ghost{color:var(--text-accent);font-size:14px;padding:0;font-weight:400}
 .registry .pages,.pages label,.pages nav{display:flex;align-items:center;gap:8px;font-size:12px}
 .pages{padding-top:6px}
-.pages select{background:white;border:none;border-radius:8px;font:inherit;padding:8px 12px}
+.pages button,.pages select{background:white;border:none;border-radius:8px;font:inherit;padding:8px 12px}
+.pages button:is(:hover,[aria-current]){background:var(--surface-transparent-secondary)}
 .pages label{margin-left:auto}
 .pages select{width:auto}
 .pilotgrid aside:first-child{min-height:var(--panel);padding:16px;display:flex;flex-direction:column}
@@ -161,7 +165,7 @@
 .results .pf >:is(input,select,textarea){height:40px;border:1px solid #c7d9e6;border-radius:8px;padding:8px 12px}
 .results .pf >textarea{height:72px;padding-bottom:20px;resize:vertical}
 .results .pf >textarea[name^=next]{height:110px}
-.results .pf small{position:absolute;bottom:6px;right:16px;font-size:11px;margin:0}
+.results .pf small{display:block;font-size:11px;margin:4px 0 0;text-align:right}
 .results .pf .pfile{color:var(--text-accent);background:none;padding:10px 0;display:block}
 .results .pf:has([name=post]){max-width:450px}
 .period{font-size:14px;color:var(--text-secondary)}
@@ -262,12 +266,12 @@
 .projectInfo .fields .fact{margin-top:0}
 .projectInfo .fact small{display:block;margin:0 0 6px}
 .projectInfo .fact>div{line-height:22px}
-.projectInfo>.card:first-child .fact:nth-child(2)>div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.projectInfo>.card:first-child .fact:nth-child(2)>div:not([data-root]){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .projectInfo .team{position:relative}
 .projectInfo .team:has(img){padding-right:36%}
 .cardFinni{width:38%;max-width:196px;position:absolute;right:0;bottom:10px;pointer-events:none}
 .projectInfo .fact >:is(input,textarea,select){display:block;width:100%;min-width:0;border:1px solid #c7d9e6;border-radius:8px;padding:10px 12px;background:white;resize:vertical}
-.projectInfo .fact :focus{outline:2px solid var(--surface-accent);outline-offset:1px}
+.projectInfo .fact >select:focus{outline:2px solid var(--surface-accent);outline-offset:1px}
 .overview aside[inert]{opacity:.65}
 .showPilots .toasts:has(.pilotnotice){width:min(428px,calc(100vw - 32px))}
 .toast.pilotnotice .ill{width:100px;height:76px}
@@ -285,7 +289,7 @@
 }
 @media(max-width:760px){
  .overview .fields .full{gap:16px}
- .overview .projectInfo>.card:first-child .fact:nth-child(2)>div{white-space:normal}
+ .overview .projectInfo>.card:first-child .fact:nth-child(2)>div:not([data-root]){white-space:normal}
  .overview .projectInfo .team:has(img){padding-right:38%}
 }
 .showPilots:has(.editing) .head{position:sticky;top:0;z-index:9;background:var(--bg)}
@@ -361,3 +365,40 @@
 .pilotConditions form{text-align:right}
 @media(min-width:1101px){.overview>aside{position:sticky;top:16px}}
 @media(max-width:1100px){.overview:has(.pilotSection) aside:first-child{grid-row:1;height:auto}.overview:has(.pilotSection) form{grid-row:2}}
+/* Реестр, Pixso 4:1005872 */
+.registry .visuallyHidden{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.registry.card .registryTools{align-items:center;height:34px;gap:4px;padding:1px 6px 1px 12px;background:var(--surface)}
+.registryTools i{border-left:1px solid var(--rule);height:20px;margin:0 4px}
+.registry .icon-root-container svg{display:block}
+.registry .d-action.clear{width:32px;min-width:32px;padding:0;color:var(--ink)}
+.registry .d-action.clear[aria-pressed=true]{background:var(--chip)}
+.registryTools [data-p=export] pl-icon{vertical-align:middle;margin-right:4px}
+.registry .gridBody{display:flex;position:relative;min-height:0;flex:1}
+.registry .gridBody aside{width:46px;padding-top:24px;display:flex;justify-content:center;border:1px solid var(--rule);border-left:0}
+.registry .columnOptions{position:absolute;right:44px;top:8px;max-height:94%;width:min(300px,80%);overflow:auto;z-index:5;background:var(--surface);box-shadow:0 4px 22px #28343827;border-radius:12px;padding:10px}
+.columnOptions>div{padding:5px}
+.registry .gridBody tr [hidden]{display:none}
+.registry .gridBody .tblwrap{min-width:0;overflow:hidden}
+.registry .gridBody .table-scrollable-container{height:100%;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+.registry .gridBody th:nth-child(n){min-width:0}
+.registry .gridBody table{table-layout:fixed;width:max-content}
+.registry .gridBody th[draggable]{cursor:grab}
+.registry .gridBody th .icon-root-container{margin-right:4px;opacity:.65}
+.registry .gridBody td button.ghost{max-width:310px;width:100%;font-weight:400}
+.registry .gridBody td:first-child{font-size:12px}
+.registry .gridBody td:nth-child(2){overflow:hidden}
+.registry.roomy .gridBody table{--plasma-table-row-height:44px}
+.registry .pages{min-height:49px;padding:4px;border:1px solid var(--rule);border-top:0;border-radius:0 0 8px 8px;gap:16px}
+.registry .pages nav{gap:4px;max-width:100%;overflow:auto}
+.registry .pages nav button{min-width:32px;height:32px;padding:0}
+.registry .pages .jump{margin-left:12px}
+.jump input{width:56px;height:32px;border-radius:8px;border:1px solid var(--rule);padding:0 8px;background:white}
+.showPilots .pilots .registry.expanded{position:fixed;inset:0;height:100dvh;width:100%;z-index:66;border-radius:0}
+@media(max-width:720px){.registry .pages{gap:4px}.registry .pages .jump{display:none}.registry .gridBody aside{width:34px}.registryTools [data-p=export] pl-icon{display:none}.registry.card .registryTools{padding-inline:4px;gap:0}}
+.registry .gridBody th>div{justify-content:flex-start;gap:0}
+.registry .gridBody .table__body-cell-element{border-color:var(--rule)}
+.registry .gridBody .badge-pilled{border-radius:6px}
+.registry .gridBody th:first-child,.registry .gridBody td:first-child{min-width:32px}
+.registry .gridBody th[draggable]:hover{cursor:grab;background:var(--accent-soft)}
+.registry .gridBody .table-scrollable-container::-webkit-scrollbar{height:10px;width:10px}
+.registry .gridBody .table-scrollable-container::-webkit-scrollbar-thumb{border:2px solid white;border-radius:8px;background:var(--rule)}

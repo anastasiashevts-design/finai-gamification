@@ -32,13 +32,15 @@ const finai=req('@salutejs/sdds-finai')
 for(const value of [0,17,25,33,50,67,75,80,83,100]){
  const {Progress,ProgressBarCircular}=component('Progress')
  templates['pathProgress'+value]=render(h(Progress,{value,view:"accent",valuePlacement:'none',hasValue:false}))
- templates['pathRing'+value]=render(h(ProgressBarCircular,{value,size:'s',view:value===100?'positive':'accent',hasTrack:true}))
+ templates['pathRing'+value]=render(h(ProgressBarCircular,{value,size:'xs',view:value===100?'positive':'accent',hasTrack:true}))
 }
-for(const index of [0,1]){
- const {Tabs,TabItem}=component('Tabs')
- templates['regTabs'+index]=render(h(Tabs,{index,size:'s',clip:'showAll',hasDivider:true},
-  ['Все пилоты','Мои пилоты'].map((title,i)=>h(TabItem,{key:i,'data-p':'filter'+i,'aria-selected':index===i,selected:index===i},title))))
+const icons=req('@salutejs/plasma-icons')
+for(const icon of ['Drag','SettingsOutline','FullscreenOn','FullscreenOff','RowHeightFill']){
+ templates[icon]=render(h(icons['Icon'+icon],{size:'xs',color:'currentColor'}))
 }
+templates.registryTools=render(h(component('Toolbar').Toolbar,{
+ orientation:'horizontal',hasShadow:false,size:'s',className:'registryTools',role:'group','aria-label':'Инструменты таблицы'
+},'TOOLS'))
 for(const kind of ['TextField','TextArea']){
  templates[kind]=render(h(finai[kind],{id:'FIELD',name:'NAME',size:'s',defaultValue:'VALUE',placeholder:'HINT',...(kind==='TextArea'?{rows:3}:{})}))
   .replace(/ aria-(labelledby|describedby)="[^"]*"/g,'')
@@ -50,11 +52,6 @@ for(const [count,current] of [[7,4],[2,0],[2,1]]){
  }))
 }
 templates.supportAvatar=render(h(component('Avatar').Avatar,{size:'s',shape:'circled',customText:'КМ','aria-hidden':true}))
-// Reuse the two page states for the filtered registry.
-const pages=render(h(finai.Pagination,{count:3,value:1,perPage:1,size:'s',hasQuickJump:false,hasTotalPages:false,hasPerPage:false}))
-const pageItems=pages.match(/<button [^>]*pagination-page-button[^>]*>.*?<\/button>/g)
-templates.currentPage=pageItems[0].replace('>1<','>PAGE<')
-templates.otherPage=pageItems[1].replace('>2<','>PAGE<')
 for(let current=0;current<5;current++){
  const items=['Черновик','Отправлен в реестр','Отправлен в SberDocs','Подведение итогов','Завершён']
   .map(title=>({title,height:'52px',completedItemView:'positive'}))
@@ -71,7 +68,7 @@ for(const view of ['default','accent','positive']){
 }
 // Keep the DAIS table structure and styles for dynamic, locally stored rows.
 const widths={
- registry:[44,340,130,130,204,148,160,174,190,210,190,210,180,190,220,190,200],
+ registry:[32,330,220,188,170,212,220,220,190,210,190,210,180,190,220,190,200],
  targets:[48,240,108,160,100,120,130,180],monitor:[48,310,185],
  actual:[230,160,150,175,165,190],monitorActual:[230,175,165,190]
 }

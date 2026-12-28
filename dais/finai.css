@@ -106,11 +106,7 @@ body .d-action,body .btn:not(.pstep):not(.chip){
 .registry .table__body-cell-element{white-space:nowrap}
 .registry .table__body-cell-element button.ghost{height:30px!important;min-height:0!important}
 
-.registry .toolbar>[data-root],.progresscard>div>div{flex:1;min-width:0}
+.progresscard>div>div{flex:1;min-width:0}
 .pf>[data-root]{margin-top:6px}
-.pf:has(textarea) small{position:static;display:block}
-.registry [role=tablist]{background:transparent;width:100%}
-.registry .table__body-cell-element .d-action.clear{padding:0;text-align:left;justify-content:flex-start}
 .pilots [data-root] input::placeholder,.pilots [data-root] textarea::placeholder{opacity:1;color:var(--text-secondary)}
 .pilots .textarea-placeholder{display:none}
-.pages .pagination-page-button{--plasma_computed-btn-br:999px!important;height:32px;min-width:32px}
