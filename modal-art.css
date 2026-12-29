@@ -17,12 +17,16 @@
 .pilotwin{max-height:none;padding-top:0}
 .pilotwin .pilot-art-slot{position:relative;height:190px;width:100%}
 .pilotwin .modal-illustration{top:-53px;width:min(324px,100%);aspect-ratio:4/3}
+/* Restore the original entrance and idle motion on the entire illustration, not its individual parts. */
+.modal .hero .modal-illustration{animation:hop 1400ms var(--e-spring) 1,bob 3s ease-in-out 1.4s infinite;transform-origin:50% 80%}
 .art-body{z-index:2}
 .art-paw{z-index:1;will-change:transform}
 /* The masks share a small overlap at the wrist so there is no seam.
    Motion is away from the face only, from neutral back to neutral. */
 .wave-launch .art-body{
- clip-path:polygon(0 0,55.2% 0,55.2% 29%,55.7% 35%,55.5% 37.4%,61.2% 37.4%,64.8% 35.2%,65.2% 0,100% 0,100% 100%,0 100%);
+ /* A bounded hole removes only the original animated paw, preserving the
+    rest of the source loop (including blink, tail, rocket and sparkles). */
+ clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,55.2% 25.5%,65.2% 25.5%,64.8% 35.2%,61.2% 37.4%,55.5% 37.4%,55.7% 35%,55.2% 29%,55.2% 25.5%,0 0);
 }
 .wave-launch .art-paw{
  clip-path:polygon(55.2% 26.3%,65.2% 26.3%,64.8% 35.2%,61.2% 39%,55.2% 39%,55.7% 35%);
@@ -56,5 +60,6 @@
  .pilotwin .modal-illustration{top:-42px;width:min(260px,100%)}
 }
 @media(prefers-reduced-motion:reduce){
+ .modal .hero .modal-illustration{animation:none!important;transform:none}
  .modal .hero .art-paw,.pilotwin .art-paw{animation:none!important;rotate:0deg;will-change:auto}
 }

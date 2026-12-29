@@ -593,7 +593,7 @@ button.gam>div:first-child,button.gam svg{width:16px;height:16px;flex:0 0 16px;d
 .registry th{position:sticky;top:0;z-index:1}
 @media(max-width:1100px){.pilotgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:650px){.pilotgrid .fields{grid-template-columns:minmax(0,1fr)}.pilotgrid fieldset{min-inline-size:0}.pilotgrid legend{max-width:100%}.pilotpath{align-self:flex-end}.head:has(+ .content .pilots) h1{overflow-wrap:anywhere}}
-</style><link rel="stylesheet" href="pilots.css?v=pilot-modal-demo"><link rel="stylesheet" href="modal-art.css?v=1">
+</style><link rel="stylesheet" href="pilots.css?v=pilot-modal-demo"><link rel="stylesheet" href="modal-art.css?v=2">
 <style>
 /* SDDS FinAI. Compact navigation uses Text, page headings use Display. */
 .pcrumb h1:not(:only-child){font-family:var(--f);letter-spacing:-.02em}
@@ -1196,13 +1196,14 @@ function previewPilot(v){
  if(v==='note')pilotNotice(1,true);
  if(v==='ready'||v==='error')$(v==='ready'?'#checkdone':'.pfooter').scrollIntoView({block:'center'});
 }
-// Use the original transparent still twice, with separate non-overlapping masks
-// for the face/body and the moving paw. No generated motion pass on the face.
+// Keep the original body/rocket motion; the raised paw is a separate still layer.
+// The paw mask never includes the face, so its wave cannot distort the cheek.
 function modalArt(name,alt){
  const variants={finni_done:'wave-left',lvl_expert:'wave-expert','pilot-launch':'wave-launch'};
  const variant=variants[name]||'plain';
- const src=name==='pilot-launch'?'img/pilot-launch.webp':IMG(name);
- return `<figure class="modal-illustration ${variant}"><img class="art-body" src="${src}" alt="${alt}">${variant==='plain'?'':`<img class="art-paw" src="${src}" alt="" aria-hidden="true">`}</figure>`;
+ const still=name==='pilot-launch'?'img/pilot-launch.webp':IMG(name);
+ const body=name==='pilot-launch'?pilotArt('launch'):still;
+ return `<figure class="modal-illustration ${variant}"><img class="art-body" src="${body}" alt="${alt}">${variant==='plain'?'':`<img class="art-paw" src="${still}" alt="" aria-hidden="true">`}</figure>`;
 }
 function pilotWin(count){
  const title=count===1?'Первый пилот завершён!':`Завершено пилотов: ${count}`;
