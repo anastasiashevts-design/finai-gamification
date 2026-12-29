@@ -1,0 +1,60 @@
+/* Shared modal illustration treatment: artwork deliberately overlaps the top edge. */
+/* Put extra room above the card and scroll the overlay on short screens, not the artwork. */
+.ovl{padding:64px 16px 24px;overflow-y:auto;align-items:safe center;justify-items:center}
+.modal,.pilotwin{overflow:visible;isolation:isolate}
+.modal .hero{position:relative;height:160px;overflow:visible;border-radius:20px 20px 0 0}
+.modal .mx,.pilotwin .pcross{z-index:4}
+.modal .hero .modal-illustration,.pilotwin .modal-illustration{
+ position:absolute;z-index:1;top:-48px;left:50%;translate:-50% 0;
+ width:min(280px,100%);aspect-ratio:4/3;margin:0;pointer-events:none;
+}
+.modal .hero .modal-illustration img,.pilotwin .modal-illustration img{
+ position:absolute;inset:0;width:100%;height:100%;max-height:none;max-width:none;
+ object-fit:contain;aspect-ratio:auto;margin:0;animation:none;transform:none;
+}
+.modal .hero .modal-illustration.plain{width:min(280px,100%);height:210px;aspect-ratio:auto}
+.modal .hero .modal-illustration.wave-expert{width:min(210px,100%);aspect-ratio:1}
+.pilotwin{max-height:none;padding-top:0}
+.pilotwin .pilot-art-slot{position:relative;height:190px;width:100%}
+.pilotwin .modal-illustration{top:-53px;width:min(324px,100%);aspect-ratio:4/3}
+.art-body{z-index:2}
+.art-paw{z-index:1;will-change:transform}
+/* The masks share a small overlap at the wrist so there is no seam.
+   Motion is away from the face only, from neutral back to neutral. */
+.wave-launch .art-body{
+ clip-path:polygon(0 0,55.2% 0,55.2% 29%,55.7% 35%,55.5% 37.4%,61.2% 37.4%,64.8% 35.2%,65.2% 0,100% 0,100% 100%,0 100%);
+}
+.wave-launch .art-paw{
+ clip-path:polygon(55.2% 26.3%,65.2% 26.3%,64.8% 35.2%,61.2% 39%,55.2% 39%,55.7% 35%);
+ transform-origin:59% 37.8%;
+}
+.wave-left .art-body{
+ clip-path:polygon(0 0,36.6% 0,36.6% 13%,36.6% 21.2%,43.1% 21.2%,43.3% 13%,43.3% 0,100% 0,100% 100%,0 100%);
+}
+.wave-left .art-paw{
+ clip-path:polygon(36.6% 13%,43.3% 13%,43.3% 21.2%,42.8% 23%,37.5% 23%,36.6% 21.2%);
+ transform-origin:40.2% 21.8%;
+}
+.wave-expert .art-body{
+ clip-path:polygon(0 0,100% 0,100% 33.4%,70% 33.4%,66.4% 34.1%,64.7% 37.2%,64.9% 39.7%,66.8% 41.5%,70.6% 42.4%,74% 40.7%,100% 40.7%,100% 100%,0 100%);
+}
+.wave-expert .art-paw{
+ clip-path:polygon(70% 33.4%,74.2% 34.2%,74.6% 40.1%,71.5% 43.8%,66.8% 43.2%,64.9% 39.7%,64.7% 37.2%,66.4% 34.1%);
+ transform-origin:69% 42.3%;
+}
+.pilotwin .wave-launch .art-paw,.modal .hero .wave-expert .art-paw{animation:wave-away-right 1.7s ease-in-out .25s infinite}
+.modal .hero .wave-left .art-paw{animation:wave-away-left 1.7s ease-in-out .25s infinite}
+@keyframes wave-away-right{0%,100%{rotate:0deg}28%{rotate:9deg}45%{rotate:4deg}65%{rotate:8deg}82%{rotate:0deg}}
+@keyframes wave-away-left{0%,100%{rotate:0deg}28%{rotate:-9deg}45%{rotate:-4deg}65%{rotate:-8deg}82%{rotate:0deg}}
+@media(max-width:480px),(max-height:640px){
+ .ovl{padding-top:52px}
+ .modal .hero{height:138px}
+ .modal .hero .modal-illustration{top:-38px;width:min(232px,100%)}
+ .modal .hero .modal-illustration.plain{width:min(232px,100%);height:174px}
+ .modal .hero .modal-illustration.wave-expert{width:min(174px,100%)}
+ .pilotwin .pilot-art-slot{height:153px}
+ .pilotwin .modal-illustration{top:-42px;width:min(260px,100%)}
+}
+@media(prefers-reduced-motion:reduce){
+ .modal .hero .art-paw,.pilotwin .art-paw{animation:none!important;rotate:0deg;will-change:auto}
+}

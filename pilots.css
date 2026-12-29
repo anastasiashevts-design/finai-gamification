@@ -449,3 +449,15 @@
 .registry .gridBody th[draggable]:hover{cursor:grab;background:var(--accent-soft)}
 .registry .gridBody .table-scrollable-container::-webkit-scrollbar{height:10px;width:10px}
 .registry .gridBody .table-scrollable-container::-webkit-scrollbar-thumb{border:2px solid white;border-radius:8px;background:var(--rule)}
+
+/* The summary table stays sticky within its own stacking context; the lower actions always remain above it. */
+.results .kpi{position:relative;isolation:isolate;z-index:0}
+.pilotgrid.results #pilotform>.pfooter{position:sticky;bottom:0;z-index:20;isolation:isolate;background:var(--surface)}
+
+/* Compact success status: align the icon and text as one centered group. */
+.sent-status,.pnav .psent.sent-status{display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;line-height:1.2;vertical-align:middle}
+.sent-status pl-icon{display:inline-flex;align-items:center;justify-content:center;flex:none}
+.sent-status>span{display:block;line-height:1.2}
+.demo .pilot-demo-actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.showPilots .pdemo{flex-wrap:wrap;max-width:calc(100vw - 96px)}
+@media(max-width:760px){.showPilots .pdemo{max-width:calc(100vw - 20px);left:10px}.demo .pilot-demo-actions{flex-basis:100%}}

@@ -593,7 +593,7 @@ button.gam>div:first-child,button.gam svg{width:16px;height:16px;flex:0 0 16px;d
 .registry th{position:sticky;top:0;z-index:1}
 @media(max-width:1100px){.pilotgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:650px){.pilotgrid .fields{grid-template-columns:minmax(0,1fr)}.pilotgrid fieldset{min-inline-size:0}.pilotgrid legend{max-width:100%}.pilotpath{align-self:flex-end}.head:has(+ .content .pilots) h1{overflow-wrap:anywhere}}
-</style><link rel="stylesheet" href="pilots.css?v=cb059036969a">
+</style><link rel="stylesheet" href="pilots.css?v=pilot-modal-demo"><link rel="stylesheet" href="modal-art.css?v=1">
 <style>
 /* SDDS FinAI. Compact navigation uses Text, page headings use Display. */
 .pcrumb h1:not(:only-child){font-family:var(--f);letter-spacing:-.02em}
@@ -1169,10 +1169,13 @@ const pilotScenes=[
 ];
 const PILOT_MILESTONES=[1,10,25,50,100];
 const isPilotMilestone=total=>PILOT_MILESTONES.includes(total);
+function pilotDemoButtons(){
+ return '<div class="pilot-demo-actions" role="group" aria-label="Демо пилотов"><button type="button" data-demo="pilot-win">Пилот 1 · модалка</button><button type="button" data-demo="pilot-win10">Пилот 10 · модалка</button><button type="button" data-demo="pilot-note">Пилот · уведомление</button></div>';
+}
 function pilotDemo(){
  const host=$('#demoroot');
- if(!new URLSearchParams(location.search).has('demo')){host.replaceChildren();return}
- host.innerHTML=demoOpen?`<div class="demo pdemo"><b>Демо</b><select aria-label="Сценарий пилота"><option value="">Выбрать состояние</option>`+pilotScenes.map(([v,n])=>`<option value="${v}">${n}</option>`).join('')+`</select><button data-demo="hide" aria-label="Скрыть"><pl-icon class="pi-Close" style="--size:16px" aria-hidden="true"></pl-icon></button></div>`:'<button class="demofab" data-demo="show">Демо</button>';
+ if(!new URLSearchParams(location.search).has('demo')&&!UI.pilotDemo){host.replaceChildren();return}
+ host.innerHTML=demoOpen?`<div class="demo pdemo"><b>Демо</b><select aria-label="Сценарий пилота"><option value="">Выбрать состояние</option>`+pilotScenes.map(([v,n])=>`<option value="${v}">${n}</option>`).join('')+`</select>${pilotDemoButtons()}<button data-demo="hide" aria-label="Скрыть"><pl-icon class="pi-Close" style="--size:16px" aria-hidden="true"></pl-icon></button></div>`:'<button class="demofab" data-demo="show">Демо</button>';
  const select=host.querySelector('select');
  if(select&&UI.pilotScene)select.value=UI.pilotScene;
  if(select)select.onchange=()=>previewPilot(select.value);
@@ -1193,9 +1196,17 @@ function previewPilot(v){
  if(v==='note')pilotNotice(1,true);
  if(v==='ready'||v==='error')$(v==='ready'?'#checkdone':'.pfooter').scrollIntoView({block:'center'});
 }
+// Use the original transparent still twice, with separate non-overlapping masks
+// for the face/body and the moving paw. No generated motion pass on the face.
+function modalArt(name,alt){
+ const variants={finni_done:'wave-left',lvl_expert:'wave-expert','pilot-launch':'wave-launch'};
+ const variant=variants[name]||'plain';
+ const src=name==='pilot-launch'?'img/pilot-launch.webp':IMG(name);
+ return `<figure class="modal-illustration ${variant}"><img class="art-body" src="${src}" alt="${alt}">${variant==='plain'?'':`<img class="art-paw" src="${src}" alt="" aria-hidden="true">`}</figure>`;
+}
 function pilotWin(count){
  const title=count===1?'Первый пилот завершён!':`Завершено пилотов: ${count}`;
- $('#modalroot').innerHTML=`<div class="ovl pilotveil"><div class="pilotwin" role="dialog" aria-modal="true" aria-labelledby="pwin"><button class="pcross" aria-label="Закрыть" data-close><pl-icon class="pi-Close" style="--size:20px" aria-hidden="true"></pl-icon></button><img src="${pilotArt('launch')}" alt="Финни запускает ракету"><h2 id="pwin">${title}</h2><p>Вы прошли все четыре этапа.<br>Итоги и решение сохранены в реестре.</p><div>${actionButton('Мои достижения','data-go="cab" data-close','secondary')}${actionButton('Вернуться в реестр','id="pilotback" data-close')}</div></div></div>`;
+ $('#modalroot').innerHTML=`<div class="ovl pilotveil"><div class="pilotwin" role="dialog" aria-modal="true" aria-labelledby="pwin"><button class="pcross" aria-label="Закрыть" data-close><pl-icon class="pi-Close" style="--size:20px" aria-hidden="true"></pl-icon></button><section class="pilot-art-slot">${modalArt('pilot-launch','Финни запускает ракету')}</section><h2 id="pwin">${title}</h2><p>Вы прошли все четыре этапа.<br>Итоги и решение сохранены в реестре.</p><div>${actionButton('Мои достижения','data-go="cab" data-close','secondary')}${actionButton('Вернуться в реестр','id="pilotback" data-close')}</div></div></div>`;
  $('#pilotback').onclick=()=>{UI.pilotPage='list';UI.previewProject=null;UI.pilotScene=null;UI.afterPilot=true;render()};
  $('#pilotback').focus({preventScroll:true});
  $('.pilotwin').onkeydown=e=>{if(e.key!=='Tab')return;const controls=[...e.currentTarget.querySelectorAll('button')];e.preventDefault();controls[(controls.indexOf(document.activeElement)+(e.shiftKey?2:1))%3].focus()};
@@ -1355,7 +1366,7 @@ function vPilots(editing=false){
  const crumb=list?'<h1>Пилоты</h1>':breadcrumb(parents,card?name(id):title);
  const fill=exampleButton(check?'data-p="fill-check"':'data-p="fill-example"');
  const tools=list?top:card?(done?'':section>=6?btn('docs-demo','Отправить в SberDocs')+btn('metric','Подвести итоги','pri'):section===5?'':editing?btn('discard','Отменить')+btn('apply','Сохранить','pri'):btn('remove','Удалить')+btn('edit','Редактировать','pri')):
-  done?btn('list','К реестру')+'<span class="btn psent" role="status"><pl-icon class="pi-Done" style="--size:14px" aria-hidden="true"></pl-icon>　Отправлено</span>':
+  done?btn('list','К реестру')+'<span class="btn psent sent-status" role="status"><pl-icon class="pi-Done" style="--size:14px" aria-hidden="true"></pl-icon><span>Отправлено</span></span>':
   (check||metric?btn('cancel','Отменить'):'')+btn('save','Сохранить');
  const footer=controls=>`<div class="pfooter">${fill}${controls}</div>`;
  if(editing)actions=footer('');
@@ -1657,7 +1668,7 @@ function timeline(sent){
 }
 function vSent(){
  const r=UI.sent;
- $('#view').innerHTML=`<div class="form application"><div class="card sheet"><div class="reqline">Заявки　<pl-icon class="pi-ChevronRight" style="--size:12px" aria-hidden="true"></pl-icon>　${r.id} <span class="badge b-acc">На согласовании</span><span class="badge b-pos"><pl-icon class="pi-Done" style="--size:14px" aria-hidden="true"></pl-icon> Отправлено</span></div>
+ $('#view').innerHTML=`<div class="form application"><div class="card sheet"><div class="reqline">Заявки　<pl-icon class="pi-ChevronRight" style="--size:12px" aria-hidden="true"></pl-icon>　${r.id} <span class="badge b-acc">На согласовании</span><span class="badge b-pos sent-status"><pl-icon class="pi-Done" style="--size:14px" aria-hidden="true"></pl-icon><span>Отправлено</span></span></div>
  <h2>${esc(r.name)}</h2><div class="reqdata"><h3>Основная информация</h3>
  <div class="fields">${[['Тип заявки',r.type],['ЦФО',r.cfo],['Сумма',r.sum],['Расчёт экономического эффекта',r.file?'Приложен':'Не приложен']].map(([k,v])=>`<div><small>${k}</small>${esc(v||'—')}</div>`).join('')}</div>
  <small>Обоснование</small>${esc(r.why||'—')}</div>
@@ -1752,7 +1763,7 @@ function showModal(e){
   else if(e.kind==='ach'){img=e.a.img;title='Достижение «'+e.a.name+'»';pts='+'+e.a.pts+' баллов';sub=e.a.desc;acts=[['Мои достижения','cab'],['Продолжить','']]}
   $('#modalroot').innerHTML=`<div class="ovl" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="modal">
    <button class="mx" data-close aria-label="Закрыть"><pl-icon class="pi-Close" style="--size:16px" aria-hidden="true"></pl-icon></button>
-   <div class="hero"><img src="${IMG(img)}" alt="Финни празднует"></div>
+   <div class="hero">${modalArt(img,'Финни празднует')}</div>
    <div class="tt"><h2 id="mt">${esc(title)}</h2><span class="hbadge hb-def">${pts}</span></div><p>${esc(sub)}</p>
    <div class="acts"><button class="btn chip" data-go="${acts[0][1]}" data-close>${acts[0][0]}</button><button class="btn pri pill" ${acts[1][1]?`data-go="${acts[1][1]}"`:''} data-close>${acts[1][0]}</button></div></div></div>`;
   setTimeout(()=>{const b=document.querySelector('.modal .btn.pri');b&&b.focus()},50);
@@ -1812,12 +1823,18 @@ function vDemo(){
   if(host.parentNode!==parent)parent.append(host);
   if(UI.view==='pilots')return pilotDemo();
   host.innerHTML=demoOpen?`<div class="demo" role="region" aria-label="Демо-сценарии"><b>Демо</b>
-    <button data-demo="first">Первое согласование</button><button data-demo="ms">Веха 10</button><button data-demo="lvl">Почти «Практик»</button><button data-demo="done">Одна задача до конца</button><button data-demo="rep5">Отчёты 5 из 6</button><button data-demo="thr">Пауза тостов 30 с: ${UI.throttle?'вкл':'выкл'}</button><button data-demo="reset">Сброс</button><button class="x" data-demo="hide" aria-label="Скрыть"><pl-icon class="pi-Close" style="--size:16px" aria-hidden="true"></pl-icon></button></div>`:
+    <button data-demo="first">Первое согласование</button><button data-demo="ms">Веха 10</button><button data-demo="lvl">Почти «Практик»</button><button data-demo="done">Одна задача до конца</button><button data-demo="rep5">Отчёты 5 из 6</button>${pilotDemoButtons()}<button data-demo="thr">Пауза тостов 30 с: ${UI.throttle?'вкл':'выкл'}</button><button data-demo="reset">Сброс</button><button class="x" data-demo="hide" aria-label="Скрыть"><pl-icon class="pi-Close" style="--size:16px" aria-hidden="true"></pl-icon></button></div>`:
     `<button class="demofab" data-demo="show">Демо</button>`;
 }
 function demo(k){
   if(k==='hide'){demoOpen=false;return vDemo()} if(k==='show'){demoOpen=true;return vDemo()}
   if(k==='thr'){UI.throttle=!UI.throttle;return vDemo()}
+  const pilotScenario={'pilot-win':'win','pilot-win10':'win10','pilot-note':'note'}[k];
+  if(pilotScenario){
+    UI.view='pilots';UI.pilotDemo=true;demoOpen=true;
+    $('#modalroot').replaceChildren();
+    return previewPilot(pilotScenario);
+  }
   S=fresh();UI.previewProject=null;UI.pilotScene=null;UI.afterPilot=false;UI.pid=1;UI.offer=0;UI.pilotPage='list';UI.category=null;UI.seg='all';UI.form=null;UI.sent=null;UI.rep={};UI.view='tasks';
   if(k==='ms'){S.approvals=9;S.apprToday=1;S.points=345;S.week=160;S.unlocked.push('first_appr');S.noReturn=9}
   if(k==='lvl'){S.points=188}
