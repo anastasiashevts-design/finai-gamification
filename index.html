@@ -609,7 +609,7 @@ button.gam>div:first-child,button.gam svg{width:16px;height:16px;flex:0 0 16px;d
 </style>
 <link rel="stylesheet" href="dais/ui.css?v=5fd4e43ea623">
 <link rel="stylesheet" href="dais/finai.css?v=970d8e8a7b0d">
-<link rel="stylesheet" href="dais/theme.css?v=a45ba99a0599">
+<link rel="stylesheet" href="dais/theme.css?v=ea563d81e41a">
 <script src="dais/ui.js?v=e7967cc10bf1"></script>
 <script src="pilot-examples.js?v=e1d23deca971"></script>
 <script src="pilot-sections.js?v=8f45b994cc29"></script>
@@ -630,7 +630,6 @@ button.gam>div:first-child,button.gam svg{width:16px;height:16px;flex:0 0 16px;d
     <button class="nav" data-go="rep" data-tip="Отчёты" aria-label="Отчёты"><pl-icon class="pi-TableOutline" style="--size:18px" aria-hidden="true"></pl-icon></button>
     <button class="nav" data-go="cab" data-tip="Достижения" aria-label="Достижения"><pl-icon class="pi-CrownOutline" style="--size:18px" aria-hidden="true"></pl-icon><span class="cnt okc" id="achcnt" hidden></span></button>
     <div class="grow" style="flex:1"></div>
-    <button class="nav" id="themeToggle" type="button" aria-label="Тёмная тема"></button>
     <button class="nav deco" data-tip="Ещё" aria-label="Ещё"><pl-icon class="pi-DotsHorizontalOutline" style="--size:18px" aria-hidden="true"></pl-icon></button>
     <button class="nav deco" data-tip="Помощь" aria-label="Помощь"><pl-icon class="pi-HelpCircleOutline" style="--size:18px" aria-hidden="true"></pl-icon></button>
     <button class="nav" id="bell" data-popbtn data-tip="Уведомления" aria-label="Уведомления"><pl-icon class="pi-BellOutline" style="--size:18px" aria-hidden="true"></pl-icon><span class="cnt" id="bellcnt">99+</span></button>
@@ -738,7 +737,7 @@ function renderAv(){
   const showAi=A.tab==='ai';
   $('#avroot').innerHTML=`<aside class="avpanel" id="avpanel" role="dialog" aria-label="Аватар">
    <div class="avhead" style="background:radial-gradient(60% 75% at 50% 48%,${tint(d)} 0,var(--surface) 100%)">
-     <div class="avtop"><h3>Аватар</h3><button class="rbtn" id="avreset" aria-label="Вернуть как было" title="Вернуть как было"><pl-icon class="pi-ArrowBack" style="--size:16px" aria-hidden="true"></pl-icon></button><button class="rbtn" id="avclose" aria-label="Закрыть"><pl-icon class="pi-Close" style="--size:16px" aria-hidden="true"></pl-icon></button></div>
+     <div class="avtop"><h3>Аватар</h3>${themeButton()}<button class="rbtn" id="avreset" aria-label="Вернуть как было" title="Вернуть как было"><pl-icon class="pi-ArrowBack" style="--size:16px" aria-hidden="true"></pl-icon></button><button class="rbtn" id="avclose" aria-label="Закрыть"><pl-icon class="pi-Close" style="--size:16px" aria-hidden="true"></pl-icon></button></div>
      <div class="avprev ${loading?'shim':''} ${A.reveal?'reveal':''}">${loading?'<span class="avc ghost" style="width:84px;height:84px"><i class="aispin"><pl-icon class="pi-StarFourFill" style="--size:16px" aria-hidden="true"></pl-icon></i></span>':avatarHTML(d,84)}</div>
      ${showAi&&d.ai&&!loading?`<div class="votes"><button class="rbtn ${A.vote===1?'on':''}" data-vote="1" aria-label="Нравится"><pl-icon class="pi-LikeOutline" style="--size:18px" aria-hidden="true"></pl-icon></button><button class="rbtn ${A.vote===-1?'on':''}" data-vote="-1" aria-label="Не нравится"><pl-icon class="pi-DislikeOutline" style="--size:18px" aria-hidden="true"></pl-icon></button><button class="rbtn" id="avregen" aria-label="Сгенерировать ещё"><pl-icon class="pi-Refresh" style="--size:18px" aria-hidden="true"></pl-icon></button></div>`:''}
      ${tabs}</div>
@@ -775,6 +774,7 @@ document.addEventListener('click',e=>{
   const h=T.closest('[data-hist]');if(h){UI.av.d.ai=S.avHist[+h.dataset.hist];UI.av.d.mode='ai';UI.av.reveal=true;return renderAv()}
   const v=T.closest('[data-vote]');if(v){UI.av.vote=+v.dataset.vote;return renderAv()}
   const id=T.closest('button')&&T.closest('button').id;
+  if(id==='themeToggle')return switchTheme();
   if(id==='fillAvatar'){
     const field=$('#avprompt')||$('#avtext');
     if(!field.value.trim()||(field.id==='avprompt'&&UI.av.prompt==null))fillExampleInput(field,field.id==='avtext'?'МК':'Панда-учёный в белом халате и круглых очках');
@@ -1868,20 +1868,18 @@ document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset
   // перерисовываем только боковую панель и кнопку, чтобы не терять фокус
   const pos=e.target.selectionStart,focusK=k;vForm();const el=document.querySelector(`[data-f="${focusK}"]`);if(el){el.focus();try{if(pos!=null&&el.setSelectionRange)el.setSelectionRange(pos,pos)}catch(_){}}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
-const themeToggle=document.getElementById('themeToggle');
-function updateThemeToggle(){
+function themeButton(){
  const dark=document.documentElement.dataset.theme==='dark';
- themeToggle.setAttribute('aria-pressed',String(dark));
- themeToggle.dataset.tip=dark?'Светлая тема':'Тёмная тема';
- themeToggle.innerHTML=dark?daisUI.SunOutline:daisUI.ContrastMaxOutline;
+ const icon=dark?daisUI.SunOutline:daisUI.ContrastMaxOutline;
+ return actionButton(icon+(dark?'Светлая тема':'Тёмная тема'),'id="themeToggle"','secondary');
 }
-themeToggle.onclick=()=>{
+function switchTheme(){
  const root=document.documentElement;
  root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';
  try{localStorage.setItem('finai-theme',root.dataset.theme)}catch{}
- updateThemeToggle();
-};
-updateThemeToggle();
+ $('#themeToggle').outerHTML=themeButton();
+ $('#themeToggle').focus({preventScroll:true});
+}
 const initialScene=new URLSearchParams(location.search).get('scene');
 if(UI.view==='pilots'&&pilotScenes.some(([id])=>id===initialScene))previewPilot(initialScene);
 else render();

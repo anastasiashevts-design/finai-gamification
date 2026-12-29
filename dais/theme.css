@@ -1,5 +1,6 @@
-#themeToggle{flex-shrink:0}
-#themeToggle svg{width:18px;height:18px}
+#themeToggle{flex-shrink:0;white-space:nowrap}
+#themeToggle .sdds-core-text-node{display:flex;align-items:center;gap:6px}
+@media(max-width:370px){.avtop{gap:4px}#themeToggle{padding-inline:8px}#themeToggle .icon-root-container{display:none}}
 :root[data-theme="dark"]{
  color-scheme:dark;
  --bg:var(--background-primary);
