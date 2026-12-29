@@ -1,5 +1,5 @@
 /* SDDS FinAI 0.2.5 · default light */
-.showPilots{
+:root:not([data-theme="dark"]) .showPilots{
   --background-primary: #F2F5F8;
   --surface-accent: #199AF0;
   --surface-positive: #1A9E32;
@@ -9,6 +9,8 @@
   --text-accent: #0B7ECB;
   --text-primary: #13181BF5;
   --text-secondary: #485056B0;
+}
+.showPilots{
   --accent:var(--surface-accent);--ink:var(--text-primary);--bg:var(--background-primary);background:var(--bg)
 }
 

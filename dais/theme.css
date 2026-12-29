@@ -1,0 +1,67 @@
+#themeToggle{flex-shrink:0}
+#themeToggle svg{width:18px;height:18px}
+:root[data-theme="dark"]{
+ color-scheme:dark;
+ --bg:var(--background-primary);
+ --surface:var(--surface-solid-primary);
+ --ink:var(--text-primary);
+ --ink2:var(--text-paragraph);
+ --ink3:var(--text-secondary);
+ --line:var(--outline-secondary);
+ --line2:var(--outline-primary);
+ --chip:var(--surface-solid-secondary);
+ --hover:var(--surface-solid-primary-brightness);
+ --accent:var(--surface-accent);
+ --accent-ink:var(--text-accent);
+ --accent-soft:var(--surface-info-minor);
+ --ok:var(--text-positive);
+ --ok-soft:var(--surface-positive-minor);
+ --warn:var(--text-warning);
+ --warn-soft:var(--surface-warning-minor);
+ --danger:var(--text-negative);
+ --danger-soft:var(--surface-negative-minor);
+}
+:root[data-theme="dark"] .showPilots .pilots{--rule:var(--line)}
+:root[data-theme="dark"]{
+ & .pilots .card,& .donut div,& .jump input,& .pages :is(button,select),& .progresscard,
+ & .kpi table,& .kpi .tblwrap,& .projectInfo .fact>:is(input,textarea,select),& .pf>:is(input,textarea,select){background:var(--surface)}
+ & .tip,& [data-tip]:hover:after{background:var(--surface-solid-tertiary);color:var(--ink)}
+ & .levelcard,& .cabhero,& .box.grad{background:linear-gradient(120deg,var(--surface),var(--accent-soft))}
+ & .ach:not(.lock) .foot span:last-child,& .pilotpath,& .pactions .plink,& .pilotgrid aside .btn.pstep:hover{color:var(--accent-ink)}
+ & .ach:not(.lock) .foot span:last-child,& .summary p,& .summary button[aria-pressed=true],
+ & .creation .pilotinfo,& .overview .stageList .pstep:hover,& .rtbl th,
+ & .registry .table__header-cell-element,& .registry .table__body-row-element>:first-child{background:var(--accent-soft)}
+ & .registry tr>:first-child{color:var(--ink2)}
+ & .summary button:hover,& .rtbl tr.bank td,& .overview aside:first-child .stageList details:first-of-type,& .results .pilotinfo{background:var(--hover)}
+ & .reqdata h3,& .creation .checkback,& .progresscard .pbar,& .results .seg,& .overview .stageList details p:first-of-type{background:var(--chip)}
+ & .donut{background:conic-gradient(var(--accent) var(--part),var(--chip) 0)}
+ & .flow .active{color:var(--ok)}
+ & .flow .pending,& .tlg.orange h4{color:var(--warn)}
+ & .hb-warn,& .st.work{background:var(--warn-soft);color:var(--warn)}
+ & .flow li,& .pilots .tblwrap,& .pfooter,& .progresscard+p,& .results aside:last-child,
+ & .pf select,& .projectInfo .fact>:is(input,textarea,select){border-color:var(--line)}
+ & .pilotgrid td :is(input,select),& .kpi td:has(input,select){background:var(--warn-soft);color:var(--ink)}
+ & .results .pf .pfile{color:var(--ink)}
+ & .pilotempty p,& #checkdone p,& .pilotwin p,& .pcross{color:var(--ink2)}
+ & .perror{color:var(--danger);background:var(--danger-soft)}
+ & .pilotveil{background:color-mix(in srgb,var(--bg) 80%,transparent)}
+ & .pilotwin{background:linear-gradient(var(--ok-soft),var(--surface) 46%)}
+ & .pilots .tblwrap,& .questions,& .overview .stageList{scrollbar-color:var(--line) transparent}
+ & #pilotform .pilotSection .pilotBanner,& .pilotSection .scenarioArt{background-color:var(--surface)}
+ & .avhead{background:var(--surface)!important}
+ & .avprev.shim .ghost{background:linear-gradient(110deg,var(--chip) 30%,var(--line) 50%,var(--chip) 70%)}
+ & .frp span{background:var(--chip)}
+ & .pilotConditions{background:var(--surface);color:var(--ink)}
+}
+:root[data-theme="dark"] .pilots .tblwrap{--plasma-table-border-color:var(--line)}
+:root[data-theme="dark"] .application .f :is(input,textarea,select):not(:focus){border-color:var(--outline-tertiary)}
+:root[data-theme="dark"] .pilotBanner::before{
+ mask-image:linear-gradient(to right,transparent 35%,#000 74%);
+ opacity:.78;
+}
+:root[data-theme="dark"] .pilotBanner::after{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:linear-gradient(to right,var(--surface) 36%,transparent 94%);
+}
+:root[data-theme="dark"] .scenarioArt::before{mask-image:linear-gradient(to right,transparent 42%,#000 76%)}
+:root[data-theme="dark"] .registry .gridBody .table-scrollable-container::-webkit-scrollbar-thumb{border-color:var(--surface)}
