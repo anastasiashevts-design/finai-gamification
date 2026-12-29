@@ -24,9 +24,23 @@
 /* The masks share a small overlap at the wrist so there is no seam.
    Motion is away from the face only, from neutral back to neutral. */
 .wave-launch .art-body{
- /* A bounded hole removes only the original animated paw, preserving the
-    rest of the source loop (including blink, tail, rocket and sparkles). */
- clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,55.2% 25.5%,65.2% 25.5%,64.8% 35.2%,61.2% 37.4%,55.5% 37.4%,55.7% 35%,55.2% 29%,55.2% 25.5%,0 0);
+ /* The original raster loop itself pulls the cheek sideways. Remove the entire
+    upper-cat region from it; tail, lower body and rocket remain animated. */
+ clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,19% 12%,49% 12%,51% 24%,65.5% 24%,65.5% 40%,61% 50%,56% 54%,30% 54%,26% 51%,19% 47%,19% 12%,0 0);
+}
+.wave-launch .art-face{
+ z-index:3;
+ mask-image:linear-gradient(to bottom,#000 0 54%,transparent 58%);
+ /* Stable source silhouette, with the paw hole cut out. */
+ clip-path:polygon(evenodd,19% 12%,49% 12%,51% 24%,65.5% 24%,65.5% 40%,61% 50%,56% 58%,32% 58%,26% 53%,19% 47%,19% 12%,55.2% 25.5%,65.2% 25.5%,64.8% 35.2%,61.2% 37.4%,55.5% 37.4%,55.7% 35%,55.2% 29%,55.2% 25.5%,19% 12%);
+}
+.wave-launch .art-eyes{
+ z-index:4;
+ /* Only the eye/eyelid pixels of the source loop may move. Feather the edges
+    into the still face; cheeks, mouth, whiskers and ears never move. */
+ mask-image:radial-gradient(ellipse 5.7% 6.3% at 39.5% 38.1%,#000 72%,transparent 100%),radial-gradient(ellipse 4.6% 5.4% at 48% 31.5%,#000 72%,transparent 100%);
+ mask-repeat:no-repeat;
+ mask-composite:add;
 }
 .wave-launch .art-paw{
  clip-path:polygon(55.2% 26.3%,65.2% 26.3%,64.8% 35.2%,61.2% 39%,55.2% 39%,55.7% 35%);

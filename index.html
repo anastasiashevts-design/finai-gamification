@@ -593,7 +593,7 @@ button.gam>div:first-child,button.gam svg{width:16px;height:16px;flex:0 0 16px;d
 .registry th{position:sticky;top:0;z-index:1}
 @media(max-width:1100px){.pilotgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:650px){.pilotgrid .fields{grid-template-columns:minmax(0,1fr)}.pilotgrid fieldset{min-inline-size:0}.pilotgrid legend{max-width:100%}.pilotpath{align-self:flex-end}.head:has(+ .content .pilots) h1{overflow-wrap:anywhere}}
-</style><link rel="stylesheet" href="pilots.css?v=pilot-modal-demo"><link rel="stylesheet" href="modal-art.css?v=2">
+</style><link rel="stylesheet" href="pilots.css?v=pilot-modal-demo"><link rel="stylesheet" href="modal-art.css?v=3">
 <style>
 /* SDDS FinAI. Compact navigation uses Text, page headings use Display. */
 .pcrumb h1:not(:only-child){font-family:var(--f);letter-spacing:-.02em}
@@ -1203,7 +1203,8 @@ function modalArt(name,alt){
  const variant=variants[name]||'plain';
  const still=name==='pilot-launch'?'img/pilot-launch.webp':IMG(name);
  const body=name==='pilot-launch'?pilotArt('launch'):still;
- return `<figure class="modal-illustration ${variant}"><img class="art-body" src="${body}" alt="${alt}">${variant==='plain'?'':`<img class="art-paw" src="${still}" alt="" aria-hidden="true">`}</figure>`;
+ const face=name==='pilot-launch'?`<img class="art-face" src="${still}" alt="" aria-hidden="true"><img class="art-eyes" src="${body}" alt="" aria-hidden="true">`:'';
+ return `<figure class="modal-illustration ${variant}"><img class="art-body" src="${body}" alt="${alt}">${face}${variant==='plain'?'':`<img class="art-paw" src="${still}" alt="" aria-hidden="true">`}</figure>`;
 }
 function pilotWin(count){
  const title=count===1?'Первый пилот завершён!':`Завершено пилотов: ${count}`;
