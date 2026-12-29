@@ -174,7 +174,7 @@ textarea:focus,input:focus,select:focus{border-color:var(--accent);outline:none}
 @keyframes pop{from{opacity:0;transform:scale(.9) translateY(10px)}to{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0}}
 @keyframes hop{0%{transform:translateY(40px) scale(.8);opacity:0}60%{transform:translateY(-12px) scale(1.04);opacity:1}100%{transform:none}}
-canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:80}
+canvas#cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:80}
 
 /* requests */
 table{width:100%;border-collapse:collapse;font-size:13px}
@@ -642,7 +642,7 @@ button.gam>div:first-child,button.gam svg{width:16px;height:16px;flex:0 0 16px;d
 </div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <div id="modalroot"></div>
-<canvas id="cf"></canvas>
+<canvas id="cf" aria-hidden="true"></canvas>
 <div id="demoroot"></div>
 <div id="avroot"></div>
 
@@ -831,7 +831,7 @@ function celebrate(evs){
   const bigs=evs.filter(e=>e.big);
   let modalEv=null;
   if(forced)modalEv=forced;else if(bigs.length&&!S.modalShown)modalEv=bigs[0];
-  if(modalEv){S.modalShown=true;confetti()}else if(bigs.length)confetti(.5);
+  if(modalEv){S.modalShown=true}else if(bigs.length)confetti(.5);
   // порядок показа: достижения через 500 мс друг за другом, уровень — через 300 мс после последнего
   const lvlLike=e=>e.kind==='level'||(e.kind==='ach'&&e.a.id==='rep_conf');
   const q=evs.filter(e=>e!==modalEv&&!lvlLike(e)).concat(evs.filter(e=>e!==modalEv&&lvlLike(e)));
@@ -841,7 +841,7 @@ function celebrate(evs){
     const at=d;
     setTimeout(()=>notifyEv(e),at);last=at;
   });
-  if(modalEv)setTimeout(()=>showModal(modalEv),q.length?last+300:150);
+  if(modalEv)setTimeout(()=>{showModal(modalEv);confetti()},q.length?last+300:150);
   save();render();
 }
 function notifyEv(e){
@@ -1165,9 +1165,10 @@ function showCsat(){
 const FIELDS=[['type','Тип заявки'],['name','Название'],['sum','Сумма, ₽'],['cfo','ЦФО'],['why','Обоснование'],['file','Расчёт приложен']];
 /* Пилоты */
 const pilotScenes=[
- ['list','Реестр'],['first','Первый вход'],['check','Чек-лист'],['ready','Чек-лист пройден'],['card','Карточка пилота'],['metric','Изменение КПЭ'],['yes','Подтверждена'],['no','Опровергнута'],['unknown','Не удалось оценить'],['decision','Решение'],['error','Ошибка отправки'],['sent','Отправлено'],['win','Первое завершение'],['note','Уведомление'],['rest','Повторный визит']
+ ['list','Реестр'],['first','Первый вход'],['check','Чек-лист'],['ready','Чек-лист пройден'],['card','Карточка пилота'],['metric','Изменение КПЭ'],['yes','Подтверждена'],['no','Опровергнута'],['unknown','Не удалось оценить'],['decision','Решение'],['error','Ошибка отправки'],['sent','Отправлено'],['win','Первый пилот — модалка'],['win10','Десятый пилот — модалка'],['note','Обычное уведомление'],['rest','Повторный визит']
 ];
-let pilotCelebrated=false;
+const PILOT_MILESTONES=[1,10,25,50,100];
+const isPilotMilestone=total=>PILOT_MILESTONES.includes(total);
 function pilotDemo(){
  const host=$('#demoroot');
  if(!new URLSearchParams(location.search).has('demo')){host.replaceChildren();return}
@@ -1180,15 +1181,15 @@ function previewPilot(v){
  if(!v)return;
  $('#toasts').replaceChildren();
  UI.cardSection=0; UI.offer=0; UI.pid=1;UI.allPilots=false;UI.afterPilot=false;
- const states={first:'list',rest:'list',ready:'check',yes:'metric',no:'metric',unknown:'metric',error:'decision',win:'decision',sent:'decision',note:'list'};
+ const states={first:'list',rest:'list',ready:'check',yes:'metric',no:'metric',unknown:'metric',error:'decision',win:'decision',win10:'decision',sent:'decision',note:'list'};
  UI.pilotPage=states[v]||v;UI.fromCard=false;
  UI.pilotScene=v;
  const fields={result:({yes:'Подтверждена',no:'Опровергнута',unknown:'Не удалось оценить'})[v]||'',decision0:'Рекомендуется к тиражу',next0:'Проверим результаты на более широкой группе клиентов.',comment:'Результаты тестирования внесены в таблицу.'};
  if(v==='card')Object.assign(fields,S.cardExample);
  if(v==='ready')for(let i=0;i<13;i++)fields['q'+i]=[i%2?'Да':'Нет'];
- UI.previewProject=UI.pilotPage==='list'?null:{fields,sent:['sent','win'].includes(v)};
+ UI.previewProject=UI.pilotPage==='list'?null:{fields,sent:['sent','win','win10'].includes(v)};
  render();window.scrollTo(0,0);
- if(v==='win')pilotWin(1);
+ if(v==='win'||v==='win10')pilotWin(v==='win'?1:10);
  if(v==='note')pilotNotice(1,true);
  if(v==='ready'||v==='error')$(v==='ready'?'#checkdone':'.pfooter').scrollIntoView({block:'center'});
 }
@@ -1198,7 +1199,7 @@ function pilotWin(count){
  $('#pilotback').onclick=()=>{UI.pilotPage='list';UI.previewProject=null;UI.pilotScene=null;UI.afterPilot=true;render()};
  $('#pilotback').focus({preventScroll:true});
  $('.pilotwin').onkeydown=e=>{if(e.key!=='Tab')return;const controls=[...e.currentTarget.querySelectorAll('button')];e.preventDefault();controls[(controls.indexOf(document.activeElement)+(e.shiftKey?2:1))%3].focus()};
- confetti(.78,1400);
+ confetti(1);
 }
 function pilotNotice(id,preview=false){
  const o={img:pilotArt('check'),title:'Итоги отправлены',text:'Решение по пилоту уже в реестре.'};
@@ -1603,13 +1604,12 @@ function vPilots(editing=false){
    if(!form.isConnected)return;
    p.sent=true;UI.pilotScene=null;UI.allPilots=id>24&&id<=28;
    const total=preview?1:Object.values(db).filter(x=>x.sent).length;
-   const milestone=[1,10,25,50,100].includes(total)&&(!pilotCelebrated||preview);
+   const milestone=isPilotMilestone(total);
    save();render();window.scrollTo(0,0);
    const current=$('#pilotform');
    setTimeout(()=>{
      if(!current.isConnected)return;
      if(milestone){
-       if(!preview)pilotCelebrated=true;
        window.scrollTo(0,0);pilotWin(total);
      }else{go('list');pilotNotice(id,preview)}
    },reduce?200:950);
@@ -1758,16 +1758,47 @@ function showModal(e){
   setTimeout(()=>{const b=document.querySelector('.modal .btn.pri');b&&b.focus()},50);
 }
 function closeModal(){const o=$('.ovl');if(!o)return;o.style.transition='opacity 200ms';o.style.opacity=0;setTimeout(()=>$('#modalroot').innerHTML='',200)}
-function confetti(k=1,duration=2200){
-  if(reduce)return;
-  const c=$('#cf'),x=c.getContext('2d');c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;x.scale(devicePixelRatio,devicePixelRatio);
+// One shared 1.4 s celebration: particles enter from above the viewport.
+let confettiFrame=0;
+function confetti(k=1,duration=1400){
+  const c=$('#cf'),ctx=c?.getContext('2d');
+  if(!ctx)return;
+  cancelAnimationFrame(confettiFrame);
+  if(reduce||matchMedia('(prefers-reduced-motion: reduce)').matches){
+    ctx.clearRect(0,0,c.width,c.height);return;
+  }
+  const w=innerWidth,h=innerHeight,dpr=Math.min(devicePixelRatio||1,2);
+  c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
   const cols=['#56FF71','#04C6C9','#00E0FF','#199AF0','#99B0FE','#5CFF8D','#00DDE0','#62ECFF','#52BAFF','#CDD8FF'];
-  const P=Array.from({length:Math.round(160*k)},()=>({x:innerWidth/2+(Math.random()-.5)*200,y:innerHeight*.45,vx:(Math.random()-.5)*16,vy:-Math.random()*15-5,r:Math.random()*6+4,a:Math.random()*6,va:(Math.random()-.5)*.3,c:cols[Math.random()*cols.length|0],s:Math.random()<.5}));
+  const n=Math.max(24,Math.round(Math.min(160,Math.max(70,w/8))*k));
+  const P=Array.from({length:n},(_,i)=>({
+    x:(i+Math.random())/n*w, delay:Math.random()*.34,
+    speed:.86+Math.random()*.42, drift:(Math.random()-.5)*115,
+    phase:Math.random()*Math.PI*2, a:Math.random()*Math.PI*2,
+    spin:(Math.random()-.5)*8, r:(4+Math.random()*6)*Math.min(1,w/600+.25),
+    c:cols[Math.random()*cols.length|0], s:Math.random()<.72
+  }));
   const t0=performance.now();
-  (function f(t){const dt=t-t0;x.clearRect(0,0,innerWidth,innerHeight);
-    P.forEach(p=>{p.vy+=.38;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;x.save();x.globalAlpha=Math.max(0,1-dt/duration);x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;
-      if(p.s)x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);else{x.beginPath();x.arc(0,0,p.r/2.4,0,7);x.fill()}x.restore()});
-    if(dt<duration)requestAnimationFrame(f);else x.clearRect(0,0,innerWidth,innerHeight)})(t0);
+  function frame(t){
+    const elapsed=Math.max(0,t-t0),progress=Math.min(1,elapsed/duration);
+    ctx.clearRect(0,0,w,h);
+    if(progress>=1){confettiFrame=0;return}
+    // Top-down rain with slight flutter, no upward burst.
+    for(const p of P){
+      const age=progress-p.delay;
+      if(age<0)continue;
+      const y=-p.r-2+h*p.speed*(.85*age+.18*age*age);
+      const x=p.x+p.drift*age+12*Math.sin(p.phase+age*9)*age;
+      if(y-p.r>h||x+p.r<0||x-p.r>w)continue;
+      const alpha=Math.min(1,age*22,(1-progress)/.17);
+      ctx.save();ctx.globalAlpha=Math.max(0,alpha);ctx.translate(x,y);ctx.rotate(p.a+p.spin*age);
+      ctx.fillStyle=p.c;
+      if(p.s)ctx.fillRect(-p.r/2,-p.r*.38,p.r,p.r*.76);else{ctx.beginPath();ctx.arc(0,0,p.r*.43,0,Math.PI*2);ctx.fill()}
+      ctx.restore();
+    }
+    confettiFrame=requestAnimationFrame(frame);
+  }
+  confettiFrame=requestAnimationFrame(frame);
 }
 
 /* ============ ДЕМО-ПАНЕЛЬ ============ */
