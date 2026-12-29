@@ -238,7 +238,7 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--in
 .demo .x{border:0;color:rgba(255,255,255,.6)}
 .demofab{position:fixed;left:76px;bottom:16px;z-index:55;height:28px;border-radius:999px;border:0;background:#23262f;color:var(--g1);font-size:11px;padding:0 12px;text-transform:uppercase;letter-spacing:.08em}
 
-.tip{position:fixed;z-index:90;max-width:320px;background:var(--ink);color:#fff;font-size:12px;padding:10px 12px;border-radius:10px;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.tip{pointer-events:none;position:fixed;z-index:90;max-width:320px;background:var(--ink);color:#fff;font-size:12px;padding:10px 12px;border-radius:10px;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.2)}
 
 @media (max-width:1100px){.split,.two,.form{grid-template-columns:1fr}.detail{position:static}.demo{max-width:calc(100vw - 280px)}}
 @media (max-width:760px){
@@ -477,6 +477,12 @@ button.gam>div:first-child,button.gam svg{width:16px;height:16px;flex:0 0 16px;d
 @media(max-width:760px){.avpanel{left:8px;width:calc(100vw - 16px)}}
 
 .avbtn{position:relative;border:0;background:none;padding:0;border-radius:50%;display:inline-grid}.avbtn i{position:absolute;right:-2px;bottom:-2px;width:20px;height:20px;border-radius:50%;background:var(--surface);box-shadow:0 1px 4px rgba(19,24,27,.2);font-style:normal;font-size:11px;display:grid;place-items:center;color:var(--accent-ink)}.avbtn:hover .avc{filter:brightness(.97)}
+.d-action[data-example]{--plasma_computed-btn-br:999px!important;white-space:nowrap}
+.retpanel>div,.avfoot{flex-wrap:wrap}
+@media(min-width:1101px) and (max-width:1450px){
+ .pnav.hrow:has([data-example]){flex-wrap:wrap}
+ .pnav.hrow:has([data-example]) .pactions{flex-wrap:wrap}
+}
 </style>
 <style>
 .catalog{display:grid;grid-template-columns:minmax(0,1fr) clamp(275px,20vw,380px);gap:16px;align-items:start}
@@ -724,7 +730,7 @@ function renderAv(){
      <div class="avprev ${loading?'shim':''} ${A.reveal?'reveal':''}">${loading?'<span class="avc ghost" style="width:84px;height:84px"><i class="aispin"><pl-icon class="pi-StarFourFill" style="--size:16px" aria-hidden="true"></pl-icon></i></span>':avatarHTML(d,84)}</div>
      ${showAi&&d.ai&&!loading?`<div class="votes"><button class="rbtn ${A.vote===1?'on':''}" data-vote="1" aria-label="Нравится"><pl-icon class="pi-LikeOutline" style="--size:18px" aria-hidden="true"></pl-icon></button><button class="rbtn ${A.vote===-1?'on':''}" data-vote="-1" aria-label="Не нравится"><pl-icon class="pi-DislikeOutline" style="--size:18px" aria-hidden="true"></pl-icon></button><button class="rbtn" id="avregen" aria-label="Сгенерировать ещё"><pl-icon class="pi-Refresh" style="--size:18px" aria-hidden="true"></pl-icon></button></div>`:''}
      ${tabs}</div>
-   <div class="avbody">${body}</div>
+   <div class="avbody">${body}${A.tab==='img'?'':exampleButton('id="fillAvatar"')}</div>
    <div class="avfoot"><button class="btn chip" id="avcancel">Отменить</button><button class="btn pri pill" id="avsave">Сохранить</button></div></aside>`;
   A.reveal=false;
 }
@@ -757,6 +763,11 @@ document.addEventListener('click',e=>{
   const h=T.closest('[data-hist]');if(h){UI.av.d.ai=S.avHist[+h.dataset.hist];UI.av.d.mode='ai';UI.av.reveal=true;return renderAv()}
   const v=T.closest('[data-vote]');if(v){UI.av.vote=+v.dataset.vote;return renderAv()}
   const id=T.closest('button')&&T.closest('button').id;
+  if(id==='fillAvatar'){
+    const field=$('#avprompt')||$('#avtext');
+    if(!field.value.trim()||(field.id==='avprompt'&&UI.av.prompt==null))fillExampleInput(field,field.id==='avtext'?'МК':'Панда-учёный в белом халате и круглых очках');
+    field.focus();return
+  }
   if(id==='avclose'||id==='avcancel')return closeAvatar();
   if(id==='avreset'){UI.av.d=JSON.parse(JSON.stringify(S.avatar));UI.av.tab=S.avatar.mode;return renderAv()}
   if(id==='avgen'||id==='avregen')return avGenerate();
@@ -1032,7 +1043,12 @@ function doApprove(btn){
   },reduce?80:650);
 }
 function retPanel(kind){
-  $('#retroot').innerHTML=`<div class="retpanel"><b>${kind==='rej'?'Отклонить инициативу':'Отправить на доработку'}</b><textarea rows="2" placeholder="${kind==='rej'?'Причина отклонения':'Что нужно доработать?'}"></textarea><div style="display:flex;gap:8px"><button class="btn ${kind==='rej'?'sec':'pri'} sm" data-retgo="${kind}">${kind==='rej'?'Отклонить':'Отправить'}</button><button class="btn sec sm" data-retgo="cancel">Отмена</button></div></div>`;
+  $('#retroot').innerHTML=`<div class="retpanel"><b>${kind==='rej'?'Отклонить инициативу':'Отправить на доработку'}</b><textarea rows="2" placeholder="${kind==='rej'?'Причина отклонения':'Что нужно доработать?'}"></textarea><div style="display:flex;gap:8px">${exampleButton('id="fillReason"')}<button class="btn ${kind==='rej'?'sec':'pri'} sm" data-retgo="${kind}">${kind==='rej'?'Отклонить':'Отправить'}</button><button class="btn sec sm" data-retgo="cancel">Отмена</button></div></div>`;
+  $('#fillReason').onclick=()=>{
+    const field=$('#retroot textarea');
+    if(!field.value.trim())fillExampleInput(field,kind==='rej'?'Инициатива дублирует уже согласованный проект.':'Уточните бюджет и приложите расчёт экономического эффекта.');
+    field.focus();
+  };
   $('#retroot textarea').focus();
 }
 
@@ -1186,6 +1202,13 @@ function pilotEmpty(rest){
 }
 
 // DAIS markup is rendered at build time. Keep the existing native form events.
+function exampleButton(attrs){
+ return actionButton('Заполнить пример',attrs+' data-example','secondary')
+}
+function fillExampleInput(input,value){
+ input.value=value;
+ input.dispatchEvent(new Event('input',{bubbles:true}));
+}
 function actionButton(label,attrs,view='accent',submit=false){
  return daisUI[view+'xs'].replace('<button type="button"',`<button type="${submit?'submit':'button'}" ${attrs}`)
    .replace('d-action"',`d-action ${view==='accent'?'pri':view}"`).replace('TEXT',()=>label)
@@ -1213,6 +1236,7 @@ function vPilots(editing=false){
  const badge=(label,view="default",size="s")=>daisUI[view+size].replace("TEXT",()=>esc(label));
 
  const path=`<button type="button" id="pilotPath" class="gam pilotpath" data-popbtn data-count="${k}" aria-expanded="false" aria-controls="pop">${progressRing(k/4)}<span>Путь пилота · ${k} из 4</span></button>`;
+ const cardDefaults={};
  const field=(key,s,val='',type='text')=>`<label class="pf">${s}${pilotInput('TextField',key,a[key]??val,`type="${type}" aria-label="${s}"`,type==='date'?'':'Введите значение')}</label>`;
  const area=(key,s,required=false)=>`<label class="pf">${s.replace(/ \*$/,'<span class="requiredMark">*</span>')}${pilotInput('TextArea',key,a[key]||'','maxlength="500" '+(required?'required':''),'Введите комментарий')}<small>${(a[key]||'').length}/500</small></label>`;
  const choices=(key,opts)=>`<div class="answers">${opts.map((label,i)=>{
@@ -1253,6 +1277,7 @@ function vPilots(editing=false){
  }))}<aside>${tool('columns','Настроить столбцы','SettingsOutline')}</aside><div class="columnOptions" hidden>${cols.slice(2).map((name,i)=>daisUI.Checkbox.replaceAll('FIELD','column'+i).replaceAll('LABEL',name).replace('NAME','visibleColumn').replace('VALUE',i+2).replace('<input ','<input checked ')).join('')}</div></div><div class="pages"><nav aria-label="Страницы пилотов"></nav><label class="jump">Перейти к <input inputmode="numeric" aria-label="Перейти к странице"></label><span id="pcount" class="visuallyHidden" aria-live="polite"></span><label>Показывать по <select aria-label="Пилотов на странице"><option>10</option><option>20</option><option selected>50</option></select></label></div></div>`;
  }else if(card){
  const info=(key,label,fallback,kind='text')=>{
+   if(editing)cardDefaults[key]=fallback;
    const value=esc(a[key]??fallback);
    if(!editing)return `<div class="fact"><small>${label}</small><div title="${value}">${value}</div></div>`;
    const props=`name="${key}" required`;
@@ -1315,12 +1340,13 @@ function vPilots(editing=false){
  const parents=[['Пилоты','list']];
  if(metric||page==='decision')parents.push([name(id).split(' — ')[0],'card']);
  const crumb=list?'<h1>Пилоты</h1>':breadcrumb(parents,card?name(id):title);
- const tools=list?top:card?(done?'':section>=6?btn('docs-demo','Отправить в SberDocs')+btn('metric','Подвести итоги','pri'):section===5?'':editing?btn('discard','Отменить')+btn('apply','Сохранить','pri'):btn('remove','Удалить')+btn('edit','Редактировать','pri')):
+ const fill=exampleButton(check?'data-p="fill-check"':'data-p="fill-example"');
+ const tools=list?top:card?(done?'':section>=6?btn('docs-demo','Отправить в SberDocs')+btn('metric','Подвести итоги','pri'):section===5?'':editing?fill+btn('discard','Отменить')+btn('apply','Сохранить','pri'):btn('remove','Удалить')+btn('edit','Редактировать','pri')):
   done?btn('list','К реестру')+'<span class="btn psent" role="status"><pl-icon class="pi-Done" style="--size:14px" aria-hidden="true"></pl-icon>　Отправлено</span>':
-  (check||metric?btn('cancel','Отменить'):'')+btn('save','Сохранить');
+  fill+(check||metric?btn('cancel','Отменить'):'')+btn('save','Сохранить');
  if(!list&&!card&&!done){
   const warning=UI.pilotScene==='error'?'<p class="perror" role="alert">Не удалось отправить решение. Данные сохранены. Попробуйте ещё раз.</p>':'';
-  const secondary=check?btn('fill-check','Заполнить пример','ghost'):metric?'':btn('metric','Назад');
+  const secondary=check||metric?'':btn('metric','Назад');
   const submit=check||metric?'Далее':UI.pilotScene==='error'?'Повторить отправку':'Отправить решение в реестр';
   actions=`${warning}<div class="pfooter">${secondary}${actionButton(submit,'id="pSend"','accent',true)}</div>`;
  }
@@ -1336,6 +1362,24 @@ function vPilots(editing=false){
  }
  if(editing){
    form.classList.add('editing');
+   const examples={
+     ...cardDefaults,period:'01.11.2026 — 30.11.2026',method:'Сравнение целевой и контрольной групп',sberDocs:'ПЛ-2026-014',
+     segments:'Активные держатели дебетовых карт',model:'Дистанционное обслуживание',
+     description:'Клиенты с тремя и более покупками за последний месяц.',territories:'Москва и Московская область',
+     ['channel'+tab]:'СберБанк Онлайн',['region'+tab]:'Москва и Московская область',
+     ['hypothesis'+tab]:'Кэшбэк увеличит число покупок по карте на 10%.',
+     ['asis'+tab]:'В среднем 10 покупок в месяц.',['tobe'+tab]:'В среднем 11 покупок в месяц.',
+     ['kpi0_'+tab]:'01.12.2026',['kpi1_'+tab]:'15.11.2026',['kpi2_'+tab]:'31.12.2026',
+     budget0:'1 345 678,00',budget1:'1 850 000,00',budget2:'20 000,00',budget3:'35 000,00'
+   };
+   $('[data-p=fill-example]').onclick=()=>{
+     for(const input of form.querySelectorAll('[name]')){
+       const key=input.name;
+       if(!input.value.trim()||(!(key in a)&&input.value===String(cardDefaults[key])))
+         fillExampleInput(input,String(examples[key]).slice(0,input.maxLength>0?input.maxLength:undefined));
+     }
+     showTip($('[data-p=fill-example]'),'Пример заполнен. Проверьте данные перед сохранением.');
+   };
    form.oninput=e=>e.target.setCustomValidity('');
    form.onsubmit=e=>{
      e.preventDefault();
@@ -1358,6 +1402,41 @@ function vPilots(editing=false){
  if(done&&!list&&!card)form.inert=true;
  document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{
  const key=b.dataset.p;
+ if(key==='fill-example'){
+   const values={};
+   if(metric){
+     const {from,to}=form.elements;
+     values.from=to.value&&to.value<'2026-01-01'?to.value:'2026-01-01';
+     values.to=from.value>'2026-12-31'?from.value:'2026-12-31';
+     if(!form.querySelector('[name=result]:checked'))form.querySelector('[name=result]').click();
+     values.comment=({'Подтверждена':'В целевой группе срок адаптации сократился на 12%.','Опровергнута':'Срок адаптации не сократился.'})[a.result]||'Для оценки эффекта недостаточно наблюдений.';
+     for(const prefix of ['k','m'])for(let i=0;i<3;i++){
+       const name=prefix+tab+i;
+       values[name]=['33','22','29'][i];
+       values[name+'s']=i===1?'Нет':'Да';
+       values[name+'c']='Сравнение с контрольной группой';
+     }
+   }else{
+     ['1 345 678,00','1 280 000,00','35 000,00','30 000,00','1 850 000,00','1 920 000,00','128,00'].forEach((v,i)=>values['budget'+i]=v);
+     values.calc='Из дополнительного дохода вычли затраты на пилот и расходы на поощрения.';
+     values.post='2026-12-31';
+     if(!form.querySelector('.answers :checked'))form.querySelector('.answers input').click();
+     values['next'+tab]='Увеличим выборку и добавим промежуточную проверку метрик.';
+     offers.forEach((_,i)=>{
+       if(i===tab)return;
+       if(!a['decision'+i])a['decision'+i]='Рекомендуется к тиражу';
+       if(!a['next'+i]?.trim())a['next'+i]=values['next'+tab];
+     });
+   }
+   for(const [name,value] of Object.entries(values)){
+     const input=form.elements.namedItem(name);
+     if(!input)continue;
+     if(!input.value.trim()||input.value==='Выберите'||(!(name in a)&&input.value==='Длинный комментарий'))fillExampleInput(input,value);
+   }
+   save();
+   showTip(b,'Пример заполнен. Можно проверить и изменить данные.');
+   return;
+ }
  if(key==='fill-check'){
    form.querySelectorAll('fieldset').forEach((group,i)=>{
      if(!group.querySelector(':checked'))group.querySelectorAll('input')[i%2].click();
@@ -1477,7 +1556,7 @@ function vPilots(editing=false){
  function reason(){if(!metric)return;
  const q=a.result==='Опровергнута'?'Почему гипотеза опровергнута':a.result==='Не удалось оценить'?'Почему не удалось оценить гипотезу':'';
  $('#reason').innerHTML=q?`<label class="pf">${q} *<select name="reason" required><option>Другое</option></select></label>`:''}
- function validate(){if(!check)return;const missing=form.querySelector('fieldset:not(:has(:checked))');$('#checkdone').hidden=!!missing;form.querySelector('[data-p=fill-check]').disabled=!missing;$('#pSend').disabled=!!missing;$('#pstage').outerHTML=stageBadge(missing?'Чек-лист':'Чек-лист пройден',!missing)}
+ function validate(){if(!check)return;const missing=form.querySelector('fieldset:not(:has(:checked))');$('#checkdone').hidden=!!missing;document.querySelector('[data-p=fill-check]').disabled=!missing;$('#pSend').disabled=!!missing;$('#pstage').outerHTML=stageBadge(missing?'Чек-лист':'Чек-лист пройден',!missing)}
  reason();validate();
  function syncDates(){
    const {from,to}=form.elements;
@@ -1547,7 +1626,7 @@ function vForm(){
    <span></span>
    <label class="f full ${f.why?'done':''}"><span>Обоснование</span><textarea rows="3" data-f="why" placeholder="Зачем нужна заявка и какой эффект ожидается">${esc(f.why||'')}</textarea></label>
    <label class="check full"><input type="checkbox" data-f="file" ${f.file?'checked':''}> Расчёт экономического эффекта приложен</label>
-   </div><div style="display:flex;gap:8px;margin-top:20px">${actionButton('Отправить заявку',`id="submit" ${FIELDS.every(([k])=>k==='file'||String(f[k]||'').trim())?'':'disabled'}`)}${actionButton('Отмена','id="cancel"','secondary')}${actionButton('Заполнить пример','id="autofill"','clear')}</div></div>
+   </div><div style="display:flex;gap:8px;margin-top:20px">${actionButton('Отправить заявку',`id="submit" ${FIELDS.every(([k])=>k==='file'||String(f[k]||'').trim())?'':'disabled'}`)}${actionButton('Отмена','id="cancel"','secondary')}${exampleButton('id="autofill"')}</div></div>
    <aside class="aside" aria-live="polite">${timeline(false)}<b>Заполнено ${n} из ${FIELDS.length}</b><div class="pbar ${n===FIELDS.length?'pos':''}"><i style="width:${pct}%"></i></div>
    <img src="${IMG(n===FIELDS.length?'finni_done':'finni_empty')}" alt="" style="transform:scale(${n===FIELDS.length?1.05:.95})">
    <p class="hint">${n===FIELDS.length?'Всё на месте — заявка с полным расчётом проходит маршрут быстрее.':FIELDS.every(([k])=>k==='file'||String(f[k]||'').trim())?'Можно отправлять. Приложите расчёт, чтобы избежать возврата.':'Заполните обязательные поля — Финни подскажет, когда всё готово.'}</p>
@@ -1731,8 +1810,21 @@ document.addEventListener('click',e=>{
   if(id==='gambtn')return gamPop(btn);
   if(id==='bell'){if($('#pop .npanel')){closePop();return}return bellPop(btn)}
   if(id==='fltbtn')return pop(btn,`<h5>Подразделение</h5>${BANKS.map(b=>`<button class="popbtn" data-bank="${b}">${b}${UI.rep.filter===b?' <pl-icon class="pi-Done" style="--size:14px" aria-hidden="true"></pl-icon>':''}</button>`).join('')}`,260);
-  if(id==='savebtn')return pop(btn,`<h5>Сохранить вид таблицы</h5><input type="text" id="viewname" value="${esc(UI.rep.view||'Прибыль 2026 по банкам')}"><p style="font-size:12px;color:var(--ink3);margin:8px 0">Сохранятся фильтры, сортировка и ширина колонок.</p><button class="btn pri sm" id="savego" style="width:100%">Сохранить</button>`,300);
-  if(id==='sharebtn')return pop(btn,`<h5>Поделиться отчётом</h5><select id="sharewho"><option>Иванова Е.Н.</option><option>Смирнов Д.А.</option><option>Орлова Е.П.</option></select><p style="font-size:12px;color:var(--ink3);margin:8px 0">Коллега откроет отчёт с вашими фильтрами и видом.</p><button class="btn pri sm" id="sharego" style="width:100%">Поделиться</button>`,300);
+  if(id==='fillView'){
+    const input=$('#viewname');
+    if(!input.value.trim()||(!UI.rep.view&&input.value===input.defaultValue))fillExampleInput(input,'Прибыль по банкам за I квартал');
+    input.focus();return
+  }
+  if(id==='fillShare'){
+    const field=$('#sharewho');
+    if(!field.dataset.edited)field.selectedIndex=1;
+    field.focus();return
+  }
+  if(id==='savebtn')return pop(btn,`<h5>Сохранить вид таблицы</h5><input type="text" id="viewname" value="${esc(UI.rep.view||'Прибыль 2026 по банкам')}"><p style="font-size:12px;color:var(--ink3);margin:8px 0">Сохранятся фильтры, сортировка и ширина колонок.</p>${exampleButton('id="fillView"')}<button class="btn pri sm" id="savego" style="width:100%">Сохранить</button>`,300);
+  if(id==='sharebtn'){const panel=pop(btn,`<h5>Поделиться отчётом</h5><select id="sharewho"><option>Иванова Е.Н.</option><option>Смирнов Д.А.</option><option>Орлова Е.П.</option></select><p style="font-size:12px;color:var(--ink3);margin:8px 0">Коллега откроет отчёт с вашими фильтрами и видом.</p>${exampleButton('id="fillShare"')}<button class="btn pri sm" id="sharego" style="width:100%">Поделиться</button>`,300);
+    panel.querySelector('select').onchange=e=>e.target.dataset.edited='true';
+    return
+  }
   if(id==='glossbtn'){pop(btn,`<h5>Прибыль, руб.</h5><p style="font-size:13px;color:var(--ink2)">Операционная прибыль инициативы: эффекты минус прямые и аллоцированные затраты за календарный год. Источник — методика ФП-12, раздел 3.2.</p>`,320);repGoal('gloss',btn);return}
   if(id==='sortbtn'){UI.rep.sort=!UI.rep.sort;render();if(UI.rep.sort)repGoal('sort',$('#sortbtn'));return}
   if(id==='favbtn'){UI.rep.fav=!UI.rep.fav;render();if(UI.rep.fav)repGoal('fav',$('#favbtn'));return}
@@ -1745,7 +1837,9 @@ document.addEventListener('click',e=>{
   if(id==='newreq'){UI.sent=null;UI.form={};render()}
   if(id==='cancel'){UI.form=null;render()}
   if(id==='toreg'){UI.sent=null;render()}
-  if(id==='autofill'){UI.form={type:'Бюджетная',cfo:'Финансы',name:'Бюджет на обучение команды казначейства',sum:'340000',why:'Повышение квалификации, снижение ошибок в платёжном календаре',file:true};render()}
+  if(id==='autofill'){const example={type:'Бюджетная',cfo:'Финансы',name:'Бюджет на обучение команды казначейства',sum:'340000',why:'Повышение квалификации, снижение ошибок в платёжном календаре',file:true};
+    for(const [key,value] of Object.entries(example))if(!String(UI.form[key]??'').trim())UI.form[key]=value;
+    render()}
   if(id==='submit')submitReq(btn);
   if(id==='infobtn'||id==='useful'){const ex=$('.tip');if(ex){ex.remove();return}const b=btn.getBoundingClientRect();const tp=document.createElement('div');tp.className='tip';tp.textContent=VIEWS[UI.view].info;tp.style.left=Math.max(16,Math.min(b.left,innerWidth-336))+'px';tp.style.top=(b.bottom+8)+'px';document.body.appendChild(tp);setTimeout(()=>tp.remove(),6000)}
 });
