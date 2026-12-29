@@ -1174,8 +1174,7 @@ function pilotDemoButtons(){
 }
 function pilotDemo(){
  const host=$('#demoroot');
- if(!new URLSearchParams(location.search).has('demo')&&!UI.pilotDemo){host.replaceChildren();return}
- host.innerHTML=demoOpen?`<div class="demo pdemo"><b>Демо</b><select aria-label="Сценарий пилота"><option value="">Выбрать состояние</option>`+pilotScenes.map(([v,n])=>`<option value="${v}">${n}</option>`).join('')+`</select>${pilotDemoButtons()}<button data-demo="hide" aria-label="Скрыть"><pl-icon class="pi-Close" style="--size:16px" aria-hidden="true"></pl-icon></button></div>`:'<button class="demofab" data-demo="show">Демо</button>';
+ host.innerHTML=demoOpen?`<div class="demo pdemo" role="region" aria-label="Демо-сценарии пилотов"><b>Демо</b><select aria-label="Сценарий пилота"><option value="">Выбрать состояние</option>`+pilotScenes.map(([v,n])=>`<option value="${v}">${n}</option>`).join('')+`</select>${pilotDemoButtons()}<button class="x" data-demo="hide" aria-label="Скрыть"><pl-icon class="pi-Close" style="--size:16px" aria-hidden="true"></pl-icon></button></div>`:'<button class="demofab" data-demo="show">Демо</button>';
  const select=host.querySelector('select');
  if(select&&UI.pilotScene)select.value=UI.pilotScene;
  if(select)select.onchange=()=>previewPilot(select.value);
@@ -1833,7 +1832,7 @@ function demo(k){
   if(k==='thr'){UI.throttle=!UI.throttle;return vDemo()}
   const pilotScenario={'pilot-win':'win','pilot-win10':'win10','pilot-note':'note'}[k];
   if(pilotScenario){
-    UI.view='pilots';UI.pilotDemo=true;demoOpen=true;
+    UI.view='pilots';demoOpen=true;
     $('#modalroot').replaceChildren();
     return previewPilot(pilotScenario);
   }
