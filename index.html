@@ -478,6 +478,8 @@ button.gam>div:first-child,button.gam svg{width:16px;height:16px;flex:0 0 16px;d
 
 .avbtn{position:relative;border:0;background:none;padding:0;border-radius:50%;display:inline-grid}.avbtn i{position:absolute;right:-2px;bottom:-2px;width:20px;height:20px;border-radius:50%;background:var(--surface);box-shadow:0 1px 4px rgba(19,24,27,.2);font-style:normal;font-size:11px;display:grid;place-items:center;color:var(--accent-ink)}.avbtn:hover .avc{filter:brightness(.97)}
 .d-action[data-example]{--plasma_computed-btn-br:999px!important;white-space:nowrap}
+.results .exampleStatus{position:absolute;bottom:100%;right:0;color:var(--text-secondary);font-size:13px;background:var(--surface);padding:4px 8px;border-radius:8px}
+.results .pfooter{position:relative}
 .retpanel>div,.avfoot{flex-wrap:wrap}
 @media(min-width:1101px) and (max-width:1450px){
  .pnav.hrow:has([data-example]){flex-wrap:wrap}
@@ -1343,12 +1345,12 @@ function vPilots(editing=false){
  const fill=exampleButton(check?'data-p="fill-check"':'data-p="fill-example"');
  const tools=list?top:card?(done?'':section>=6?btn('docs-demo','Отправить в SberDocs')+btn('metric','Подвести итоги','pri'):section===5?'':editing?fill+btn('discard','Отменить')+btn('apply','Сохранить','pri'):btn('remove','Удалить')+btn('edit','Редактировать','pri')):
   done?btn('list','К реестру')+'<span class="btn psent" role="status"><pl-icon class="pi-Done" style="--size:14px" aria-hidden="true"></pl-icon>　Отправлено</span>':
-  fill+(check||metric?btn('cancel','Отменить'):'')+btn('save','Сохранить');
+  (check?fill:'')+(check||metric?btn('cancel','Отменить'):'')+btn('save','Сохранить');
  if(!list&&!card&&!done){
   const warning=UI.pilotScene==='error'?'<p class="perror" role="alert">Не удалось отправить решение. Данные сохранены. Попробуйте ещё раз.</p>':'';
   const secondary=check||metric?'':btn('metric','Назад');
   const submit=check||metric?'Далее':UI.pilotScene==='error'?'Повторить отправку':'Отправить решение в реестр';
-  actions=`${warning}<div class="pfooter">${secondary}${actionButton(submit,'id="pSend"','accent',true)}</div>`;
+  actions=`${warning}<div class="pfooter">${check?'':fill}${secondary}${actionButton(submit,'id="pSend"','accent',true)}</div>`;
  }
  $('#head').innerHTML=`<div class="pnav hrow"><div class="pcrumb">${crumb}</div>${list?'':stageBadge(stage,k===4)}${path}<div class="pactions">${list?'':`<button id="useful" class="plink">${ICO.bulb} Полезно знать</button>`}${tools}</div></div>`;
  $('#view').innerHTML=`<div class="pilots">${list?body:`<div class="pilotgrid ${check?"creation":card?"overview":"results"}"><aside class="card sheet">${left}</aside><form id="pilotform" class="${card?'':'card sheet'}">${body}${actions}</form><aside class="sheet">${right}</aside></div>`}</div>`;
@@ -1434,7 +1436,13 @@ function vPilots(editing=false){
      if(!input.value.trim()||input.value==='Выберите'||(!(name in a)&&input.value==='Длинный комментарий'))fillExampleInput(input,value);
    }
    save();
-   showTip(b,'Пример заполнен. Можно проверить и изменить данные.');
+   const status=document.createElement('span');
+   status.setAttribute('role','status');
+   status.className='exampleStatus';
+   status.textContent='Пример заполнен';
+   b.parentNode.querySelector('.exampleStatus')?.remove();
+   b.before(status);
+   setTimeout(()=>status.remove(),2500);
    return;
  }
  if(key==='fill-check'){
