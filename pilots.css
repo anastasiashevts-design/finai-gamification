@@ -491,3 +491,37 @@ button.send-feedback.is-confirmed{background:var(--surface-positive,var(--ok))!i
 @media(prefers-reduced-motion:reduce){#checkdone .check-static{opacity:1}#checkdone .check-finni img:not(.check-static){display:none}.finni-peek img{transition:none!important;animation:none!important}}
 
 .finni-peek{transition:visibility 0s .55s}.has-finni-peek.finni-peek-ready.finni-end-visible .finni-peek{transition-delay:0s}
+
+/* Finni's facial layer stays completely still. Only ears, tail, stars and checks move. */
+#checkdone .check-finni .check-kitten{
+ clip-path:polygon(0 0,29% 0,29% 31%,39% 31%,42% 18%,51% 18%,53% 31%,62% 31%,62% 0,68% 0,68% 55%,58.7% 55%,58.7% 100%,32.7% 100%,32.7% 85%,29% 85%,29% 62%,0 62%);
+ animation:none;
+}
+#checkdone .check-finni .check-ear-left{clip-path:polygon(27% 7%,43% 7%,43% 22%,40% 33%,28% 33%);transform-origin:36% 30%;animation:finni-ear-left 4.8s ease-in-out infinite}
+#checkdone .check-finni .check-ear-right{clip-path:polygon(50% 7%,63% 7%,63% 33%,52% 33%,50% 22%);transform-origin:56% 30%;animation:finni-ear-right 4.8s ease-in-out infinite}
+#checkdone .check-finni .check-tail{clip-path:polygon(14% 61%,30% 61%,31% 78%,35% 83%,32.5% 94%,14% 94%);transform-origin:32% 86%;animation:finni-tail 4.8s ease-in-out infinite}
+#checkdone .check-finni .check-board{animation:none}
+@keyframes finni-ear-left{0%,100%,60%{transform:rotate(0)}12%{transform:rotate(-3deg)}18%{transform:rotate(2deg)}24%{transform:rotate(0)}}
+@keyframes finni-ear-right{0%,100%,68%{transform:rotate(0)}30%{transform:rotate(3deg)}36%{transform:rotate(-2deg)}42%{transform:rotate(0)}}
+@keyframes finni-tail{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg)}50%{transform:rotate(4deg)}75%{transform:rotate(-3deg)}}
+#checkdone .check-paper-mask{position:absolute;left:62.55%;width:3.55%;height:4%;background:#eae9e9;pointer-events:none;animation:finni-check-one 5.4s ease-in-out infinite}
+#checkdone .row-one{top:68.2%}
+#checkdone .row-two{top:74.25%;animation-name:finni-check-two}
+#checkdone .row-three{top:80.3%;animation-name:finni-check-three;background:#e9e8e8}
+@keyframes finni-check-one{0%,12%{clip-path:inset(0 0 0 0)}20%,100%{clip-path:inset(0 0 0 100%)}}
+@keyframes finni-check-two{0%,26%{clip-path:inset(0 0 0 0)}34%,100%{clip-path:inset(0 0 0 100%)}}
+@keyframes finni-check-three{0%,40%{clip-path:inset(0 0 0 0)}48%,100%{clip-path:inset(0 0 0 100%)}}
+
+/* A paw appears first, followed by just the ears and curious eyes. The whole face rises rigidly. */
+.finni-peek{height:81px;transition:none}
+.finni-peek-head,.finni-peek-paw{position:absolute;display:block;overflow:hidden;bottom:0;pointer-events:none;transform:translateY(110%)}
+.finni-peek-head{left:0;width:128px;height:81px}
+.finni-peek-paw{left:2px;width:32px;height:36px;z-index:2}
+.finni-peek .finni-peek-head img{width:346px;height:auto;left:-94px;top:-25px;transform:none!important;animation:none!important;transition:none}
+.finni-peek .finni-peek-paw img{width:346px;height:auto;left:-125px;top:-219px;transform:none!important;animation:none!important;transition:none}
+.has-finni-peek.finni-peek-ready.finni-end-visible .finni-peek-head{animation:finni-head-peek 5.6s ease-in-out infinite}
+.has-finni-peek.finni-peek-ready.finni-end-visible .finni-peek-paw{animation:finni-paw-peek 5.6s ease-in-out infinite}
+@keyframes finni-paw-peek{0%,7%,84%,100%{transform:translateY(110%)}18%,68%{transform:translateY(0)}}
+@keyframes finni-head-peek{0%,21%,75%,100%{transform:translateY(110%)}35%,58%{transform:translateY(0)}}
+@media(max-width:760px){.finni-peek{height:65px}.finni-peek-head{width:100px;height:65px}.finni-peek .finni-peek-head img{width:274px;left:-74px;top:-20px}.finni-peek-paw{width:26px;height:29px}.finni-peek .finni-peek-paw img{width:274px;left:-99px;top:-174px}}
+@media(prefers-reduced-motion:reduce){#checkdone .check-paper-mask{display:none}.has-finni-peek.finni-peek-ready.finni-end-visible .finni-peek-head,.has-finni-peek.finni-peek-ready.finni-end-visible .finni-peek-paw{animation:none;transform:translateY(0)}}

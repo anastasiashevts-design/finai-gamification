@@ -593,7 +593,7 @@ button.gam>div:first-child,button.gam svg{width:16px;height:16px;flex:0 0 16px;d
 .registry th{position:sticky;top:0;z-index:1}
 @media(max-width:1100px){.pilotgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:650px){.pilotgrid .fields{grid-template-columns:minmax(0,1fr)}.pilotgrid fieldset{min-inline-size:0}.pilotgrid legend{max-width:100%}.pilotpath{align-self:flex-end}.head:has(+ .content .pilots) h1{overflow-wrap:anywhere}}
-</style><link rel="stylesheet" href="pilots.css?v=finni-peek-3"><link rel="stylesheet" href="modal-art.css?v=4">
+</style><link rel="stylesheet" href="pilots.css?v=finni-peek-4"><link rel="stylesheet" href="modal-art.css?v=4">
 <style>
 /* SDDS FinAI. Compact navigation uses Text, page headings use Display. */
 .pcrumb h1:not(:only-child){font-family:var(--f);letter-spacing:-.02em}
@@ -1370,7 +1370,7 @@ function vPilots(editing=false){
  const options=multi?['Да','Нет','Ни один из вариантов']:['Да','Нет'];
  return `<fieldset><legend>${j+1}. Расходы в рамках пилотного проекта учтены в бюджете Банка? ${daisUI.default.replace('TEXT','Название блока')}</legend>
  <div class="answers">${options.map((s,t)=>answerControl(j,t,multi,s,answers.includes(s))).join('')}</div></fieldset>`
- }).join('')}<div id="checkdone" hidden><figure class="check-finni" role="img" aria-label="Финни с чек-листом"><img class="check-static" src="${pilotArt('check')}" alt=""><img class="check-kitten" src="${pilotArt('check')}" alt="" aria-hidden="true"><img class="check-board" src="${pilotArt('check')}" alt="" aria-hidden="true"><img class="check-star check-star-green" src="${pilotArt('check')}" alt="" aria-hidden="true"><img class="check-star check-star-blue" src="${pilotArt('check')}" alt="" aria-hidden="true"></figure><b>Чек-лист пройден!</b><p>Вы ответили на все 13 вопросов.<br>Чтобы продолжить, нажмите «Далее».</p></div></div>`;
+ }).join('')}<div id="checkdone" hidden><figure class="check-finni" role="img" aria-label="Финни с чек-листом"><img class="check-static" src="${pilotArt('check')}" alt=""><img class="check-kitten" src="${pilotArt('check')}" alt="" aria-hidden="true"><img class="check-ear check-ear-left" src="${pilotArt('check')}" alt="" aria-hidden="true"><img class="check-ear check-ear-right" src="${pilotArt('check')}" alt="" aria-hidden="true"><img class="check-tail" src="${pilotArt('check')}" alt="" aria-hidden="true"><img class="check-board" src="${pilotArt('check')}" alt="" aria-hidden="true"><span class="check-paper-mask row-one" aria-hidden="true"></span><span class="check-paper-mask row-two" aria-hidden="true"></span><span class="check-paper-mask row-three" aria-hidden="true"></span><img class="check-star check-star-green" src="${pilotArt('check')}" alt="" aria-hidden="true"><img class="check-star check-star-blue" src="${pilotArt('check')}" alt="" aria-hidden="true"></figure><b>Чек-лист пройден!</b><p>Вы ответили на все 13 вопросов.<br>Чтобы продолжить, нажмите «Далее».</p></div></div>`;
  }else if(metric){
  right='<b>Фактическое изменение КПЭ и метрик мониторинга</b><p>Гипотеза</p>';
  const grid=(isK)=>table(['Название критерия успешности',...(isK?['Целевое значение при запуске, %','Целевое изменение']:[]),'Фактическое значение целевой метрики','Оценка стат. значимости аплифта','Комментарий к расчёту'],[30,20,26].map((v,i)=>{
@@ -1402,7 +1402,7 @@ function vPilots(editing=false){
   (check||metric?btn('cancel','Отменить'):'')+btn('save','Сохранить');
  const footer=controls=>{
   const peek=!card&&!done&&(check||page==='decision');
-  return `${peek?'<div class="finni-end-marker" aria-hidden="true"></div>':''}<div class="pfooter">${peek?`<span class="finni-peek" aria-hidden="true"><img src="${pilotArt('check')}" alt=""></span>`:''}${fill}${controls}</div>`;
+  return `${peek?'<div class="finni-end-marker" aria-hidden="true"></div>':''}<div class="pfooter">${peek?`<span class="finni-peek" aria-hidden="true"><span class="finni-peek-paw"><img src="${pilotArt('check')}" alt=""></span><span class="finni-peek-head"><img src="${pilotArt('check')}" alt=""></span></span>`:''}${fill}${controls}</div>`;
  };
  if(editing)actions=footer('');
  if(!list&&!card&&!done){
