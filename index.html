@@ -162,7 +162,7 @@ textarea:focus,input:focus,select:focus{border-color:var(--accent);outline:none}
 @keyframes tout{to{opacity:0;transform:translateX(30px)}}
 
 /* modal */
-.ovl{position:fixed;inset:0;background:rgba(19,24,27,.42);display:grid;place-items:center;z-index:70;animation:fade var(--base) var(--e-std);padding:16px}
+.ovl{position:fixed;inset:0;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);background:rgba(19,24,27,.42);display:grid;place-items:center;z-index:70;animation:fade var(--base) var(--e-std);padding:16px}
 .modal{background:var(--surface);border-radius:20px;width:min(480px,100%);padding:24px;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center;animation:pop var(--slow) var(--e-spring);position:relative}
 .modal .hero{width:100%;height:220px;border-radius:14px;background:radial-gradient(120% 90% at 50% 100%,#dff9ff 0,#eef3ff 55%,#f7f9fb 100%);display:grid;place-items:center;overflow:hidden}
 .modal .hero img{height:210px;animation:hop 1400ms var(--e-spring) 1, bob 3s ease-in-out 1.4s infinite}
@@ -593,7 +593,7 @@ button.gam>div:first-child,button.gam svg{width:16px;height:16px;flex:0 0 16px;d
 .registry th{position:sticky;top:0;z-index:1}
 @media(max-width:1100px){.pilotgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:650px){.pilotgrid .fields{grid-template-columns:minmax(0,1fr)}.pilotgrid fieldset{min-inline-size:0}.pilotgrid legend{max-width:100%}.pilotpath{align-self:flex-end}.head:has(+ .content .pilots) h1{overflow-wrap:anywhere}}
-</style><link rel="stylesheet" href="pilots.css?v=finni-check-7"><link rel="stylesheet" href="modal-art.css?v=4">
+</style><link rel="stylesheet" href="pilots.css?v=finni-check-8"><link rel="stylesheet" href="modal-art.css?v=4">
 <style>
 /* SDDS FinAI. Compact navigation uses Text, page headings use Display. */
 .pcrumb h1:not(:only-child){font-family:var(--f);letter-spacing:-.02em}
@@ -1243,38 +1243,83 @@ function pilotWin(count){
  confetti(1);
 }
 // The source is 960 × 720. All cutouts share a 600 × 450 coordinate system.
+// A displacement field in illustration coordinates. Only the free end bends.
+// Keep the paws, cushion and tail root on the same continuous image.
+const tailFields=new Map();
+function tailField(rest){
+ if(tailFields.has(rest))return tailFields.get(rest);
+ const c=document.createElement('canvas');
+ c.width=300;c.height=225;
+ const ctx=c.getContext('2d'),map=ctx.createImageData(c.width,c.height);
+ const smooth=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
+ const [tip,base,edge,pivot]=rest?[267,321,227,187]:[314,382,177,135];
+ for(let i=0;i<map.data.length;i+=4){
+   const x=(i/4%c.width)*2+1,y=Math.floor(i/4/c.width)*2+1;
+   // Rotate around the bend, easing the angle to zero at the fixed root.
+   const bend=smooth((base-y)/(base-tip-12))*smooth((edge-x-4)/49)*smooth((y-tip+70)/38);
+   const angle=.49*bend, dx=x-pivot, dy=y-base;
+   const cos=Math.cos(angle)-1,sin=Math.sin(angle);
+   map.data[i]=128+2.55*Math.min(dx*cos-dy*sin,Math.max(0,edge-x-4));
+   map.data[i+1]=128+2.55*(dx*sin+dy*cos);
+   map.data[i+3]=255;
+ }
+ ctx.putImageData(map,0,0);
+ const url=c.toDataURL();
+ tailFields.set(rest,url);
+ return url;
+}
 let finniInstance=0;
 function animatedFinni(rest=false,compact=false){
  const id='fincheck'+(++finniInstance);
  const part=(name,path)=>`<clipPath id="${id}-${name}"><path d="${path}"/></clipPath>
-   <use href="#${id}" clip-path="url(#${id}-${name})" class="fc-${name}"/>`;
- const eye=(x,y,angle,scale=1)=>`<g transform="translate(${x} ${y}) rotate(${angle}) scale(${scale})">
-   <g class="fc-lids">
-    <path fill="url(#${id}-fur)" d="M-22 1 Q-20 -20 0 -20 Q20 -18 22 1 Q21 18 0 18 Q-21 17 -22 1"/>
-    <path d="M-20 0 Q-3 11 19 0" fill="none" stroke="#151419" stroke-width="3.8" stroke-linecap="round"/>
+   <use href="#${id}" clip-path="url(#${id}-${name})" class="fc-${name}" ${name==='body'?`filter="url(#${id}-flex)"`:''}/>`;
+ const eye=(x,y,scale=1)=>`<g transform="translate(${x} ${y}) scale(${scale})" class="fc-lids">
+   <mask id="${id}-edge-${x}" maskUnits="userSpaceOnUse" x="-35" y="-30" width="70" height="60">
+     <ellipse rx="33" ry="28" fill="url(#${id}-soft)"/>
+   </mask>
+   <g mask="url(#${id}-edge-${x})">
+     <path class="fc-lower" fill="url(#${id}-cheek)" d="M-36 -4 Q0 17 36 -4 V65 H-36Z"/>
+     <g class="fc-upper">
+       <path fill="url(#${id}-fur)" d="M-36 -1 Q0 20 36 -1 V-65 H-36Z"/>
+       <path d="M-24 4 Q0 12 24 4 Q0 19 -24 4" fill="#09090e"/>
+     </g>
    </g></g>`;
  return `<svg class="check-finni${rest?' resting':''}${compact?' ill':''}" viewBox="${compact?'32 32 488 412':'0 0 600 450'}" ${compact?'aria-hidden="true"':rest?'role="img" aria-label="Финни отдыхает на подушке"':'role="img" aria-label="Финни с чек-листом"'}>
    <defs>
     <image id="${id}" width="600" height="450" href="${rest?IMG('finni_relax'):pilotArt('check')}"/>
+    <radialGradient id="${id}-soft">
+     <stop offset=".72" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="${id}-cheek" x2="0" y2="1">
+     <stop stop-color="${rest?'#151419':'#302e32'}"/><stop offset=".35" stop-color="${rest?'#28272b':'#474549'}"/>
+    </linearGradient>
+    <filter id="${id}-flex" filterUnits="userSpaceOnUse" x="0" y="0" width="600" height="450" color-interpolation-filters="sRGB">
+      <feImage href="${tailField(rest)}" x="0" y="0" width="600" height="450"/>
+      <feComponentTransfer result="bend">
+       <feFuncR type="linear" slope="0.99609375"/><feFuncG type="linear" slope="0.99609375"/>
+      </feComponentTransfer>
+      <feDisplacementMap in="SourceGraphic" in2="bend" xChannelSelector="R" yChannelSelector="G" scale="0">
+        <animate attributeName="scale" dur="${rest?4:3.2}s" values="${rest?'0;93;-27;53;-15;0':'0;100;-28;64;-20;0'}"
+         keyTimes="0;.22;.46;.66;.86;1" calcMode="spline" keySplines="${Array(5).fill('.42 0 .58 1').join(';')}" repeatCount="indefinite"/>
+      </feDisplacementMap>
+    </filter>
     <linearGradient id="${id}-fur" x2="0" y2="1">
       <stop stop-color="${rest?'#19191e':'#343237'}"/><stop offset=".5" stop-color="${rest?'#101014':'#26252b'}"/><stop offset="1" stop-color="${rest?'#25252b':'#454148'}"/>
     </linearGradient>
    </defs>
    ${rest? `
-    ${part('rest-tail','M144 235H216L232 300L245 333L231 336L179 333L146 310Z')}
-    ${part('body','M214 111L259 114L283 84H317L343 114L380 111V214H366V328H505V435H95V333H200L230 336L232 287L209 203Z')}
+    ${part('body','M214 111L259 114L283 84H317L343 114L380 111V214H366V328H505V435H95V203H214Z')}
     ${part('rest-left','M214 43H291L279 97L248 122L214 133Z')}
     ${part('rest-right','M310 45H380V134L346 120L318 91Z')}
     ${part('balloon','M378 58H536V300L412 331H404L384 267Z')}
-    ${eye(270,143,6,.77)}${eye(330,143,-6,.77)}
+    ${eye(270,143,.84)}${eye(330,143,.84)}
     <path class="fc-rest-star" fill="#56FF71" d="M187 116Q189 133 204 135Q189 138 187 154Q184 138 170 135Q184 132 187 116Z"/>
     <path class="fc-rest-glint" fill="#52BAFF" d="M154 158Q156 170 166 172Q156 174 154 186Q152 174 142 172Q152 170 154 158Z"/>
    ` : `
-   ${part('tail','M65 275H170L177 358L191 374L200 405L185 422H65Z')}
-   ${part('body','M170 109L216 123L242 87L264 65H285L308 87L334 125L370 110L395 125V230H500V450H204L197 405Q181 383 180 357L177 318L170 275H120V109Z')}
+   ${part('body','M170 109L216 123L242 87L264 65H285L308 87L334 125L370 110L395 125V230H500V450H35V268H120V109Z')}
    ${part('left','M165 30H262L251 95L219 132L165 144Z')}
    ${part('right','M286 30H375V145L331 132L300 92Z')}
-   ${eye(238,157,9)}${eye(311,157,-9)}
+   ${eye(238,157)}${eye(311,157)}
    ${[307,334,361].map((y,i)=>`<rect class="fc-mark mark${i}" x="374" y="${y}" width="23" height="18" fill="#eae9e9"/>`).join('')}
    ${part('green','M416 129H459V173H416Z')}
    ${part('blue','M468 162H494V189H468Z')}

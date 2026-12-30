@@ -397,7 +397,7 @@
 
 
 .pilotConditions{border:0;border-radius:20px;padding:24px;margin:auto;width:min(560px,92vw);color:var(--ink);overflow-wrap:anywhere}
-.pilotConditions::backdrop{background:#28343866}
+.pilotConditions::backdrop{-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);background:#28343866}
 .pilotConditions>div{max-height:60vh;overflow:auto}
 .pilotConditions h3,.pilotConditions form{margin-top:20px}
 .pilotConditions small{display:block;color:var(--ink3);margin:12px 0 4px}
@@ -471,10 +471,12 @@ button.send-feedback.is-confirmed{background:var(--surface-positive,var(--ok))!i
 .nitem .check-finni{width:40px;height:40px;flex:none}
 .check-finni .fc-lids,.check-finni .fc-mark{opacity:0}
 @media(prefers-reduced-motion:no-preference){
- .fc-tail{transform-origin:184px 384px;animation:tail-sweep 3.2s ease-in-out infinite}
  .fc-left{transform-origin:217px 119px;animation:ear-flick 5.4s ease-in-out infinite}
  .fc-right{transform-origin:330px 119px;animation:ear-flick 5.4s 1.8s ease-in-out infinite reverse}
- .fc-lids{animation:cat-blink 5.4s linear infinite}
+ .check-finni .fc-lids{opacity:1}
+ .fc-upper,.fc-lower{animation:cat-blink 5.4s ease-in-out infinite}
+ .fc-upper{--open:-39px;--opening:-17px}
+ .fc-lower{--open:23px;--opening:10px}
  .fc-green,.fc-blue{animation:star-appear 2.7s ease-in-out infinite both}
  .fc-green{transform-origin:437px 151px}
  .fc-blue{transform-origin:480px 175px;animation-delay:.45s}
@@ -483,17 +485,11 @@ button.send-feedback.is-confirmed{background:var(--surface-positive,var(--ok))!i
  .fc-mark.mark2{animation-delay:1.3s}
 }
 @keyframes ear-flick{0%,9%,23%,100%{transform:rotate(0)}14%{transform:rotate(-4deg)}18%{transform:rotate(2deg)}}
-@keyframes tail-sweep{
- 0%,100%{transform:rotate(0)}
- 21%{transform:rotate(-35deg)}
- 45%{transform:rotate(12deg)}
- 64%{transform:rotate(-19deg)}
- 85%{transform:rotate(9deg)}
-}
+@media(prefers-reduced-motion:reduce){.check-finni .fc-body{filter:none}}
 @keyframes cat-blink{
- 0%,17%,23%,69%,76%,100%{opacity:0;transform:scaleY(0)}
- 17.2%,22.8%,69.2%,75.8%{opacity:1;transform:scaleY(.04)}
- 18.6%,20%,71%,72.5%{opacity:1;transform:scaleY(1)}
+ 0%,15%,27%,67%,80%,100%{transform:translateY(var(--open))}
+ 18%,20.3%,70%,72.8%{transform:translateY(0);animation-timing-function:cubic-bezier(.35,0,.7,.6)}
+ 23.4%,76.2%{transform:translateY(var(--opening));animation-timing-function:cubic-bezier(.3,.4,.6,1)}
 }
 @keyframes star-appear{
  0%,9%,83%,100%{opacity:0;transform:scale(0) rotate(-32deg)}
@@ -509,19 +505,11 @@ button.send-feedback.is-confirmed{background:var(--surface-positive,var(--ok))!i
 }
 .empty .resting,.pilotempty .resting{width:min(320px,100%);margin:0 auto 16px}
 @media(prefers-reduced-motion:no-preference){
- .fc-rest-tail{transform-origin:235px 327px;animation:rest-sweep 4s ease-in-out infinite}
  .fc-rest-left{transform-origin:254px 108px;animation:ear-flick 5.4s .9s ease-in-out infinite}
  .fc-rest-right{transform-origin:348px 108px;animation:ear-flick 5.4s ease-in-out infinite reverse}
  .fc-balloon{transform-origin:409px 331px;animation:balloon-sway 5.6s ease-in-out infinite}
  .fc-rest-star,.fc-rest-glint{animation:star-appear 3.4s ease-in-out infinite both}
  .fc-rest-star{transform-origin:187px 135px}
  .fc-rest-glint{transform-origin:154px 172px;animation-delay:.52s}
-}
-@keyframes rest-sweep{
- 0%,100%{transform:rotate(0)}
- 24%{transform:rotate(-27deg)}
- 48%{transform:rotate(9deg)}
- 69%{transform:rotate(-16deg)}
- 87%{transform:rotate(6deg)}
 }
 @keyframes balloon-sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg)}}
