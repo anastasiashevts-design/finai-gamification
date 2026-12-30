@@ -593,7 +593,7 @@ button.gam>div:first-child,button.gam svg{width:16px;height:16px;flex:0 0 16px;d
 .registry th{position:sticky;top:0;z-index:1}
 @media(max-width:1100px){.pilotgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:650px){.pilotgrid .fields{grid-template-columns:minmax(0,1fr)}.pilotgrid fieldset{min-inline-size:0}.pilotgrid legend{max-width:100%}.pilotpath{align-self:flex-end}.head:has(+ .content .pilots) h1{overflow-wrap:anywhere}}
-</style><link rel="stylesheet" href="pilots.css?v=finni-check-8"><link rel="stylesheet" href="modal-art.css?v=4">
+</style><link rel="stylesheet" href="pilots.css?v=finni-check-9"><link rel="stylesheet" href="modal-art.css?v=4">
 <style>
 /* SDDS FinAI. Compact navigation uses Text, page headings use Display. */
 .pcrumb h1:not(:only-child){font-family:var(--f);letter-spacing:-.02em}
@@ -1273,26 +1273,34 @@ function animatedFinni(rest=false,compact=false){
  const id='fincheck'+(++finniInstance);
  const part=(name,path)=>`<clipPath id="${id}-${name}"><path d="${path}"/></clipPath>
    <use href="#${id}" clip-path="url(#${id}-${name})" class="fc-${name}" ${name==='body'?`filter="url(#${id}-flex)"`:''}/>`;
- const eye=(x,y,scale=1)=>`<g transform="translate(${x} ${y}) scale(${scale})" class="fc-lids">
-   <mask id="${id}-edge-${x}" maskUnits="userSpaceOnUse" x="-35" y="-30" width="70" height="60">
-     <ellipse rx="33" ry="28" fill="url(#${id}-soft)"/>
-   </mask>
-   <g mask="url(#${id}-edge-${x})">
-     <path class="fc-lower" fill="url(#${id}-cheek)" d="M-36 -4 Q0 17 36 -4 V65 H-36Z"/>
-     <g class="fc-upper">
-       <path fill="url(#${id}-fur)" d="M-36 -1 Q0 20 36 -1 V-65 H-36Z"/>
-       <path d="M-24 4 Q0 12 24 4 Q0 19 -24 4" fill="#09090e"/>
+ // Reveal a stationary patch of Finni's own forehead fur inside each eye.
+ // The eyelids move independently of the texture and stay clear of the nose.
+ const eye=(x,y,scale=1)=>{
+   const key=id+'-eye-'+x,side=x<290?1:-1;
+   const fur=rest?`scale(2 2) translate(${side===1?-286:-314} -108)`:`scale(2 2) translate(${side===1?-259:-289} -117)`;
+   return `<g transform="translate(${x} ${y}) rotate(${side*7}) scale(${scale})" class="fc-lids">
+     <mask id="${key}" maskUnits="userSpaceOnUse" x="-28" y="-23" width="56" height="46">
+       <ellipse rx="27" ry="22" fill="url(#${id}-soft)"/>
+     </mask>
+     <clipPath id="${key}-cover">
+       <path class="fc-upper" d="M-30 -7 Q0 16 30 -7 V-60 H-30Z"/>
+       <path class="fc-lower" d="M-30 -10 Q0 13 30 -10 V60 H-30Z"/>
+     </clipPath>
+     <g mask="url(#${key})">
+       <g clip-path="url(#${key}-cover)">
+         <use href="#${id}" transform="${fur}"/>
+         <rect x="-28" y="-23" width="56" height="46" fill="#0c0c12" opacity=".18"/>
+       </g>
+       <path class="fc-lash" d="M-19 -1 Q0 7 19 -1 Q0 13 -19 -1" fill="#100f13"/>
      </g>
-   </g></g>`;
+   </g>`;
+ };
  return `<svg class="check-finni${rest?' resting':''}${compact?' ill':''}" viewBox="${compact?'32 32 488 412':'0 0 600 450'}" ${compact?'aria-hidden="true"':rest?'role="img" aria-label="Финни отдыхает на подушке"':'role="img" aria-label="Финни с чек-листом"'}>
    <defs>
     <image id="${id}" width="600" height="450" href="${rest?IMG('finni_relax'):pilotArt('check')}"/>
     <radialGradient id="${id}-soft">
-     <stop offset=".72" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+     <stop offset=".79" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="${id}-cheek" x2="0" y2="1">
-     <stop stop-color="${rest?'#151419':'#302e32'}"/><stop offset=".35" stop-color="${rest?'#28272b':'#474549'}"/>
-    </linearGradient>
     <filter id="${id}-flex" filterUnits="userSpaceOnUse" x="0" y="0" width="600" height="450" color-interpolation-filters="sRGB">
       <feImage href="${tailField(rest)}" x="0" y="0" width="600" height="450"/>
       <feComponentTransfer result="bend">
@@ -1303,9 +1311,6 @@ function animatedFinni(rest=false,compact=false){
          keyTimes="0;.22;.46;.66;.86;1" calcMode="spline" keySplines="${Array(5).fill('.42 0 .58 1').join(';')}" repeatCount="indefinite"/>
       </feDisplacementMap>
     </filter>
-    <linearGradient id="${id}-fur" x2="0" y2="1">
-      <stop stop-color="${rest?'#19191e':'#343237'}"/><stop offset=".5" stop-color="${rest?'#101014':'#26252b'}"/><stop offset="1" stop-color="${rest?'#25252b':'#454148'}"/>
-    </linearGradient>
    </defs>
    ${rest? `
     ${part('body','M214 111L259 114L283 84H317L343 114L380 111V214H366V328H505V435H95V203H214Z')}
