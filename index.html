@@ -593,7 +593,7 @@ button.gam>div:first-child,button.gam svg{width:16px;height:16px;flex:0 0 16px;d
 .registry th{position:sticky;top:0;z-index:1}
 @media(max-width:1100px){.pilotgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:650px){.pilotgrid .fields{grid-template-columns:minmax(0,1fr)}.pilotgrid fieldset{min-inline-size:0}.pilotgrid legend{max-width:100%}.pilotpath{align-self:flex-end}.head:has(+ .content .pilots) h1{overflow-wrap:anywhere}}
-</style><link rel="stylesheet" href="pilots.css?v=finni-check-6"><link rel="stylesheet" href="modal-art.css?v=4">
+</style><link rel="stylesheet" href="pilots.css?v=finni-check-7"><link rel="stylesheet" href="modal-art.css?v=4">
 <style>
 /* SDDS FinAI. Compact navigation uses Text, page headings use Display. */
 .pcrumb h1:not(:only-child){font-family:var(--f);letter-spacing:-.02em}
@@ -990,7 +990,7 @@ function vTasks(){
     body=arch.length?`<div class="tgrid ${UI.grid?'':'list'}">${arch.map(t=>tcard(t,true)).join('')}</div>`:
       `<div class="card empty"><img src="${IMG('finni_empty')}" alt="Финни у пустого лотка"><h2>В архиве пока пусто</h2><p>Согласованные и возвращённые задачи появятся здесь — вместе с баллами, которые они принесли.</p></div>`;
   } else if(!all.length){
-    body=`<div class="card empty"><img src="${IMG('finni_relax')}" alt="Финни отдыхает на подушке">
+    body=`<div class="card empty">${animatedFinni(true)}
       <h2>Можно выдохнуть</h2><p>Все задачи на сегодня закрыты. Финни присмотрит за новыми — пришлём уведомление, как только что-то появится.</p>
       <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center"><span class="hbadge hb-pos">${ICO.check}${S.dayDone} закрыто сегодня</span><span class="hbadge hb-acc">${S.approvals} ${plural(S.approvals,'согласование','согласования','согласований')}</span><span class="hbadge hb-def">+${fmt(S.week)} баллов за неделю</span></div>
       <div style="display:flex;gap:8px;margin-top:8px"><button class="btn sec" data-seg="arch">Открыть архив</button><button class="btn pri" data-go="cab">Мои достижения</button></div></div>`;
@@ -1242,6 +1242,50 @@ function pilotWin(count){
  $('#pilotback').onclick=()=>{UI.pilotPage='list';UI.previewProject=null;UI.pilotScene=null;UI.afterPilot=true;render()};
  confetti(1);
 }
+// The source is 960 × 720. All cutouts share a 600 × 450 coordinate system.
+let finniInstance=0;
+function animatedFinni(rest=false,compact=false){
+ const id='fincheck'+(++finniInstance);
+ const part=(name,path)=>`<clipPath id="${id}-${name}"><path d="${path}"/></clipPath>
+   <use href="#${id}" clip-path="url(#${id}-${name})" class="fc-${name}"/>`;
+ const eye=(x,y,angle,scale=1)=>`<g transform="translate(${x} ${y}) rotate(${angle}) scale(${scale})">
+   <g class="fc-lids">
+    <path fill="url(#${id}-fur)" d="M-22 1 Q-20 -20 0 -20 Q20 -18 22 1 Q21 18 0 18 Q-21 17 -22 1"/>
+    <path d="M-20 0 Q-3 11 19 0" fill="none" stroke="#151419" stroke-width="3.8" stroke-linecap="round"/>
+   </g></g>`;
+ return `<svg class="check-finni${rest?' resting':''}${compact?' ill':''}" viewBox="${compact?'32 32 488 412':'0 0 600 450'}" ${compact?'aria-hidden="true"':rest?'role="img" aria-label="Финни отдыхает на подушке"':'role="img" aria-label="Финни с чек-листом"'}>
+   <defs>
+    <image id="${id}" width="600" height="450" href="${rest?IMG('finni_relax'):pilotArt('check')}"/>
+    <linearGradient id="${id}-fur" x2="0" y2="1">
+      <stop stop-color="${rest?'#19191e':'#343237'}"/><stop offset=".5" stop-color="${rest?'#101014':'#26252b'}"/><stop offset="1" stop-color="${rest?'#25252b':'#454148'}"/>
+    </linearGradient>
+   </defs>
+   ${rest? `
+    ${part('rest-tail','M144 235H216L232 300L245 333L231 336L179 333L146 310Z')}
+    ${part('body','M214 111L259 114L283 84H317L343 114L380 111V214H366V328H505V435H95V333H200L230 336L232 287L209 203Z')}
+    ${part('rest-left','M214 43H291L279 97L248 122L214 133Z')}
+    ${part('rest-right','M310 45H380V134L346 120L318 91Z')}
+    ${part('balloon','M378 58H536V300L412 331H404L384 267Z')}
+    ${eye(270,143,6,.77)}${eye(330,143,-6,.77)}
+    <path class="fc-rest-star" fill="#56FF71" d="M187 116Q189 133 204 135Q189 138 187 154Q184 138 170 135Q184 132 187 116Z"/>
+    <path class="fc-rest-glint" fill="#52BAFF" d="M154 158Q156 170 166 172Q156 174 154 186Q152 174 142 172Q152 170 154 158Z"/>
+   ` : `
+   ${part('tail','M65 275H170L177 358L191 374L200 405L185 422H65Z')}
+   ${part('body','M170 109L216 123L242 87L264 65H285L308 87L334 125L370 110L395 125V230H500V450H204L197 405Q181 383 180 357L177 318L170 275H120V109Z')}
+   ${part('left','M165 30H262L251 95L219 132L165 144Z')}
+   ${part('right','M286 30H375V145L331 132L300 92Z')}
+   ${eye(238,157,9)}${eye(311,157,-9)}
+   ${[307,334,361].map((y,i)=>`<rect class="fc-mark mark${i}" x="374" y="${y}" width="23" height="18" fill="#eae9e9"/>`).join('')}
+   ${part('green','M416 129H459V173H416Z')}
+   ${part('blue','M468 162H494V189H468Z')}
+   `}
+ </svg>`;
+}
+function noticeArt(src,cat=false){
+ if(src===IMG('finni_relax'))return animatedFinni(true,true);
+ if(src===pilotArt('check'))return animatedFinni(false,true);
+ return src?`<img class="ill ${cat?'cat':''}" src="${esc(src)}" alt="">`:'';
+}
 function pilotNotice(id,preview=false){
  const o={img:pilotArt('check'),title:'Итоги отправлены',text:'Решение по пилоту уже в реестре.'};
  if(!preview&&UI.throttle&&Date.now()-S.lastToast<30000){logNotif(o);return}
@@ -1252,7 +1296,7 @@ function pilotNotice(id,preview=false){
  button.onclick=()=>{UI.view='pilots';UI.pid=id;UI.pilotScene=null;UI.previewProject=preview?{sent:true,fields:{result:'Подтверждена',decision0:'Рекомендуется к тиражу'}}:null;UI.pilotPage='card';render();window.scrollTo(0,0)};
 }
 function pilotEmpty(rest){
- return `<div class="card registry"><div class="seg"><button data-p="filter0">Все пилоты</button><button data-p="filter1" aria-pressed="true">Мои пилоты</button></div><div class="pilotempty"><img src="${rest?IMG('finni_relax'):pilotArt('start')}" alt="${rest?'Финни отдыхает':'Финни готовит ракету к запуску'}"><h2>${rest?'Все итоги отправлены':'У вас пока нет пилотов'}</h2><p>${rest?'Можно выдохнуть. Сейчас нет пилотов, которые ждут решения.':'Создайте первый пилот, чтобы проверить гипотезу.'}</p>${actionButton(rest?'Все пилоты':'Создать пилот',rest?'data-p="filter0"':'data-p="create"')}</div></div>`
+ return `<div class="card registry"><div class="seg"><button data-p="filter0">Все пилоты</button><button data-p="filter1" aria-pressed="true">Мои пилоты</button></div><div class="pilotempty">${rest?animatedFinni(true):`<img src="${pilotArt('start')}" alt="Финни готовит ракету к запуску">`}<h2>${rest?'Все итоги отправлены':'У вас пока нет пилотов'}</h2><p>${rest?'Можно выдохнуть. Сейчас нет пилотов, которые ждут решения.':'Создайте первый пилот, чтобы проверить гипотезу.'}</p>${actionButton(rest?'Все пилоты':'Создать пилот',rest?'data-p="filter0"':'data-p="create"')}</div></div>`
 }
 
 // DAIS markup is rendered at build time. Keep the existing native form events.
@@ -1368,7 +1412,7 @@ function vPilots(editing=false){
  const options=multi?['Да','Нет','Ни один из вариантов']:['Да','Нет'];
  return `<fieldset><legend>${j+1}. Расходы в рамках пилотного проекта учтены в бюджете Банка? ${daisUI.default.replace('TEXT','Название блока')}</legend>
  <div class="answers">${options.map((s,t)=>answerControl(j,t,multi,s,answers.includes(s))).join('')}</div></fieldset>`
- }).join('')}<div id="checkdone" hidden><figure class="check-finni" role="img" aria-label="Финни с чек-листом"><img class="check-static" src="${pilotArt('check')}" alt=""><img class="check-kitten" src="${pilotArt('check')}" alt="" aria-hidden="true"><img class="check-ear check-ear-left" src="${pilotArt('check')}" alt="" aria-hidden="true"><img class="check-ear check-ear-right" src="${pilotArt('check')}" alt="" aria-hidden="true"><img class="check-tail" src="${pilotArt('check')}" alt="" aria-hidden="true"><img class="check-board" src="${pilotArt('check')}" alt="" aria-hidden="true"><span class="check-paper-mask row-one" aria-hidden="true"></span><span class="check-paper-mask row-two" aria-hidden="true"></span><span class="check-paper-mask row-three" aria-hidden="true"></span><img class="check-star check-star-green" src="${pilotArt('check')}" alt="" aria-hidden="true"><img class="check-star check-star-blue" src="${pilotArt('check')}" alt="" aria-hidden="true"></figure><b>Чек-лист пройден!</b><p>Вы ответили на все 13 вопросов.<br>Чтобы продолжить, нажмите «Далее».</p></div></div>`;
+ }).join('')}<div id="checkdone" hidden>${animatedFinni()}<b>Чек-лист пройден!</b><p>Вы ответили на все 13 вопросов.<br>Чтобы продолжить, нажмите «Далее».</p></div></div>`;
  }else if(metric){
  right='<b>Фактическое изменение КПЭ и метрик мониторинга</b><p>Гипотеза</p>';
  const grid=(isK)=>table(['Название критерия успешности',...(isK?['Целевое значение при запуске, %','Целевое изменение']:[]),'Фактическое значение целевой метрики','Оценка стат. значимости аплифта','Комментарий к расчёту'],[30,20,26].map((v,i)=>{
@@ -1775,14 +1819,14 @@ function toast(o){
   if(!o.preview)logNotif(o);
   const el=document.createElement('div');el.className='toast';el.setAttribute('role','status');
   const act=o.act?(o.act[1]==='gam'?`<button class="act" data-gam data-popbtn>${o.act[0]}</button>`:`<button class="act" data-go="${o.act[1]}">${o.act[0]}</button>`):'';
-  el.innerHTML=`${o.img?`<img class="ill ${o.cat?'cat':''}" src="${o.img}" alt="">`:''}<b>${esc(o.title)}</b><span>${esc(o.text)}</span>${act}<button class="x" aria-label="Закрыть"><pl-icon class="pi-Close" style="--size:16px" aria-hidden="true"></pl-icon></button><i class="bar"></i>`;
+  el.innerHTML=`${noticeArt(o.img,o.cat)}<b>${esc(o.title)}</b><span>${esc(o.text)}</span>${act}<button class="x" aria-label="Закрыть"><pl-icon class="pi-Close" style="--size:16px" aria-hidden="true"></pl-icon></button><i class="bar"></i>`;
   const box=$('#toasts');box.appendChild(el);const ts=box.querySelectorAll('.toast');if(ts.length>3)ts[0].remove();
   let timer;const kill=()=>{el.classList.add('out');setTimeout(()=>el.remove(),260)};
   const arm=()=>{clearTimeout(timer);timer=setTimeout(kill,6000)};
   el.addEventListener('mouseenter',()=>clearTimeout(timer));el.addEventListener('mouseleave',()=>{const b=el.querySelector('.bar');if(b){b.style.animation='none';void b.offsetWidth;b.style.animation=''}arm()});
   el.querySelector('.x').onclick=kill;el.querySelector('.act')&&el.querySelector('.act').addEventListener('click',()=>setTimeout(kill,100));arm();
 }
-function bellPop(anchor){S.notifs.forEach((n,i)=>n.unread=i<S.unread);const html=`<div class="npanel"><h5>Уведомления <span class="glvl">${S.notifs.length}</span></h5>${S.notifs.length?S.notifs.map(n=>`<div class="nitem ${n.unread?'unread':''}"><img src="${n.img}" alt=""><div style="min-width:0"><b>${esc(n.title)}</b><span>${esc(n.text)}</span><small>Сегодня, ${n.time}</small></div></div>`).join(''):'<p style="padding:8px;color:var(--ink3);font-size:13px">Здесь появятся уведомления о баллах и достижениях.</p>'}</div>`;
+function bellPop(anchor){S.notifs.forEach((n,i)=>n.unread=i<S.unread);const html=`<div class="npanel"><h5>Уведомления <span class="glvl">${S.notifs.length}</span></h5>${S.notifs.length?S.notifs.map(n=>`<div class="nitem ${n.unread?'unread':''}">${noticeArt(n.img)}<div style="min-width:0"><b>${esc(n.title)}</b><span>${esc(n.text)}</span><small>Сегодня, ${n.time}</small></div></div>`).join(''):'<p style="padding:8px;color:var(--ink3);font-size:13px">Здесь появятся уведомления о баллах и достижениях.</p>'}</div>`;
   S.unread=0;save();const bc=$('#bellcnt');bc.textContent='99+';bc.className='cnt';
   const r=anchor.getBoundingClientRect();closePop();const d=document.createElement('div');d.className='pop';d.id='pop';d.style.width='340px';d.style.padding='0';d.style.left=Math.min(r.right+10,innerWidth-356)+'px';d.style.bottom=Math.max(16,innerHeight-r.bottom)+'px';d.innerHTML=html;document.body.appendChild(d)}
 function showModal(e){
@@ -1795,75 +1839,86 @@ function showModal(e){
   celebrationModal({img,title,sub,pts,secondary:{label:acts[0][0],go:acts[0][1]},primary:{label:acts[1][0],go:acts[1][1]}});
 }
 function closeModal(){const o=$('.ovl');if(!o)return;o.style.transition='opacity 200ms';o.style.opacity=0;setTimeout(()=>$('#modalroot').innerHTML='',200)}
-// One shared top-down celebration, concentrated over the centre of the modal.
+// Fan out from both shoulders of the dialog. Time, travel and gravity are
+// independent of the display refresh rate and scale with the viewport.
 let confettiFrame=0;
-function confetti(k=1,duration=1400){
-  const c=$('#cf'),ctx=c?.getContext('2d');
-  if(!ctx)return;
-  cancelAnimationFrame(confettiFrame);
-  if(reduce||matchMedia('(prefers-reduced-motion: reduce)').matches){
-    ctx.clearRect(0,0,c.width,c.height);confettiFrame=0;return;
-  }
-  const w=innerWidth,h=innerHeight,dpr=Math.min(devicePixelRatio||1,2);
-  c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
-  const cols=['#56FF71','#04C6C9','#00E0FF','#199AF0','#99B0FE','#5CFF8D','#00DDE0','#62ECFF','#52BAFF','#CDD8FF'];
-  const modal=document.querySelector('.ovl .modal')?.getBoundingClientRect();
-  const cx=modal?modal.left+modal.width/2:w/2;
-  const span=Math.min(w*.9,Math.max(260,Math.min(800,(modal?.width||580)*1.22)));
-  const scale=Math.min(1,w/600+.25);
-  const n=Math.max(24,Math.round(Math.min(135,Math.max(66,span/6))*k));
-  const P=Array.from({length:n},(_,i)=>{
-    const u=(i+Math.random())/n-.5;
-    // Most particles stay around the centre; a few fan out to the sides.
-    const offset=Math.sign(u)*Math.pow(Math.abs(u)*2,1.26)*span/2;
-    const ribbon=i%5===0;
-    return {
-      x:cx+offset,delay:Math.random()*.26,
-      speed:.84+Math.random()*.45,drift:(Math.random()-.5)*60+offset*.12,
-      phase:Math.random()*Math.PI*2,a:Math.random()*Math.PI*2,
-      spin:(Math.random()-.5)*(ribbon?3:8),r:(4+Math.random()*6)*scale,
-      c:cols[Math.random()*cols.length|0],s:Math.random()<.72,ribbon,
-      length:(24+Math.random()*19)*scale, curl:(4+Math.random()*4)*scale,
-      width:(2.5+Math.random()*2)*scale
-    };
-  });
-  const t0=performance.now();
-  function frame(t){
-    const elapsed=Math.max(0,t-t0),progress=Math.min(1,elapsed/duration);
-    ctx.clearRect(0,0,w,h);
-    if(progress>=1){confettiFrame=0;return}
-    for(const p of P){
-      const age=progress-p.delay;
-      if(age<0)continue;
-      const extent=p.ribbon?p.length:p.r;
-      const y=-extent-2+h*p.speed*(.92*age+.19*age*age);
-      const x=p.x+p.drift*age+12*Math.sin(p.phase+age*9)*age;
-      if(y-extent>h||x+extent<0||x-extent>w)continue;
-      const alpha=Math.min(1,age*22,(1-progress)/.17);
-      ctx.save();ctx.globalAlpha=Math.max(0,alpha);ctx.translate(x,y);
-      ctx.fillStyle=p.c;
-      if(p.ribbon){
-        // Curling paper streamer: a long, softly twisting ribbon, not just a rectangle.
-        ctx.rotate(Math.sin(p.phase+age*4)*.52+p.spin*age*.22);
-        ctx.strokeStyle=p.c;ctx.lineWidth=p.width;ctx.lineCap='round';ctx.lineJoin='round';
-        ctx.beginPath();
-        for(let j=0;j<=16;j++){
-          const v=j/16,yy=(v-.5)*p.length;
-          const xx=Math.sin(v*Math.PI*3.1+p.phase+age*7)*p.curl*(.65+.35*Math.sin(v*Math.PI));
-          if(j===0)ctx.moveTo(xx,yy);else ctx.lineTo(xx,yy);
-        }
-        ctx.stroke();
-      }else{
-        ctx.rotate(p.a+p.spin*age);
-        if(p.s)ctx.fillRect(-p.r/2,-p.r*.38,p.r,p.r*.76);
-        else{ctx.beginPath();ctx.arc(0,0,p.r*.43,0,Math.PI*2);ctx.fill()}
-      }
-      ctx.restore();
-    }
-    confettiFrame=requestAnimationFrame(frame);
-  }
-  confettiFrame=requestAnimationFrame(frame);
+function confetti(k=1,duration=2400){
+ const canvas=$('#cf'),ctx=canvas?.getContext('2d');
+ if(!ctx)return;
+ cancelAnimationFrame(confettiFrame);
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const w=innerWidth,h=innerHeight,dpr=Math.min(devicePixelRatio||1,2);
+ canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ if(motion.matches)return;
+ const colors=['#56FF71','#04C6C9','#00E0FF','#199AF0','#99B0FE','#5CFF8D','#00DDE0','#62ECFF','#52BAFF','#CDD8FF'];
+ const rect=document.querySelector('.ovl .modal')?.getBoundingClientRect();
+ const cx=rect?rect.left+rect.width/2:w/2;
+ const spread=Math.min(w*.22,(rect?.width||w*.32)*.45);
+ const scale=Math.max(.62,Math.min(1.2,Math.min(w,h)/750));
+ const count=Math.round(k*Math.min(250,Math.max(92,w/7)));
+ const random=(lo,hi)=>lo+(hi-lo)*Math.random();
+ const pieces=Array.from({length:count},(_,i)=>{
+   const side=i%2?1:-1, ribbon=i%7===0;
+   const reach=ribbon ? .17+.36*((Math.floor(i/7)*.618+random(0,.08))%1):random(-.09,.62);
+   return {
+     side,ribbon,origin:cx+side*spread*random(.7,1),target:cx+side*reach*w,
+     delay:random(0,.14),speed:random(.88,1.16),lift:random(.24,.52),
+     phase:random(0,Math.PI*2),spin:random(-11,11),size:random(5,11)*scale,
+     color:colors[i%colors.length],back:colors[(i+5)%colors.length],round:Math.random()<.24,
+     length:random(100,190)*scale,radius:random(9,18)*scale,turns:random(2.2,4.2),
+     thickness:random(3,5)*scale,tilt:random(.35,1.1)
+   };
+ });
+ // Trace only the unrolled portion of the helix. The reverse side catches
+ // less light and each edge narrows as the paper turns away from the viewer.
+ function streamer(p,t){
+   const end=Math.min(1,t/.34), steps=80;
+   ctx.rotate(p.side*(p.tilt*Math.exp(-3*t)+.26*Math.sin(7*t+p.phase)));
+   ctx.lineCap='round';
+   let px,py;
+   for(let j=0;j<=Math.ceil(steps*end);j++){
+     const u=Math.min(end,j/steps),angle=u*p.turns*Math.PI*2+p.phase+t*5;
+     const x=p.radius*(Math.sin(angle)+.45*Math.sin(5*u+t*7));
+     const y=p.length*(u-end*.5)+p.radius*.68*Math.cos(angle);
+     if(j){
+       const face=Math.cos(angle);
+       ctx.strokeStyle=face>0?p.color:p.back;
+       ctx.lineWidth=p.thickness*(.34+.8*Math.abs(face));
+       ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(x,y);ctx.stroke();
+     }
+     px=x;py=y;
+   }
+ }
+ const start=performance.now();
+ function frame(now){
+   const progress=(now-start)/duration;
+   ctx.clearRect(0,0,w,h);
+   if(progress>=1||motion.matches){confettiFrame=0;return}
+   for(const p of pieces){
+     const t=(progress-p.delay)*p.speed;
+     if(t<=0)continue;
+     const travel=1-Math.exp(-5.8*t);
+     const x=p.origin+(p.target-p.origin)*travel+scale*24*t*Math.sin(p.phase+10*t);
+     const y=h*(.38-p.lift*(1-Math.exp(-10*t))+1.33*t*t);
+     if(y>h+p.length||x<-p.length||x>w+p.length)continue;
+     ctx.save();ctx.translate(x,y);
+     ctx.globalAlpha=Math.min(1,t*25,(1-progress)/.18);
+     if(p.ribbon)streamer(p,t);
+     else{
+       ctx.rotate(p.phase+p.spin*t);
+       ctx.scale(1,.2+.8*Math.abs(Math.cos(p.phase+14*t)));
+       ctx.fillStyle=p.color;
+       if(p.round){ctx.beginPath();ctx.arc(0,0,p.size*.44,0,Math.PI*2);ctx.fill()}
+       else ctx.fillRect(-p.size*.5,-p.size*.34,p.size,p.size*.68);
+     }
+     ctx.restore();
+   }
+   confettiFrame=requestAnimationFrame(frame);
+ }
+ confettiFrame=requestAnimationFrame(frame);
 }
+
 
 /* ============ ДЕМО-ПАНЕЛЬ ============ */
 const demoHost=$('#demoroot');
