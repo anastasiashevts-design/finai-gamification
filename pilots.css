@@ -525,3 +525,8 @@ button.send-feedback.is-confirmed{background:var(--surface-positive,var(--ok))!i
 @keyframes finni-head-peek{0%,21%,75%,100%{transform:translateY(110%)}35%,58%{transform:translateY(0)}}
 @media(max-width:760px){.finni-peek{height:65px}.finni-peek-head{width:100px;height:65px}.finni-peek .finni-peek-head img{width:274px;left:-74px;top:-20px}.finni-peek-paw{width:26px;height:29px}.finni-peek .finni-peek-paw img{width:274px;left:-99px;top:-174px}}
 @media(prefers-reduced-motion:reduce){#checkdone .check-paper-mask{display:none}.has-finni-peek.finni-peek-ready.finni-end-visible .finni-peek-head,.has-finni-peek.finni-peek-ready.finni-end-visible .finni-peek-paw{animation:none;transform:translateY(0)}}
+
+/* Keep the last questions fully readable while the mascot peeks. */
+.creation #pilotform.finni-peek-ready .questions{margin-bottom:81px;scroll-padding-bottom:12px;min-height:0}
+.finni-peek-paw{border-radius:44% 44% 30% 30%}
+@media(max-width:760px){.creation #pilotform.finni-peek-ready .questions{margin-bottom:65px}}
