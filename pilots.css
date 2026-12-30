@@ -489,3 +489,5 @@ button.send-feedback.is-confirmed{background:var(--surface-positive,var(--ok))!i
 @keyframes finni-peek-wiggle{0%,100%,55%{transform:translateY(0) rotate(0)}16%{transform:translateY(3px) rotate(-2deg)}34%{transform:translateY(0) rotate(1.6deg)}}
 @media(max-width:760px){.finni-peek{left:4px;width:100px;height:81px}.finni-peek img{width:274px;left:-74px;top:-20px}}
 @media(prefers-reduced-motion:reduce){#checkdone .check-static{opacity:1}#checkdone .check-finni img:not(.check-static){display:none}.finni-peek img{transition:none!important;animation:none!important}}
+
+.finni-peek{transition:visibility 0s .55s}.has-finni-peek.finni-peek-ready.finni-end-visible .finni-peek{transition-delay:0s}

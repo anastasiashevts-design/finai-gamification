@@ -593,7 +593,7 @@ button.gam>div:first-child,button.gam svg{width:16px;height:16px;flex:0 0 16px;d
 .registry th{position:sticky;top:0;z-index:1}
 @media(max-width:1100px){.pilotgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:650px){.pilotgrid .fields{grid-template-columns:minmax(0,1fr)}.pilotgrid fieldset{min-inline-size:0}.pilotgrid legend{max-width:100%}.pilotpath{align-self:flex-end}.head:has(+ .content .pilots) h1{overflow-wrap:anywhere}}
-</style><link rel="stylesheet" href="pilots.css?v=finni-peek-2"><link rel="stylesheet" href="modal-art.css?v=4">
+</style><link rel="stylesheet" href="pilots.css?v=finni-peek-3"><link rel="stylesheet" href="modal-art.css?v=4">
 <style>
 /* SDDS FinAI. Compact navigation uses Text, page headings use Display. */
 .pcrumb h1:not(:only-child){font-family:var(--f);letter-spacing:-.02em}
@@ -1179,7 +1179,7 @@ function showCsat(){
 const FIELDS=[['type','Тип заявки'],['name','Название'],['sum','Сумма, ₽'],['cfo','ЦФО'],['why','Обоснование'],['file','Расчёт приложен']];
 /* Пилоты */
 const pilotScenes=[
- ['list','Реестр'],['first','Первый вход'],['check','Чек-лист'],['ready','Чек-лист пройден'],['card','Карточка пилота'],['metric','Изменение КПЭ'],['yes','Подтверждена'],['no','Опровергнута'],['unknown','Не удалось оценить'],['decision','Решение'],['error','Ошибка отправки'],['sent','Отправлено'],['win','Первый пилот — модалка'],['win10','Десятый пилот — модалка'],['note','Обычное уведомление'],['rest','Повторный визит']
+ ['list','Реестр'],['first','Первый вход'],['check','Чек-лист'],['almost','Осталось 2 вопроса'],['ready','Чек-лист пройден'],['card','Карточка пилота'],['metric','Изменение КПЭ'],['yes','Подтверждена'],['no','Опровергнута'],['unknown','Не удалось оценить'],['decision','Решение'],['error','Ошибка отправки'],['sent','Отправлено'],['win','Первый пилот — модалка'],['win10','Десятый пилот — модалка'],['note','Обычное уведомление'],['rest','Повторный визит']
 ];
 const PILOT_MILESTONES=[1,10,25,50,100];
 const isPilotMilestone=total=>PILOT_MILESTONES.includes(total);
@@ -1197,16 +1197,17 @@ function previewPilot(v){
  if(!v)return;
  $('#toasts').replaceChildren();
  UI.cardSection=0; UI.offer=0; UI.pid=1;UI.allPilots=false;UI.afterPilot=false;
- const states={first:'list',rest:'list',ready:'check',yes:'metric',no:'metric',unknown:'metric',error:'decision',win:'decision',win10:'decision',sent:'decision',note:'list'};
+ const states={first:'list',rest:'list',almost:'check',ready:'check',yes:'metric',no:'metric',unknown:'metric',error:'decision',win:'decision',win10:'decision',sent:'decision',note:'list'};
  UI.pilotPage=states[v]||v;UI.fromCard=false;
  UI.pilotScene=v;
  const fields={result:({yes:'Подтверждена',no:'Опровергнута',unknown:'Не удалось оценить'})[v]||'',decision0:'Рекомендуется к тиражу',next0:'Проверим результаты на более широкой группе клиентов.',comment:'Результаты тестирования внесены в таблицу.'};
  if(v==='card')Object.assign(fields,S.cardExample);
- if(v==='ready')for(let i=0;i<13;i++)fields['q'+i]=[i%2?'Да':'Нет'];
+ if(v==='ready'||v==='almost')for(let i=0;i<(v==='almost'?11:13);i++)fields['q'+i]=[i%2?'Да':'Нет'];
  UI.previewProject=UI.pilotPage==='list'?null:{fields,sent:['sent','win','win10'].includes(v)};
  render();window.scrollTo(0,0);
  if(v==='win'||v==='win10')pilotWin(v==='win'?1:10);
  if(v==='note')pilotNotice(1,true);
+ if(v==='almost')document.querySelectorAll('#pilotform fieldset')[11]?.scrollIntoView({block:'center'});
  if(v==='ready'||v==='error')$(v==='ready'?'#checkdone':'.pfooter').scrollIntoView({block:'center'});
 }
 // Keep the original body/rocket motion; the raised paw is a separate still layer.
@@ -1419,10 +1420,10 @@ function vPilots(editing=false){
  if(endMarker){
    form.classList.add('has-finni-peek');
    if(!check)form.classList.add('finni-peek-ready');
-   pilotPeekObserver=new IntersectionObserver(entries=>{
+   if(!check){pilotPeekObserver=new IntersectionObserver(entries=>{
      form.classList.toggle('finni-end-visible',entries[0].isIntersecting);
    },{rootMargin:'0px 0px -24px 0px',threshold:0});
-   pilotPeekObserver.observe(endMarker);
+   pilotPeekObserver.observe(endMarker);}
  }
  if(section){
    bindPilotSection(form);
@@ -1631,7 +1632,7 @@ function vPilots(editing=false){
  function reason(){if(!metric)return;
  const q=a.result==='Опровергнута'?'Почему гипотеза опровергнута':a.result==='Не удалось оценить'?'Почему не удалось оценить гипотезу':'';
  $('#reason').innerHTML=q?`<label class="pf">${q} *<select name="reason" required><option>Другое</option></select></label>`:''}
- function validate(){if(!check)return;const missing=form.querySelector('fieldset:not(:has(:checked))');$('#checkdone').hidden=!!missing;form.classList.toggle('finni-peek-ready',!missing);form.querySelector('[data-p=fill-check]').disabled=!missing;$('#pSend').disabled=!!missing;$('#pstage').outerHTML=stageBadge(missing?'Чек-лист':'Чек-лист пройден',!missing)}
+ function validate(){if(!check)return;const missing=form.querySelector('fieldset:not(:has(:checked))');$('#checkdone').hidden=!!missing;const remaining=form.querySelectorAll('fieldset:not(:has(:checked))').length;form.classList.toggle('finni-peek-ready',remaining>0&&remaining<=2);form.classList.toggle('finni-end-visible',remaining>0&&remaining<=2);form.querySelector('[data-p=fill-check]').disabled=!missing;$('#pSend').disabled=!!missing;$('#pstage').outerHTML=stageBadge(missing?'Чек-лист':'Чек-лист пройден',!missing)}
  reason();validate();
  function syncDates(){
    const {from,to}=form.elements;
