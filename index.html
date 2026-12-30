@@ -593,7 +593,7 @@ button.gam>div:first-child,button.gam svg{width:16px;height:16px;flex:0 0 16px;d
 .registry th{position:sticky;top:0;z-index:1}
 @media(max-width:1100px){.pilotgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:650px){.pilotgrid .fields{grid-template-columns:minmax(0,1fr)}.pilotgrid fieldset{min-inline-size:0}.pilotgrid legend{max-width:100%}.pilotpath{align-self:flex-end}.head:has(+ .content .pilots) h1{overflow-wrap:anywhere}}
-</style><link rel="stylesheet" href="pilots.css?v=shared-modal"><link rel="stylesheet" href="modal-art.css?v=4">
+</style><link rel="stylesheet" href="pilots.css?v=send-confirmation"><link rel="stylesheet" href="modal-art.css?v=4">
 <style>
 /* SDDS FinAI. Compact navigation uses Text, page headings use Display. */
 .pcrumb h1:not(:only-child){font-family:var(--f);letter-spacing:-.02em}
@@ -813,7 +813,7 @@ const lvlOf=p=>{let i=0;LEVELS.forEach((l,k)=>{if(p>=l.min)i=k});return i};
 const fmt=n=>n.toLocaleString('ru-RU');
 const plural=(n,a,b,c)=>{n=Math.abs(n)%100;const n1=n%10;if(n>10&&n<20)return c;if(n1>1&&n1<5)return b;if(n1==1)return a;return c};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const pilotArt=name=>'img/pilot-'+name+(reduce?'':'-motion')+'.webp?v=finai-ref';
+const pilotArt=name=>name==='check'?'img/pilot-check-cute.webp':'img/pilot-'+name+(reduce?'':'-motion')+'.webp?v=finai-ref';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ============ ДВИЖОК БАЛЛОВ ============ */
@@ -1043,12 +1043,24 @@ function vIni(){
        <div class="tlg"><span class="dot"></span><h4>Бюджет выделен</h4></div>
      </aside></div>`;
 }
+// Keep the same action button visible through request and success states.
+const sentCheck=()=>'<svg class="sent-draw" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path pathLength="1" d="M3.5 9.2 7.1 12.8 14.5 5.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function showSending(btn){
+ btn.style.minWidth=Math.ceil(btn.getBoundingClientRect().width)+'px';
+ btn.disabled=true;btn.classList.add('send-feedback','is-sending');btn.classList.remove('is-confirmed');
+ btn.setAttribute('aria-busy','true');btn.setAttribute('aria-label','Отправляем');
+ btn.innerHTML='<span class="spin" aria-hidden="true"></span>';
+}
+function showSent(btn,label='Отправлено'){
+ btn.classList.remove('is-sending');btn.classList.add('is-confirmed');btn.removeAttribute('aria-busy');btn.setAttribute('aria-label',label);
+ btn.innerHTML=sentCheck()+'<span>'+esc(label)+'</span>';
+}
 function doApprove(btn){
   const t=S.tasks.find(x=>x.id===UI.ini);if(!t)return;
-  document.querySelectorAll('.inibar .btn').forEach(b=>b.disabled=true);
-  btn.disabled=true;btn.style.opacity=1;btn.innerHTML='<span class="spin"></span>';
+  document.querySelectorAll('.inibar button').forEach(b=>b.disabled=true);
+  showSending(btn);
   setTimeout(()=>{
-    btn.className='btn ok pill';btn.innerHTML=ICO.check+'Согласовано';
+    showSent(btn,'Согласовано');
     const sb=$('#inistat');if(sb){sb.className='hbadge hb-pos bump';sb.textContent='Согласовано'}
     const cur=$('.tls.cur');if(cur){cur.className='tls ok flash';cur.querySelector('i').innerHTML='<pl-icon class="pi-Done" style="--size:14px" aria-hidden="true"></pl-icon>'}
     setTimeout(()=>closeTask(t,'appr'),reduce?50:700);
@@ -1383,7 +1395,7 @@ function vPilots(editing=false){
  const crumb=list?'<h1>Пилоты</h1>':breadcrumb(parents,card?name(id):title);
  const fill=exampleButton(check?'data-p="fill-check"':'data-p="fill-example"');
  const tools=list?top:card?(done?'':section>=6?btn('docs-demo','Отправить в SberDocs')+btn('metric','Подвести итоги','pri'):section===5?'':editing?btn('discard','Отменить')+btn('apply','Сохранить','pri'):btn('remove','Удалить')+btn('edit','Редактировать','pri')):
-  done?btn('list','К реестру')+'<span class="btn psent sent-status" role="status"><pl-icon class="pi-Done" style="--size:14px" aria-hidden="true"></pl-icon><span>Отправлено</span></span>':
+  done?btn('list','К реестру')+'<span class="btn psent sent-status" role="status">${sentCheck()}<span>Отправлено</span></span>':
   (check||metric?btn('cancel','Отменить'):'')+btn('save','Сохранить');
  const footer=controls=>`<div class="pfooter">${fill}${controls}</div>`;
  if(editing)actions=footer('');
@@ -1626,21 +1638,22 @@ function vPilots(editing=false){
  if(metric){if(!a.comment?.trim()){form.elements.comment.focus();return}p.phase='Подведение итогов';UI.offer=0;return go('decision')}
  if(form.inert||p.sent)return;
  const preview=!!UI.previewProject, send=$('#pSend');
- form.inert=true;send.disabled=true;send.innerHTML='<span class="spin"></span> Отправляем';
+ form.inert=true;showSending(send);
  $('#head').querySelectorAll('[data-p]').forEach(b=>b.disabled=true);
  setTimeout(()=>{
    if(!form.isConnected)return;
    p.sent=true;UI.pilotScene=null;UI.allPilots=id>24&&id<=28;
    const total=preview?1:Object.values(db).filter(x=>x.sent).length;
    const milestone=isPilotMilestone(total);
-   save();render();window.scrollTo(0,0);
-   const current=$('#pilotform');
+   save();
+   showSent(send);
+   // Finish the confirmation on the original button before changing the view.
    setTimeout(()=>{
-     if(!current.isConnected)return;
+     if(!form.isConnected)return;
      if(milestone){
-       window.scrollTo(0,0);pilotWin(total);
+       render();window.scrollTo(0,0);pilotWin(total);
      }else{go('list');pilotNotice(id,preview)}
-   },reduce?200:950);
+   },reduce?100:780);
  },reduce?100:650);
  };
 }
@@ -1937,7 +1950,7 @@ document.addEventListener('click',e=>{
   if(id==='favbtn'){UI.rep.fav=!UI.rep.fav;render();if(UI.rep.fav)repGoal('fav',$('#favbtn'));return}
   // задачи и инициатива
   if(id==='approve')doApprove(btn);
-  if(id==='resend'){btn.disabled=true;btn.innerHTML='<span class="spin"></span>';const t=S.tasks.find(x=>x.id===UI.ini);setTimeout(()=>closeTask(t,'task'),reduce?50:700)}
+  if(id==='resend'){const t=S.tasks.find(x=>x.id===UI.ini);if(!t)return;showSending(btn);setTimeout(()=>{showSent(btn);setTimeout(()=>closeTask(t,'task'),reduce?50:700)},reduce?80:650)}
   if(id==='ret')retPanel('ret');
   if(id==='reject')retPanel('rej');
   // заявки

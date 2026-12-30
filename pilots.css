@@ -453,3 +453,17 @@
 .demo .pilot-demo-actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
 .showPilots .pdemo{flex-wrap:wrap;max-width:calc(100vw - 96px)}
 @media(max-width:760px){.showPilots .pdemo{max-width:calc(100vw - 20px);left:10px}.demo .pilot-demo-actions{flex-basis:100%}}
+
+/* Consistent action feedback: blue loading → green success, on the same button. */
+button.send-feedback{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;opacity:1!important;pointer-events:none;color:#fff!important;border-color:transparent!important;transition:background-color .28s ease,color .2s ease!important}
+button.send-feedback.is-sending{background:var(--surface-accent,var(--accent))!important}
+button.send-feedback.is-confirmed{background:var(--surface-positive,var(--ok))!important}
+.send-feedback .spin{display:block;flex:none;margin:0}
+.sent-draw{display:block;flex:none;overflow:visible}
+.is-confirmed .sent-draw{transform-origin:50% 50%;animation:sent-check-bounce .5s cubic-bezier(.2,.8,.25,1.35) both}
+.is-confirmed .sent-draw path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .28s ease-out .06s forwards}
+@keyframes sent-check-bounce{0%{transform:scale(.7)}30%{transform:scale(1)}65%{transform:scale(1.24)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.is-confirmed .sent-draw,.is-confirmed .sent-draw path{animation:none!important;stroke-dashoffset:0}.send-feedback .spin{animation:none!important}}
+/* Keep the checklist character alive without warping its newly corrected face. */
+#checkdone:not([hidden]) img{animation:bob 3s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){#checkdone img{animation:none!important}}
