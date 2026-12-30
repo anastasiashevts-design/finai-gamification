@@ -1,22 +1,20 @@
 /* Shared modal illustration treatment: artwork deliberately overlaps the top edge. */
 /* Put extra room above the card and scroll the overlay on short screens, not the artwork. */
 .ovl{padding:64px 16px 24px;overflow-y:auto;align-items:safe center;justify-items:center}
-.modal,.pilotwin{overflow:visible;isolation:isolate}
+.modal{overflow:visible;isolation:isolate}
 .modal .hero{position:relative;height:160px;overflow:visible;border-radius:20px 20px 0 0}
-.modal .mx,.pilotwin .pcross{z-index:4}
-.modal .hero .modal-illustration,.pilotwin .modal-illustration{
+.modal .mx{z-index:4}
+.modal .hero .modal-illustration{
  position:absolute;z-index:1;top:-48px;left:50%;translate:-50% 0;
  width:min(280px,100%);aspect-ratio:4/3;margin:0;pointer-events:none;
 }
-.modal .hero .modal-illustration img,.pilotwin .modal-illustration img{
+.modal .hero .modal-illustration img{
  position:absolute;inset:0;width:100%;height:100%;max-height:none;max-width:none;
  object-fit:contain;aspect-ratio:auto;margin:0;animation:none;transform:none;
 }
+.modal p{white-space:pre-line}
 .modal .hero .modal-illustration.plain{width:min(280px,100%);height:210px;aspect-ratio:auto}
 .modal .hero .modal-illustration.wave-expert{width:min(210px,100%);aspect-ratio:1}
-.pilotwin{max-height:none;padding-top:0}
-.pilotwin .pilot-art-slot{position:relative;height:190px;width:100%}
-.pilotwin .modal-illustration{top:-53px;width:min(324px,100%);aspect-ratio:4/3}
 /* Restore the original entrance and idle motion on the entire illustration, not its individual parts. */
 .modal .hero .modal-illustration{animation:hop 1400ms var(--e-spring) 1,bob 3s ease-in-out 1.4s infinite;transform-origin:50% 80%}
 .art-body{z-index:2}
@@ -60,7 +58,7 @@
  clip-path:polygon(70% 33.4%,74.2% 34.2%,74.6% 40.1%,71.5% 43.8%,66.8% 43.2%,64.9% 39.7%,64.7% 37.2%,66.4% 34.1%);
  transform-origin:69% 42.3%;
 }
-.pilotwin .wave-launch .art-paw,.modal .hero .wave-expert .art-paw{animation:wave-away-right 1.7s ease-in-out .25s infinite}
+.modal .hero .wave-launch .art-paw,.modal .hero .wave-expert .art-paw{animation:wave-away-right 1.7s ease-in-out .25s infinite}
 .modal .hero .wave-left .art-paw{animation:wave-away-left 1.7s ease-in-out .25s infinite}
 @keyframes wave-away-right{0%,100%{rotate:0deg}28%{rotate:9deg}45%{rotate:4deg}65%{rotate:8deg}82%{rotate:0deg}}
 @keyframes wave-away-left{0%,100%{rotate:0deg}28%{rotate:-9deg}45%{rotate:-4deg}65%{rotate:-8deg}82%{rotate:0deg}}
@@ -70,10 +68,8 @@
  .modal .hero .modal-illustration{top:-38px;width:min(232px,100%)}
  .modal .hero .modal-illustration.plain{width:min(232px,100%);height:174px}
  .modal .hero .modal-illustration.wave-expert{width:min(174px,100%)}
- .pilotwin .pilot-art-slot{height:153px}
- .pilotwin .modal-illustration{top:-42px;width:min(260px,100%)}
 }
 @media(prefers-reduced-motion:reduce){
  .modal .hero .modal-illustration{animation:none!important;transform:none}
- .modal .hero .art-paw,.pilotwin .art-paw{animation:none!important;rotate:0deg;will-change:auto}
+ .modal .hero .art-paw{animation:none!important;rotate:0deg;will-change:auto}
 }

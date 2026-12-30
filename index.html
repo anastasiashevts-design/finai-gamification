@@ -593,14 +593,14 @@ button.gam>div:first-child,button.gam svg{width:16px;height:16px;flex:0 0 16px;d
 .registry th{position:sticky;top:0;z-index:1}
 @media(max-width:1100px){.pilotgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:650px){.pilotgrid .fields{grid-template-columns:minmax(0,1fr)}.pilotgrid fieldset{min-inline-size:0}.pilotgrid legend{max-width:100%}.pilotpath{align-self:flex-end}.head:has(+ .content .pilots) h1{overflow-wrap:anywhere}}
-</style><link rel="stylesheet" href="pilots.css?v=pilot-modal-demo"><link rel="stylesheet" href="modal-art.css?v=3">
+</style><link rel="stylesheet" href="pilots.css?v=shared-modal"><link rel="stylesheet" href="modal-art.css?v=4">
 <style>
 /* SDDS FinAI. Compact navigation uses Text, page headings use Display. */
 .pcrumb h1:not(:only-child){font-family:var(--f);letter-spacing:-.02em}
 .pcrumb h1:only-child,.hrow h1,.modal h2{font-weight:600;line-height:24px}
 .pilotgrid form h2,.cabhero h2{font-size:20px;line-height:26px}
 .pilotgrid form h3,.ach h4{font-size:16px;line-height:22px}
-.pilotempty h2,.pilotwin h2{font-size:clamp(22px,2vw,28px);line-height:1.22}
+.pilotempty h2{font-size:clamp(22px,2vw,28px);line-height:1.22}
 </style>
 <link rel="stylesheet" href="fonts/tokens.css">
 <link rel="stylesheet" href="icons/plasma.css">
@@ -1205,12 +1205,28 @@ function modalArt(name,alt){
  const face=name==='pilot-launch'?`<img class="art-face" src="${still}" alt="" aria-hidden="true"><img class="art-eyes" src="${body}" alt="" aria-hidden="true">`:'';
  return `<figure class="modal-illustration ${variant}"><img class="art-body" src="${body}" alt="${alt}">${face}${variant==='plain'?'':`<img class="art-paw" src="${still}" alt="" aria-hidden="true">`}</figure>`;
 }
+// One shared milestone dialog shell: initiatives, pilots, report achievements and levels.
+function celebrationModal({id='mt',img,alt='Финни празднует',title,sub,pts='',secondary,primary,pilot=false}){
+ const action=(a,kind)=>`<button class="btn ${kind}" ${a.go?`data-go="${a.go}"`:''} ${a.id?`id="${a.id}"`:''} data-close>${esc(a.label)}</button>`;
+ $('#modalroot').innerHTML=`<div class="ovl" role="dialog" aria-modal="true" aria-labelledby="${id}"><div class="modal"${pilot?' data-pilot-win':''}>
+   <button class="mx" data-close aria-label="Закрыть"><pl-icon class="pi-Close" style="--size:16px" aria-hidden="true"></pl-icon></button>
+   <div class="hero">${modalArt(img,alt)}</div>
+   <div class="tt"><h2 id="${id}">${esc(title)}</h2>${pts?`<span class="hbadge hb-def">${esc(pts)}</span>`:''}</div><p>${esc(sub)}</p>
+   <div class="acts">${action(secondary,'chip')}${action(primary,'pri pill')}</div></div></div>`;
+ const dialog=$('#modalroot .modal');
+ dialog.onkeydown=e=>{
+   if(e.key!=='Tab')return;
+   const controls=[...dialog.querySelectorAll('button:not([disabled])')];
+   if(!controls.length)return;
+   const i=controls.indexOf(document.activeElement);
+   e.preventDefault();controls[i<0?(e.shiftKey?controls.length-1:0):(i+(e.shiftKey?-1:1)+controls.length)%controls.length].focus();
+ };
+ dialog.querySelector('.btn.pri')?.focus({preventScroll:true});
+}
 function pilotWin(count){
  const title=count===1?'Первый пилот завершён!':`Завершено пилотов: ${count}`;
- $('#modalroot').innerHTML=`<div class="ovl pilotveil"><div class="pilotwin" role="dialog" aria-modal="true" aria-labelledby="pwin"><button class="pcross" aria-label="Закрыть" data-close><pl-icon class="pi-Close" style="--size:20px" aria-hidden="true"></pl-icon></button><section class="pilot-art-slot">${modalArt('pilot-launch','Финни запускает ракету')}</section><h2 id="pwin">${title}</h2><p>Вы прошли все четыре этапа.<br>Итоги и решение сохранены в реестре.</p><div>${actionButton('Мои достижения','data-go="cab" data-close','secondary')}${actionButton('Вернуться в реестр','id="pilotback" data-close')}</div></div></div>`;
+ celebrationModal({id:'pwin',img:'pilot-launch',alt:'Финни запускает ракету',title,sub:'Вы прошли все четыре этапа.\nИтоги и решение сохранены в реестре.',secondary:{label:'Мои достижения',go:'cab'},primary:{label:'Вернуться в реестр',id:'pilotback'},pilot:true});
  $('#pilotback').onclick=()=>{UI.pilotPage='list';UI.previewProject=null;UI.pilotScene=null;UI.afterPilot=true;render()};
- $('#pilotback').focus({preventScroll:true});
- $('.pilotwin').onkeydown=e=>{if(e.key!=='Tab')return;const controls=[...e.currentTarget.querySelectorAll('button')];e.preventDefault();controls[(controls.indexOf(document.activeElement)+(e.shiftKey?2:1))%3].focus()};
  confetti(1);
 }
 function pilotNotice(id,preview=false){
@@ -1762,12 +1778,7 @@ function showModal(e){
   else if(e.kind==='level'){const L=LEVELS[e.lv];img=L.img;title='Новый уровень — '+L.name+'!';pts='Уровень '+(e.lv+1);sub='Вы набрали '+fmt(S.points)+' баллов. Новые достижения уже ждут в кабинете.';acts=[['Мои достижения','cab'],['Продолжить','']]}
   else if(e.kind==='ach'&&e.a.id==='rep_exp'){img='lvl_expert';title='Эксперт отчётов!';pts='60 баллов';sub='Вы освоили все возможности отчёта. Фильтры, сортировка, свой вид, избранное, совместный доступ и справочник показателей — теперь вы работаете с отчётом как эксперт.';acts=[['Мои достижения','cab'],['Отлично','']]}
   else if(e.kind==='ach'){img=e.a.img;title='Достижение «'+e.a.name+'»';pts='+'+e.a.pts+' баллов';sub=e.a.desc;acts=[['Мои достижения','cab'],['Продолжить','']]}
-  $('#modalroot').innerHTML=`<div class="ovl" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="modal">
-   <button class="mx" data-close aria-label="Закрыть"><pl-icon class="pi-Close" style="--size:16px" aria-hidden="true"></pl-icon></button>
-   <div class="hero">${modalArt(img,'Финни празднует')}</div>
-   <div class="tt"><h2 id="mt">${esc(title)}</h2><span class="hbadge hb-def">${pts}</span></div><p>${esc(sub)}</p>
-   <div class="acts"><button class="btn chip" data-go="${acts[0][1]}" data-close>${acts[0][0]}</button><button class="btn pri pill" ${acts[1][1]?`data-go="${acts[1][1]}"`:''} data-close>${acts[1][0]}</button></div></div></div>`;
-  setTimeout(()=>{const b=document.querySelector('.modal .btn.pri');b&&b.focus()},50);
+  celebrationModal({img,title,sub,pts,secondary:{label:acts[0][0],go:acts[0][1]},primary:{label:acts[1][0],go:acts[1][1]}});
 }
 function closeModal(){const o=$('.ovl');if(!o)return;o.style.transition='opacity 200ms';o.style.opacity=0;setTimeout(()=>$('#modalroot').innerHTML='',200)}
 // One shared top-down celebration, concentrated over the centre of the modal.
@@ -1782,7 +1793,7 @@ function confetti(k=1,duration=1400){
   const w=innerWidth,h=innerHeight,dpr=Math.min(devicePixelRatio||1,2);
   c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
   const cols=['#56FF71','#04C6C9','#00E0FF','#199AF0','#99B0FE','#5CFF8D','#00DDE0','#62ECFF','#52BAFF','#CDD8FF'];
-  const modal=document.querySelector('.ovl .modal,.ovl .pilotwin')?.getBoundingClientRect();
+  const modal=document.querySelector('.ovl .modal')?.getBoundingClientRect();
   const cx=modal?modal.left+modal.width/2:w/2;
   const span=Math.min(w*.9,Math.max(260,Math.min(800,(modal?.width||580)*1.22)));
   const scale=Math.min(1,w/600+.25);
