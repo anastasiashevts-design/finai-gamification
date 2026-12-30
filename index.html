@@ -1395,7 +1395,7 @@ function vPilots(editing=false){
  const crumb=list?'<h1>Пилоты</h1>':breadcrumb(parents,card?name(id):title);
  const fill=exampleButton(check?'data-p="fill-check"':'data-p="fill-example"');
  const tools=list?top:card?(done?'':section>=6?btn('docs-demo','Отправить в SberDocs')+btn('metric','Подвести итоги','pri'):section===5?'':editing?btn('discard','Отменить')+btn('apply','Сохранить','pri'):btn('remove','Удалить')+btn('edit','Редактировать','pri')):
-  done?btn('list','К реестру')+'<span class="btn psent sent-status" role="status">${sentCheck()}<span>Отправлено</span></span>':
+  done?btn('list','К реестру')+`<span class="btn psent sent-status" role="status">${sentCheck()}<span>Отправлено</span></span>`:
   (check||metric?btn('cancel','Отменить'):'')+btn('save','Сохранить');
  const footer=controls=>`<div class="pfooter">${fill}${controls}</div>`;
  if(editing)actions=footer('');
