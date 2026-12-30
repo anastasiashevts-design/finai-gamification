@@ -486,7 +486,17 @@ button.send-feedback.is-confirmed{background:var(--surface-positive,var(--ok))!i
  .fc-mark.mark2{animation-delay:1.3s}
 }
 @keyframes ear-flick{0%,9%,23%,100%{transform:rotate(0)}14%{transform:rotate(-4deg)}18%{transform:rotate(2deg)}}
-@media(prefers-reduced-motion:reduce){.check-finni .fc-body{filter:none}}
+@media(prefers-reduced-motion:no-preference){
+ .tail-joint{animation:tail-bend 3.6s ease-in-out infinite}
+ .resting .tail-joint{animation-duration:4.4s;--swing:-5deg}
+}
+@keyframes tail-bend{
+ 0%,100%{transform:rotate(0)}
+ 22%{transform:rotate(var(--swing,-6deg))}
+ 46%{transform:rotate(2deg)}
+ 66%{transform:rotate(-3.8deg)}
+ 86%{transform:rotate(1.5deg)}
+}
 @keyframes lid-crease{
  0%,17%,22.5%,69%,75%,100%{opacity:0;transform:translateY(-5px)}
  18%,20.3%,70%,72.8%{opacity:1;transform:translateY(0)}

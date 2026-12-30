@@ -593,7 +593,7 @@ button.gam>div:first-child,button.gam svg{width:16px;height:16px;flex:0 0 16px;d
 .registry th{position:sticky;top:0;z-index:1}
 @media(max-width:1100px){.pilotgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:650px){.pilotgrid .fields{grid-template-columns:minmax(0,1fr)}.pilotgrid fieldset{min-inline-size:0}.pilotgrid legend{max-width:100%}.pilotpath{align-self:flex-end}.head:has(+ .content .pilots) h1{overflow-wrap:anywhere}}
-</style><link rel="stylesheet" href="pilots.css?v=finni-check-9"><link rel="stylesheet" href="modal-art.css?v=4">
+</style><link rel="stylesheet" href="pilots.css?v=finni-check-10"><link rel="stylesheet" href="modal-art.css?v=4">
 <style>
 /* SDDS FinAI. Compact navigation uses Text, page headings use Display. */
 .pcrumb h1:not(:only-child){font-family:var(--f);letter-spacing:-.02em}
@@ -1243,36 +1243,27 @@ function pilotWin(count){
  confetti(1);
 }
 // The source is 960 × 720. All cutouts share a 600 × 450 coordinate system.
-// A displacement field in illustration coordinates. Only the free end bends.
-// Keep the paws, cushion and tail root on the same continuous image.
-const tailFields=new Map();
-function tailField(rest){
- if(tailFields.has(rest))return tailFields.get(rest);
- const c=document.createElement('canvas');
- c.width=300;c.height=225;
- const ctx=c.getContext('2d'),map=ctx.createImageData(c.width,c.height);
- const smooth=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
- const [tip,base,edge,pivot]=rest?[267,321,227,187]:[314,382,177,135];
- for(let i=0;i<map.data.length;i+=4){
-   const x=(i/4%c.width)*2+1,y=Math.floor(i/4/c.width)*2+1;
-   // Rotate around the bend, easing the angle to zero at the fixed root.
-   const bend=smooth((base-y)/(base-tip-12))*smooth((edge-x-4)/49)*smooth((y-tip+70)/38);
-   const angle=.49*bend, dx=x-pivot, dy=y-base;
-   const cos=Math.cos(angle)-1,sin=Math.sin(angle);
-   map.data[i]=128+2.55*Math.min(dx*cos-dy*sin,Math.max(0,edge-x-4));
-   map.data[i+1]=128+2.55*(dx*sin+dy*cos);
-   map.data[i+3]=255;
- }
- ctx.putImageData(map,0,0);
- const url=c.toDataURL();
- tailFields.set(rest,url);
- return url;
-}
 let finniInstance=0;
 function animatedFinni(rest=false,compact=false){
  const id='fincheck'+(++finniInstance);
  const part=(name,path)=>`<clipPath id="${id}-${name}"><path d="${path}"/></clipPath>
-   <use href="#${id}" clip-path="url(#${id}-${name})" class="fc-${name}" ${name==='body'?`filter="url(#${id}-flex)"`:''}/>`;
+   <use href="#${id}" clip-path="url(#${id}-${name})" class="fc-${name}"/>`;
+ // Each joint carries the next one. All pivots are in dark fur, so the
+ // white tip travels as one rigid piece, with no scaling or pixel remapping.
+ const tail=()=>{
+   const joints=rest?[[201,320],[194,316],[188,311],[184,305],[181,299],[179,292]]
+                    :[[153,381],[146,377],[140,371],[135,364],[131,357],[128,349]];
+   const end=rest?219:171, start=rest?156:97;
+   const cut=([x,y],at)=>y+(rest ? .42:.58)*(x-at);
+   return joints.reduceRight((child,joint,i)=>{
+     const next=joints[i+1];
+     const top=x=>next?cut(next,x)-3:rest?216:254;
+     const bottom=x=>cut(joint,x)+3;
+     const path=`M${start} ${top(start)} L${end} ${top(end)} V${bottom(end)} L${start} ${bottom(start)}Z`;
+     return `<g class="tail-joint" style="transform-origin:${joint[0]}px ${joint[1]}px;animation-delay:${i*.024}s">
+       ${part('bend'+i,path)}${child}</g>`;
+   },'');
+ };
  // Reveal a stationary patch of Finni's own forehead fur inside each eye.
  // The eyelids move independently of the texture and stay clear of the nose.
  const eye=(x,y,scale=1)=>{
@@ -1301,19 +1292,10 @@ function animatedFinni(rest=false,compact=false){
     <radialGradient id="${id}-soft">
      <stop offset=".79" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/>
     </radialGradient>
-    <filter id="${id}-flex" filterUnits="userSpaceOnUse" x="0" y="0" width="600" height="450" color-interpolation-filters="sRGB">
-      <feImage href="${tailField(rest)}" x="0" y="0" width="600" height="450"/>
-      <feComponentTransfer result="bend">
-       <feFuncR type="linear" slope="0.99609375"/><feFuncG type="linear" slope="0.99609375"/>
-      </feComponentTransfer>
-      <feDisplacementMap in="SourceGraphic" in2="bend" xChannelSelector="R" yChannelSelector="G" scale="0">
-        <animate attributeName="scale" dur="${rest?4:3.2}s" values="${rest?'0;93;-27;53;-15;0':'0;100;-28;64;-20;0'}"
-         keyTimes="0;.22;.46;.66;.86;1" calcMode="spline" keySplines="${Array(5).fill('.42 0 .58 1').join(';')}" repeatCount="indefinite"/>
-      </feDisplacementMap>
-    </filter>
    </defs>
+   ${tail()}
    ${rest? `
-    ${part('body','M214 111L259 114L283 84H317L343 114L380 111V214H366V328H505V435H95V203H214Z')}
+    ${part('body','M214 111L259 114L283 84H317L343 114L380 111V214H366V328H505V435H95V330H171L219 310V203H214Z')}
     ${part('rest-left','M214 43H291L279 97L248 122L214 133Z')}
     ${part('rest-right','M310 45H380V134L346 120L318 91Z')}
     ${part('balloon','M378 58H536V300L412 331H404L384 267Z')}
@@ -1321,7 +1303,7 @@ function animatedFinni(rest=false,compact=false){
     <path class="fc-rest-star" fill="#56FF71" d="M187 116Q189 133 204 135Q189 138 187 154Q184 138 170 135Q184 132 187 116Z"/>
     <path class="fc-rest-glint" fill="#52BAFF" d="M154 158Q156 170 166 172Q156 174 154 186Q152 174 142 172Q152 170 154 158Z"/>
    ` : `
-   ${part('body','M170 109L216 123L242 87L264 65H285L308 87L334 125L370 110L395 125V230H500V450H35V268H120V109Z')}
+   ${part('body','M170 109L216 123L242 87L264 65H285L308 87L334 125L370 110L395 125V230H500V450H35V410H100L171 368V268H120V109Z')}
    ${part('left','M165 30H262L251 95L219 132L165 144Z')}
    ${part('right','M286 30H375V145L331 132L300 92Z')}
    ${eye(238,157)}${eye(311,157)}
