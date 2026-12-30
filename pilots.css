@@ -467,3 +467,25 @@ button.send-feedback.is-confirmed{background:var(--surface-positive,var(--ok))!i
 /* Keep the checklist character alive without warping its newly corrected face. */
 #checkdone:not([hidden]) img{animation:bob 3s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){#checkdone img{animation:none!important}}
+
+/* Separate, rigid layers keep Finni's facial proportions stable. */
+#checkdone .check-finni{position:relative;display:block;width:min(284px,100%);aspect-ratio:4/3;margin:0 auto 22px;overflow:visible}
+#checkdone .check-finni img{position:absolute;inset:0;width:100%;height:100%;margin:0;object-fit:contain;animation:none;pointer-events:none}
+#checkdone .check-static{opacity:0}
+#checkdone .check-finni .check-kitten{clip-path:polygon(0 0,68% 0,68% 55%,58.7% 55%,58.7% 100%,0 100%);transform-origin:45% 92%;animation:finni-kitten-hop 4.2s ease-in-out infinite}
+#checkdone .check-finni .check-board{clip-path:polygon(58.7% 55%,81% 55%,81% 100%,58.7% 100%);transform-origin:68% 92%;animation:finni-board-bob 4.2s ease-in-out infinite}
+#checkdone .check-finni .check-star-green{clip-path:inset(27% 23% 61% 69%);transform-origin:73% 33.5%;animation:finni-spark 2.4s ease-in-out infinite}
+#checkdone .check-finni .check-star-blue{clip-path:inset(36% 17% 57% 77%);transform-origin:80% 39%;animation:finni-spark 2.4s .6s ease-in-out infinite}
+@keyframes finni-kitten-hop{0%,100%,64%{transform:translateY(0) rotate(0)}16%{transform:translateY(-7px) rotate(-1.6deg)}28%{transform:translateY(0) rotate(.6deg)}40%{transform:translateY(-2px) rotate(-.5deg)}}
+@keyframes finni-board-bob{0%,100%,64%{transform:rotate(0)}20%{transform:translateY(-3px) rotate(2deg)}35%{transform:rotate(-1deg)}}
+@keyframes finni-spark{0%,100%{transform:scale(.88) rotate(-8deg);opacity:.73}50%{transform:translateY(-3px) scale(1.12) rotate(8deg);opacity:1}}
+/* The head rises from behind the sticky action bar when the end of the form is reached. */
+.finni-end-marker{height:1px;width:1px;pointer-events:none}
+.pilotgrid #pilotform>.pfooter{overflow:visible}
+.finni-peek{display:block;position:absolute;bottom:100%;left:10px;width:128px;height:103px;overflow:hidden;pointer-events:none;z-index:-1;visibility:hidden}
+.finni-peek img{position:absolute;width:346px;height:auto;max-width:none;left:-94px;top:-25px;transform:translateY(120%);transform-origin:50% 20%;transition:transform .55s cubic-bezier(.2,.8,.25,1.15)}
+.has-finni-peek.finni-peek-ready.finni-end-visible .finni-peek{visibility:visible}
+.has-finni-peek.finni-peek-ready.finni-end-visible .finni-peek img{transform:translateY(0);animation:finni-peek-wiggle 3.8s .65s ease-in-out infinite}
+@keyframes finni-peek-wiggle{0%,100%,55%{transform:translateY(0) rotate(0)}16%{transform:translateY(3px) rotate(-2deg)}34%{transform:translateY(0) rotate(1.6deg)}}
+@media(max-width:760px){.finni-peek{left:4px;width:100px;height:81px}.finni-peek img{width:274px;left:-74px;top:-20px}}
+@media(prefers-reduced-motion:reduce){#checkdone .check-static{opacity:1}#checkdone .check-finni img:not(.check-static){display:none}.finni-peek img{transition:none!important;animation:none!important}}
